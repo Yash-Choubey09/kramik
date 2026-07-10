@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Printer, Sparkles, Image as ImageIcon, Star, Grid, ThermometerSun, FastForward, BookHeart, LayoutTemplate, MessageSquare, ChevronRight } from 'lucide-react';
+import { Printer, Image as ImageIcon, Star, Grid, ThermometerSun, FastForward, BookHeart, LayoutTemplate, MessageSquare } from 'lucide-react';
 
 export function ResourceStudioPage() {
     const [selectedResource, setSelectedResource] = useState<string | null>(null);

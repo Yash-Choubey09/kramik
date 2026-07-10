@@ -69,7 +69,6 @@ export function GoalRatingCard({ goalText, currentRating, onRate }: GoalRatingCa
                             style={{
                                 color: isSelected ? color : 'var(--color-text-muted)',
                                 backgroundColor: isSelected ? bgActive : 'transparent',
-                                ringColor: isSelected ? color : undefined,
                                 outlineColor: 'var(--color-primary)',
                                 // Use Tailwind ring with CSS var
                                 ...(isSelected ? { '--tw-ring-color': color } as React.CSSProperties : {}),

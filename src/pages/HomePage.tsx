@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
-import { Smile, Plus, UserPlus, Users, Target, Activity, Settings2 } from 'lucide-react';
+import { UserPlus, Users, Target, Activity, Settings2 } from 'lucide-react';
 
 export function HomePage() {
     const { children, addChild } = useChildren();
