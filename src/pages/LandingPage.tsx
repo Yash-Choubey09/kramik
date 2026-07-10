@@ -1,0 +1,411 @@
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Sparkles, BookOpen, Layers, LineChart, X, MapPin, HeartHandshake, Award, Trophy } from 'lucide-react';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { ParticleBackground } from '@/components/ParticleBackground';
+import { useState, useEffect } from 'react';
+
+export function LandingPage() {
+    const navigate = useNavigate();
+    const { scrollY } = useScroll();
+    const y1 = useTransform(scrollY, [0, 500], [0, 100]);
+    const opacity1 = useTransform(scrollY, [0, 300], [1, 0]);
+
+    const [logoBlink, setLogoBlink] = useState(false);
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setLogoBlink(b => !b);
+        }, 3000);
+        return () => clearInterval(interval);
+    }, []);
+
+    // Feature Modal State
+    const [selectedFeature, setSelectedFeature] = useState<{ title: string, use: string, features: string[], wayToUse: string } | null>(null);
+
+    const featureDetails = {
+        assistant: {
+            title: 'AI Intervention Assistant',
+            use: 'Architect perfectly tailored 5-30 minute special education intervention sessions without doing any manual planning.',
+            features: ['Configurable Time Blocks (5, 15, 30 min)', 'Targeted Difficulty Scaling (Beginner/Intermediate)', 'Dynamic Behavior & Motivation Injections', 'Observation Vocabulary Lists'],
+            wayToUse: 'Go to the Intervention Hub -> Select a student -> Pick a session length and difficulty -> Print or follow the AI-generated blueprint live in class.'
+        },
+        iep: {
+            title: 'Student Profile & IEP Manager',
+            use: 'Digitize and manage all active academic and behavioral IEP goals in one unified dashboard.',
+            features: ['Live Goal Tracking', 'Strengths & Motivators Database', 'Trigger & Challenge Identification', 'Automatic Student Profiles'],
+            wayToUse: 'Open the IEP Manager -> Click "+" to add a child -> Define their primary learning objective (e.g., "Improve joint attention") -> Use the profile as the anchor for all AI tools.'
+        },
+        studio: {
+            title: 'Resource Studio',
+            use: 'Instantly generate physical, A4-printable classroom accommodations like token boards and flashcards.',
+            features: ['Vocabulary Flashcards', 'Visual Schedules', '5-Star Reward Token Boards', 'A4 Native Browser Printing'],
+            wayToUse: 'Open Resource Studio -> Select your desired format (e.g., Token Board) -> Connect to any standard printer -> Press Print.'
+        },
+        reports: {
+            title: 'Parent Reports & Dashboard',
+            use: 'Close the loop with parents by converting short-hand session notes into warm, professional progress updates.',
+            features: ['Neuro-affirming AI translation engine', 'Dopamine-driven progression timeline UI', 'Parent Access Codes', 'Zero-friction Parent Login Portal'],
+            wayToUse: 'After completing a session, navigate to Parent Reports -> Pick the student -> Type a 5-word shorthand note -> Let the AI expand it -> Parents log in securely from home to read it on a beautiful timeline.'
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)] font-sans overflow-hidden">
+
+            {/* ── Navbar ── */}
+            <nav className="fixed top-0 left-0 right-0 h-16 sm:h-20 flex items-center justify-between px-6 sm:px-12 z-50 bg-[var(--color-bg-base)] bg-opacity-90 backdrop-blur-md border-b border-[var(--color-border)] transition-colors">
+                <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate('/')}>
+                    <img src="/logo.png" alt="Kramik Logo" className={`h-10 object-contain transition-opacity duration-1000 ${logoBlink ? 'opacity-100' : 'opacity-80'}`} />
+                </div>
+                <div className="flex items-center gap-4 sm:gap-6">
+                    <ThemeToggle />
+                    <a href="#about" className="hidden sm:block text-sm font-medium opacity-60 hover:opacity-100 transition-opacity">About</a>
+                    <a href="#features" className="hidden sm:block text-sm font-medium opacity-60 hover:opacity-100 transition-opacity">Features</a>
+
+                    <button
+                        onClick={() => navigate('/login?role=school')}
+                        className="hidden sm:block text-sm font-medium opacity-60 hover:opacity-100 transition-opacity"
+                    >
+                        School Login
+                    </button>
+                    <button
+                        onClick={() => navigate('/login?role=parent')}
+                        className="hidden sm:block text-sm font-medium opacity-60 hover:opacity-100 transition-opacity"
+                    >
+                        Parent Login
+                    </button>
+                    <button
+                        onClick={() => navigate('/login?role=teacher')}
+                        className="bg-[var(--color-primary)] text-white px-5 py-2 rounded-full text-sm font-medium shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
+                    >
+                        Teacher Login
+                    </button>
+                </div>
+            </nav>
+
+            {/* ── Hero Section ── */}
+            <section className="relative pt-32 sm:pt-48 pb-20 sm:pb-32 px-6 sm:px-12 w-full flex flex-col items-center text-center z-10">
+                <ParticleBackground />
+                <motion.div style={{ y: y1, opacity: opacity1 }} className="absolute inset-0 -z-10 pointer-events-none flex justify-center items-center">
+                    <div className="w-[500px] h-[500px] bg-[var(--color-primary)] opacity-10 blur-[100px] rounded-full" />
+                </motion.div>
+
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: "easeOut" }} className="w-full max-w-4xl mx-auto relative z-10">
+                    <span className="text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)] mb-6 block">Dedicated to Dedicated People</span>
+                    <h1 className="text-5xl sm:text-7xl leading-[1.1] font-headline tracking-tight mb-6">
+                        Empowering Special Educators.
+                    </h1>
+                    <p className="text-xl sm:text-3xl opacity-70 max-w-3xl mx-auto mb-10 leading-relaxed font-serif italic">
+                        One personalized learning journey at a time.
+                    </p>
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button
+                            onClick={() => navigate('/login?role=teacher')}
+                            className="w-full sm:w-auto bg-[var(--color-text)] text-[var(--color-bg-base)] px-8 py-4 rounded-full text-lg font-medium shadow-md hover:shadow-xl transition-all flex items-center justify-center gap-2 group"
+                        >
+                            Sign In To Workspace
+                            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                        </button>
+                    </div>
+                </motion.div>
+
+                {/* Hero image strip */}
+                <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3 }} className="mt-20 w-full grid grid-cols-1 md:grid-cols-3 gap-6 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800" alt="Students learning" className="h-64 md:h-80 w-full object-cover rounded-3xl" />
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800" alt="Joyful interaction" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800" alt="Teacher supporting" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
+                </motion.div>
+            </section>
+
+            {/* ── Expanded Storyline Section (About & The Gap) ── */}
+            <section id="about" className="px-6 sm:px-12 py-24 sm:py-32 bg-[var(--color-surface)] border-y border-[var(--color-border)] relative">
+                <div className="max-w-6xl mx-auto space-y-32">
+
+                    {/* Part 1: The Why & The Gap */}
+                    <div className="grid md:grid-cols-2 gap-16 items-center">
+                        <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }}>
+                            <h3 className="text-sm font-semibold uppercase tracking-widest text-red-500 mb-3">The Crisis in Special Ed</h3>
+                            <h2 className="text-4xl sm:text-5xl font-headline mb-6">Our Core Motivation</h2>
+                            <p className="opacity-80 leading-relaxed text-lg mb-6">
+                                Special educators and NGOs are fighting a grueling, uphill battle. They dedicate their lives to neurodivergent students, yet they are forced to run their classrooms on paper-based IEPs, scattered WhatsApp groups, and relentless manual lesson planning.
+                            </p>
+                            <p className="opacity-80 leading-relaxed text-lg">
+                                <strong className="text-[var(--color-text)]">The Gap we are solving:</strong> When a child moves from the therapist to the classroom, and then back home, the continuity of care breaks. Critical data is lost in translation. Teachers burn out spending 15+ hours a week manually adapting lessons, and parents are left completely in the dark.
+                            </p>
+                        </motion.div>
+                        <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} className="relative h-[300px] sm:h-[450px]">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800" alt="Paperwork Burnout" className="absolute inset-0 w-full h-full object-cover rounded-3xl shadow-xl grayscale contrast-125 opacity-80" />
+                            <div className="absolute inset-0 bg-red-900 bg-opacity-20 rounded-3xl mix-blend-overlay"></div>
+                        </motion.div>
+                    </div>
+
+                    {/* Part 2: The Kramik Solution & Difference */}
+                    <div className="grid md:grid-cols-2 gap-16 items-center">
+                        <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} className="md:order-2">
+                            <h3 className="text-sm font-semibold uppercase tracking-widest text-[var(--color-success)] mb-3">The Kramik Difference</h3>
+                            <h2 className="text-4xl sm:text-5xl font-headline mb-6">How are we different?</h2>
+                            <p className="opacity-80 leading-relaxed text-lg mb-6">
+                                Existing ed-tech platforms are just glorified filing cabinets—built for administrators to log compliance data, not for teachers to actively teach.
+                            </p>
+                            <p className="opacity-80 leading-relaxed text-lg mb-6">
+                                <strong className="text-[var(--color-text)]">Kramik is an active co-pilot, not a database.</strong> We don't just store IEP data; we act on it. Kramik uses Contextual AI to instantly architect targeted session plans based on a child's unique triggers and goals, drastically closing the time-cost of manual planning.
+                            </p>
+                            <ul className="space-y-4 opacity-90 text-lg">
+                                <li className="flex items-center gap-3"><Sparkles size={20} className="text-[var(--color-primary)] shrink-0" /> <span><strong>Intervention-First:</strong> Built to execute, not just store.</span></li>
+                                <li className="flex items-center gap-3"><Sparkles size={20} className="text-[var(--color-primary)] shrink-0" /> <span><strong>Neuro-Affirming:</strong> Translated reports focus on growth, not deficits.</span></li>
+                            </ul>
+                        </motion.div>
+                        <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} className="md:order-1 h-[300px] sm:h-[450px]">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800" alt="Joyful Learning" className="w-full h-full object-cover rounded-3xl shadow-xl" />
+                        </motion.div>
+                    </div>
+
+                    {/* Part 3: Why Use It */}
+                    <div className="text-center max-w-4xl mx-auto pt-10 border-t border-[var(--color-border)]">
+                        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }}>
+                            <h3 className="text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)] mb-3">Why You Should Use It</h3>
+                            <h2 className="text-4xl sm:text-5xl font-headline mb-6">Because educators deserve to educate.</h2>
+                            <p className="text-xl opacity-80 leading-relaxed mb-10">
+                                By adopting Kramik, schools reclaim thousands of hours of administrative burn-out. Teachers get instantaneous, differentiated lesson plans and physical offline resources. Parents get a transparent, dopamine-driven progression timeline seamlessly synced to their phones. We eliminate the busywork so you can focus entirely on the human connection.
+                            </p>
+                            <button onClick={() => navigate('/login?role=school')} className="bg-[var(--color-text)] text-[var(--color-bg-base)] px-8 py-4 rounded-full font-bold shadow-md hover:scale-105 transition-transform flex items-center justify-center gap-2 mx-auto">
+                                Deploy in Your Institution Today <ArrowRight size={20} />
+                            </button>
+                        </motion.div>
+                    </div>
+
+                </div>
+            </section>
+
+            {/* ── Public Preview & Community Highlights ── */}
+            <section id="preview" className="px-6 sm:px-12 py-24 sm:py-32 max-w-7xl mx-auto">
+                <div className="text-center mb-16">
+                    <h2 className="text-4xl sm:text-5xl font-headline mb-4">Explore without signing in.</h2>
+                    <p className="text-xl opacity-60 max-w-2xl mx-auto">See the impact, celebrate the community, and discover why inclusive education matters.</p>
+                </div>
+
+                <div className="grid lg:grid-cols-4 gap-6">
+                    <motion.button
+                        onClick={() => navigate('/overview/nearby-ngos')}
+                        whileHover={{ y: -6, scale: 1.01 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-[var(--color-primary)] bg-opacity-20 text-[var(--color-primary)] flex items-center justify-center mb-5">
+                            <MapPin size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">Nearby NGOs Map</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">Discover special education NGOs, therapy centers, and inclusive schools near you with a live preview map—no account required.</p>
+                        <span className="text-sm font-semibold text-[var(--color-primary)] group-hover:underline">Preview local support networks →</span>
+                    </motion.button>
+
+                    <motion.button
+                        onClick={() => navigate('/overview/why-special-ed')}
+                        whileHover={{ y: -6, scale: 1.01 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-yellow-500 bg-opacity-20 text-yellow-500 flex items-center justify-center mb-5">
+                            <HeartHandshake size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">Why Special Ed Matters</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">Read an inspiring, research-backed overview of how early support and inclusive learning unlock lifelong potential for neurodivergent students.</p>
+                        <span className="text-sm font-semibold text-yellow-500 group-hover:underline">Learn why every child deserves access →</span>
+                    </motion.button>
+
+                    <motion.button
+                        onClick={() => navigate('/overview/champion-schools')}
+                        whileHover={{ y: -6, scale: 1.01 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-emerald-500 bg-opacity-20 text-emerald-500 flex items-center justify-center mb-5">
+                            <Award size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">Champion Your School</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">See why inclusive schools should be celebrated for their creativity, resilience, and the life-changing support they provide for families.</p>
+                        <span className="text-sm font-semibold text-emerald-500 group-hover:underline">Explore school success stories →</span>
+                    </motion.button>
+
+                    <motion.button
+                        onClick={() => navigate('/overview/careers-competitions')}
+                        whileHover={{ y: -6, scale: 1.01 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-purple-500 bg-opacity-20 text-purple-500 flex items-center justify-center mb-5">
+                            <Trophy size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">Careers & Competitions</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">Discover meaningful career paths and student competitions designed to celebrate ability, skill-building, and future independence.</p>
+                        <span className="text-sm font-semibold text-purple-500 group-hover:underline">See opportunities for students →</span>
+                    </motion.button>
+                </div>
+            </section>
+
+            {/* ── Core Modules (Linear style bento grid) ── */}
+            <section id="features" className="px-6 sm:px-12 py-24 sm:py-32 max-w-7xl mx-auto">
+                <div className="text-center mb-16">
+                    <h2 className="text-4xl sm:text-5xl font-headline mb-4">The Complete Swiss Army Knife.</h2>
+                    <p className="text-xl opacity-60 max-w-2xl mx-auto">An intelligent teaching companion that helps teachers dedicate more time to meaningful student interactions.</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-6">
+                    <div
+                        onClick={() => setSelectedFeature(featureDetails.assistant)}
+                        className="md:col-span-2 bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-[var(--color-primary)] transition-colors cursor-pointer group"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-[var(--color-primary)] bg-opacity-20 text-[var(--color-primary)] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <Sparkles size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">AI Intervention Assistant</h3>
+                        <p className="opacity-70 leading-relaxed max-w-md mb-4">
+                            Simply select your student, goal, session time, and difficulty. The AI instantly generates a structured classroom session, giving you back hours of lesson planning without losing control.
+                        </p>
+                        <span className="text-sm font-semibold text-[var(--color-primary)] group-hover:underline">Click to view how to use →</span>
+                    </div>
+
+                    <div
+                        onClick={() => setSelectedFeature(featureDetails.iep)}
+                        className="bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-blue-500 transition-colors cursor-pointer group"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-blue-500 bg-opacity-20 text-blue-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <BookOpen size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">Student Profile & IEP Manager</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">
+                            Track individual learning strengths, challenges, and goals efficiently.
+                        </p>
+                        <span className="text-sm font-semibold text-blue-500 group-hover:underline">Click to view how to use →</span>
+                    </div>
+
+                    <div
+                        onClick={() => setSelectedFeature(featureDetails.studio)}
+                        className="bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-emerald-500 transition-colors cursor-pointer group"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-emerald-500 bg-opacity-20 text-emerald-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <Layers size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">Resource Studio</h3>
+                        <p className="opacity-70 leading-relaxed mb-4">
+                            Generate and instantly print tailored flashcards, visual schedules, and token boards.
+                        </p>
+                        <span className="text-sm font-semibold text-emerald-500 group-hover:underline">Click to view how to use →</span>
+                    </div>
+
+                    <div
+                        onClick={() => setSelectedFeature(featureDetails.reports)}
+                        className="md:col-span-2 bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-purple-500 transition-colors cursor-pointer group"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-purple-500 bg-opacity-20 text-purple-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <LineChart size={24} />
+                        </div>
+                        <h3 className="text-2xl font-headline mb-3">AI Parent Reports & Dashboard</h3>
+                        <p className="opacity-70 leading-relaxed max-w-md mb-4">
+                            Automatically convert short teacher observations into professional, encouraging parent reports. Monitor historic growth timelines with Duolingo-style progression charts.
+                        </p>
+                        <span className="text-sm font-semibold text-purple-500 group-hover:underline">Click to view how to use →</span>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Footer ── */}
+            <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-16 px-6 sm:px-12 flex flex-col items-center text-center">
+
+                <div className="flex items-center gap-2 mb-8 cursor-pointer group" onClick={() => window.scrollTo(0, 0)}>
+                    <img src="/logo.png" alt="Kramik Logo" className="h-14 object-contain group-hover:scale-105 transition-transform" />
+                </div>
+
+                <div className="max-w-2xl mx-auto space-y-6 opacity-80 mb-12">
+                    <p className="text-xl font-serif italic text-[var(--color-text-muted)]">
+                        Empowering Special Educators,<br />
+                        One Personalized Learning Journey at a Time.
+                    </p>
+                    <p className="text-[var(--color-text)] leading-relaxed text-lg">
+                        Designed to reduce paperwork,<br />
+                        streamline intervention planning,<br />
+                        and help every child progress—one step at a time.
+                    </p>
+                </div>
+
+                <div className="w-full max-w-4xl border-t border-[var(--color-border)] opacity-50 mb-8"></div>
+
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-bold tracking-wider uppercase text-[var(--color-primary)] mb-8">
+                    <span>AI Session Builder</span>
+                    <span className="hidden sm:inline opacity-50 text-[var(--color-text)]">•</span>
+                    <span>IEP Workspace</span>
+                    <span className="hidden sm:inline opacity-50 text-[var(--color-text)]">•</span>
+                    <span>Resource Studio</span>
+                    <span className="hidden sm:inline opacity-50 text-[var(--color-text)]">•</span>
+                    <span>Parent Reports</span>
+                </div>
+
+                <div className="w-full max-w-4xl border-t border-[var(--color-border)] opacity-50 mb-10"></div>
+
+                <div className="space-y-2 opacity-60 text-sm">
+                    <p className="font-semibold uppercase tracking-wide">Built for Special Schools, NGOs & Inclusive Education</p>
+                    <p>© 2026 Kramik. All rights reserved.</p>
+                </div>
+
+            </footer>
+            {/* Feature Detailed Modal Popup */}
+            <AnimatePresence>
+                {selectedFeature && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setSelectedFeature(null)}
+                        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+                    >
+                        <motion.div
+                            initial={{ scale: 0.95, y: 20 }}
+                            animate={{ scale: 1, y: 0 }}
+                            exit={{ scale: 0.95, y: 20 }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="bg-[var(--color-surface)] border border-[var(--color-border)] w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden relative"
+                        >
+                            <div className="p-8 sm:p-10">
+                                <button
+                                    onClick={() => setSelectedFeature(null)}
+                                    className="absolute top-6 right-6 p-2 rounded-full hover:bg-[var(--color-bg-base)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+                                >
+                                    <X size={24} />
+                                </button>
+
+                                <h2 className="text-3xl font-headline mb-6 pr-8 border-b border-[var(--color-border)] pb-6">{selectedFeature.title}</h2>
+
+                                <div className="space-y-6">
+                                    <div>
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)] mb-2">Core Purpose</h4>
+                                        <p className="text-[var(--color-text)] leading-relaxed italic">{selectedFeature.use}</p>
+                                    </div>
+
+                                    <div>
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-blue-500 mb-2">Key Features</h4>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            {selectedFeature.features.map(f => (
+                                                <li key={f} className="text-[var(--color-text)] opacity-90">{f}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="bg-[var(--color-bg-base)] p-4 rounded-xl border border-[var(--color-border)]">
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-2">How to Use It</h4>
+                                        <p className="text-[var(--color-text)] text-sm leading-relaxed opacity-90 font-mono">
+                                            {selectedFeature.wayToUse}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
