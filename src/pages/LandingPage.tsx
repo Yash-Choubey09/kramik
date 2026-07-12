@@ -193,7 +193,7 @@ export function LandingPage() {
                         className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
                         <div className="w-full h-40 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?auto=format&fit=crop&q=80&w=800" alt="Map" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800" alt="Map" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--color-primary)] text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <MapPin size={20} />
@@ -235,7 +235,7 @@ export function LandingPage() {
                         className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
                         <div className="w-full h-40 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800" alt="School Awards" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800" alt="School Awards" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-emerald-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <Award size={20} />
@@ -256,7 +256,7 @@ export function LandingPage() {
                         className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
                         <div className="w-full h-40 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1492538368677-f6e0afe31d90?auto=format&fit=crop&q=80&w=800" alt="Careers" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800" alt="Careers" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-purple-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <Trophy size={20} />
