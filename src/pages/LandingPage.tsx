@@ -281,58 +281,82 @@ export function LandingPage() {
                 <div className="grid md:grid-cols-3 gap-6">
                     <div
                         onClick={() => setSelectedFeature(featureDetails.assistant)}
-                        className="md:col-span-2 bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-[var(--color-primary)] transition-colors cursor-pointer group"
+                        className="md:col-span-2 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-[var(--color-primary)] transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
-                        <div className="w-12 h-12 rounded-full bg-[var(--color-primary)] bg-opacity-20 text-[var(--color-primary)] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <Sparkles size={24} />
+                        <div className="w-full h-48 sm:h-64 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=1200" alt="Assistant" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-[var(--color-primary)] text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <Sparkles size={24} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">AI Intervention Assistant</h3>
-                        <p className="opacity-70 leading-relaxed max-w-md mb-4">
-                            Simply select your student, goal, session time, and difficulty. The AI instantly generates a structured classroom session, giving you back hours of lesson planning without losing control.
-                        </p>
-                        <span className="text-sm font-semibold text-[var(--color-primary)] group-hover:underline">Click to view how to use →</span>
+                        <div className="px-8 sm:px-12 pb-8 sm:pb-12 flex-1 flex flex-col">
+                            <h3 className="text-3xl font-headline mb-4">AI Intervention Assistant</h3>
+                            <p className="text-lg opacity-70 leading-relaxed max-w-2xl mb-6 flex-1">
+                                Simply select your student, goal, session time, and difficulty. The AI instantly generates a structured classroom session, giving you back hours of lesson planning without losing control.
+                            </p>
+                            <span className="text-sm font-semibold text-[var(--color-primary)] group-hover:underline">Click to view how to use →</span>
+                        </div>
                     </div>
 
                     <div
                         onClick={() => setSelectedFeature(featureDetails.iep)}
-                        className="bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-blue-500 transition-colors cursor-pointer group"
+                        className="bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-blue-500 transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
-                        <div className="w-12 h-12 rounded-full bg-blue-500 bg-opacity-20 text-blue-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <BookOpen size={24} />
+                        <div className="w-full h-40 sm:h-56 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800" alt="IEP Manager" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-blue-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <BookOpen size={24} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">Student Profile & IEP Manager</h3>
-                        <p className="opacity-70 leading-relaxed mb-4">
-                            Track individual learning strengths, challenges, and goals efficiently.
-                        </p>
-                        <span className="text-sm font-semibold text-blue-500 group-hover:underline">Click to view how to use →</span>
+                        <div className="px-8 sm:px-10 pb-8 sm:pb-10 flex-1 flex flex-col">
+                            <h3 className="text-2xl font-headline mb-3">Student Profile & IEP Manager</h3>
+                            <p className="opacity-70 leading-relaxed mb-6 flex-1">
+                                Track individual learning strengths, challenges, and goals efficiently.
+                            </p>
+                            <span className="text-sm font-semibold text-blue-500 group-hover:underline">Click to view how to use →</span>
+                        </div>
                     </div>
 
                     <div
                         onClick={() => setSelectedFeature(featureDetails.studio)}
-                        className="bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-emerald-500 transition-colors cursor-pointer group"
+                        className="bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-emerald-500 transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
-                        <div className="w-12 h-12 rounded-full bg-emerald-500 bg-opacity-20 text-emerald-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <Layers size={24} />
+                        <div className="w-full h-40 sm:h-56 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800" alt="Resource Studio" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-emerald-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <Layers size={24} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">Resource Studio</h3>
-                        <p className="opacity-70 leading-relaxed mb-4">
-                            Generate and instantly print tailored flashcards, visual schedules, and token boards.
-                        </p>
-                        <span className="text-sm font-semibold text-emerald-500 group-hover:underline">Click to view how to use →</span>
+                        <div className="px-8 sm:px-10 pb-8 sm:pb-10 flex-1 flex flex-col">
+                            <h3 className="text-2xl font-headline mb-3">Resource Studio</h3>
+                            <p className="opacity-70 leading-relaxed mb-6 flex-1">
+                                Generate and instantly print tailored flashcards, visual schedules, and token boards.
+                            </p>
+                            <span className="text-sm font-semibold text-emerald-500 group-hover:underline">Click to view how to use →</span>
+                        </div>
                     </div>
 
                     <div
                         onClick={() => setSelectedFeature(featureDetails.reports)}
-                        className="md:col-span-2 bg-[var(--color-surface)] p-8 sm:p-12 rounded-3xl border border-[var(--color-border)] hover:border-purple-500 transition-colors cursor-pointer group"
+                        className="md:col-span-2 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-purple-500 transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
-                        <div className="w-12 h-12 rounded-full bg-purple-500 bg-opacity-20 text-purple-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <LineChart size={24} />
+                        <div className="w-full h-48 sm:h-64 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=1200" alt="Parent Reports" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-purple-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <LineChart size={24} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">AI Parent Reports & Dashboard</h3>
-                        <p className="opacity-70 leading-relaxed max-w-md mb-4">
-                            Automatically convert short teacher observations into professional, encouraging parent reports. Monitor historic growth timelines with Duolingo-style progression charts.
-                        </p>
-                        <span className="text-sm font-semibold text-purple-500 group-hover:underline">Click to view how to use →</span>
+                        <div className="px-8 sm:px-12 pb-8 sm:pb-12 flex-1 flex flex-col">
+                            <h3 className="text-3xl font-headline mb-4">AI Parent Reports & Dashboard</h3>
+                            <p className="text-lg opacity-70 leading-relaxed max-w-2xl mb-6 flex-1">
+                                Automatically convert short teacher observations into professional, encouraging parent reports. Monitor historic growth timelines with Duolingo-style progression charts.
+                            </p>
+                            <span className="text-sm font-semibold text-purple-500 group-hover:underline">Click to view how to use →</span>
+                        </div>
                     </div>
                 </div>
             </section>
