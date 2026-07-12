@@ -190,14 +190,20 @@ export function LandingPage() {
                         whileHover={{ y: -6, scale: 1.01 }}
                         whileTap={{ scale: 0.98 }}
                         transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                        className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
-                        <div className="w-12 h-12 rounded-full bg-[var(--color-primary)] bg-opacity-20 text-[var(--color-primary)] flex items-center justify-center mb-5">
-                            <MapPin size={24} />
+                        <div className="w-full h-40 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?auto=format&fit=crop&q=80&w=800" alt="Map" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--color-primary)] text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <MapPin size={20} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">Nearby NGOs Map</h3>
-                        <p className="opacity-70 leading-relaxed mb-4">Discover special education NGOs, therapy centers, and inclusive schools near you with a live preview map—no account required.</p>
-                        <span className="text-sm font-semibold text-[var(--color-primary)] group-hover:underline">Preview local support networks →</span>
+                        <div className="px-8 pb-8 flex-1 flex flex-col">
+                            <h3 className="text-2xl font-headline mb-3">Nearby NGOs Map</h3>
+                            <p className="opacity-70 leading-relaxed mb-4 flex-1">Discover special education NGOs, therapy centers, and inclusive schools near you with a live preview map—no account required.</p>
+                            <span className="text-sm font-semibold text-[var(--color-primary)] group-hover:underline">Preview local support networks →</span>
+                        </div>
                     </motion.button>
 
                     <motion.button
@@ -205,14 +211,20 @@ export function LandingPage() {
                         whileHover={{ y: -6, scale: 1.01 }}
                         whileTap={{ scale: 0.98 }}
                         transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                        className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
-                        <div className="w-12 h-12 rounded-full bg-yellow-500 bg-opacity-20 text-yellow-500 flex items-center justify-center mb-5">
-                            <HeartHandshake size={24} />
+                        <div className="w-full h-40 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=800" alt="Community" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-yellow-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <HeartHandshake size={20} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">Why Special Ed Matters</h3>
-                        <p className="opacity-70 leading-relaxed mb-4">Read an inspiring, research-backed overview of how early support and inclusive learning unlock lifelong potential for neurodivergent students.</p>
-                        <span className="text-sm font-semibold text-yellow-500 group-hover:underline">Learn why every child deserves access →</span>
+                        <div className="px-8 pb-8 flex-1 flex flex-col">
+                            <h3 className="text-2xl font-headline mb-3">Why Special Ed Matters</h3>
+                            <p className="opacity-70 leading-relaxed mb-4 flex-1">Read an inspiring, research-backed overview of how early support and inclusive learning unlock lifelong potential for neurodivergent students.</p>
+                            <span className="text-sm font-semibold text-yellow-500 group-hover:underline">Learn why every child deserves access →</span>
+                        </div>
                     </motion.button>
 
                     <motion.button
@@ -220,14 +232,20 @@ export function LandingPage() {
                         whileHover={{ y: -6, scale: 1.01 }}
                         whileTap={{ scale: 0.98 }}
                         transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                        className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
-                        <div className="w-12 h-12 rounded-full bg-emerald-500 bg-opacity-20 text-emerald-500 flex items-center justify-center mb-5">
-                            <Award size={24} />
+                        <div className="w-full h-40 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800" alt="School Awards" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-emerald-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <Award size={20} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">Champion Your School</h3>
-                        <p className="opacity-70 leading-relaxed mb-4">See why inclusive schools should be celebrated for their creativity, resilience, and the life-changing support they provide for families.</p>
-                        <span className="text-sm font-semibold text-emerald-500 group-hover:underline">Explore school success stories →</span>
+                        <div className="px-8 pb-8 flex-1 flex flex-col">
+                            <h3 className="text-2xl font-headline mb-3">Champion Your School</h3>
+                            <p className="opacity-70 leading-relaxed mb-4 flex-1">See why inclusive schools should be celebrated for their creativity, resilience, and the life-changing support they provide for families.</p>
+                            <span className="text-sm font-semibold text-emerald-500 group-hover:underline">Explore school success stories →</span>
+                        </div>
                     </motion.button>
 
                     <motion.button
@@ -235,14 +253,20 @@ export function LandingPage() {
                         whileHover={{ y: -6, scale: 1.01 }}
                         whileTap={{ scale: 0.98 }}
                         transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-                        className="group bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left"
+                        className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
-                        <div className="w-12 h-12 rounded-full bg-purple-500 bg-opacity-20 text-purple-500 flex items-center justify-center mb-5">
-                            <Trophy size={24} />
+                        <div className="w-full h-40 overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1492538368677-f6e0afe31d90?auto=format&fit=crop&q=80&w=800" alt="Careers" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
+                            <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-purple-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
+                                <Trophy size={20} />
+                            </div>
                         </div>
-                        <h3 className="text-2xl font-headline mb-3">Careers & Competitions</h3>
-                        <p className="opacity-70 leading-relaxed mb-4">Discover meaningful career paths and student competitions designed to celebrate ability, skill-building, and future independence.</p>
-                        <span className="text-sm font-semibold text-purple-500 group-hover:underline">See opportunities for students →</span>
+                        <div className="px-8 pb-8 flex-1 flex flex-col">
+                            <h3 className="text-2xl font-headline mb-3">Careers & Competitions</h3>
+                            <p className="opacity-70 leading-relaxed mb-4 flex-1">Discover meaningful career paths and student competitions designed to celebrate ability, skill-building, and future independence.</p>
+                            <span className="text-sm font-semibold text-purple-500 group-hover:underline">See opportunities for students →</span>
+                        </div>
                     </motion.button>
                 </div>
             </section>
