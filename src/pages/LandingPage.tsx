@@ -361,6 +361,65 @@ export function LandingPage() {
                 </div>
             </section>
 
+            {/* ── How It Works (Step-by-Step) ── */}
+            <section id="how-it-works" className="px-6 sm:px-12 py-24 sm:py-32 bg-[var(--color-bg-base)] border-t border-[var(--color-border)] relative overflow-hidden">
+                <div className="absolute top-1/2 left-0 w-96 h-96 bg-[var(--color-primary)] rounded-full blur-[120px] opacity-10 -translate-y-1/2 pointer-events-none" />
+
+                <div className="max-w-4xl mx-auto relative z-10">
+                    <div className="text-center mb-20">
+                        <h3 className="text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)] mb-3">Implementation Flow</h3>
+                        <h2 className="text-4xl sm:text-5xl font-headline mb-4">How Kramik Works</h2>
+                        <p className="text-xl opacity-60 max-w-2xl mx-auto">From institutional setup to daily classroom success in four simple steps.</p>
+                    </div>
+
+                    <div className="relative border-l-4 border-[var(--color-primary)]/20 ml-6 md:ml-12 pl-8 md:pl-16 space-y-12">
+                        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.5 }} className="relative bg-[var(--color-surface)] p-8 md:p-10 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow">
+                            <div className="absolute -left-[48px] md:-left-[80px] top-10 w-8 h-8 rounded-full bg-[var(--color-primary)] border-4 border-[var(--color-bg-base)] shadow-sm flex items-center justify-center">
+                                <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                            </div>
+                            <span className="text-[var(--color-primary)] font-bold tracking-widest uppercase text-sm mb-3 block">Step 01</span>
+                            <h3 className="text-2xl sm:text-3xl font-headline mb-4">School Registration</h3>
+                            <p className="text-lg opacity-70 leading-relaxed">
+                                The School Administrator creates a master account and registers the institution on the Kramik platform, establishing a secure organizational workspace.
+                            </p>
+                        </motion.div>
+
+                        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.5, delay: 0.1 }} className="relative bg-[var(--color-surface)] p-8 md:p-10 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow">
+                            <div className="absolute -left-[48px] md:-left-[80px] top-10 w-8 h-8 rounded-full bg-blue-500 border-4 border-[var(--color-bg-base)] shadow-sm flex items-center justify-center">
+                                <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                            </div>
+                            <span className="text-blue-500 font-bold tracking-widest uppercase text-sm mb-3 block">Step 02</span>
+                            <h3 className="text-2xl sm:text-3xl font-headline mb-4">Teacher Provisioning</h3>
+                            <p className="text-lg opacity-70 leading-relaxed">
+                                The Administrator uses the School Dashboard to add educators to the system. Each teacher securely receives credentials linking them to the master workspace.
+                            </p>
+                        </motion.div>
+
+                        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.5, delay: 0.2 }} className="relative bg-[var(--color-surface)] p-8 md:p-10 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow">
+                            <div className="absolute -left-[48px] md:-left-[80px] top-10 w-8 h-8 rounded-full bg-emerald-500 border-4 border-[var(--color-bg-base)] shadow-sm flex items-center justify-center">
+                                <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                            </div>
+                            <span className="text-emerald-500 font-bold tracking-widest uppercase text-sm mb-3 block">Step 03</span>
+                            <h3 className="text-2xl sm:text-3xl font-headline mb-4">Caseload & Profile Setup</h3>
+                            <p className="text-lg opacity-70 leading-relaxed">
+                                Teachers log in and build their student database. They digitize actionable IEPs, inputting individual learning strengths, sensory triggers, and targeted behavioral goals.
+                            </p>
+                        </motion.div>
+
+                        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.5, delay: 0.3 }} className="relative bg-[var(--color-surface)] p-8 md:p-10 rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow">
+                            <div className="absolute -left-[48px] md:-left-[80px] top-10 w-8 h-8 rounded-full bg-purple-500 border-4 border-[var(--color-bg-base)] shadow-sm flex items-center justify-center">
+                                <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                            </div>
+                            <span className="text-purple-500 font-bold tracking-widest uppercase text-sm mb-3 block">Step 04</span>
+                            <h3 className="text-2xl sm:text-3xl font-headline mb-4">AI Execution & Continuity</h3>
+                            <p className="text-lg opacity-70 leading-relaxed">
+                                Teachers instantly generate daily intervention plans and printable resources. After a session, they log brief shorthand notes, and Contextual AI crafts beautiful progress reports for parents.
+                            </p>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
             {/* ── Footer ── */}
             <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-16 px-6 sm:px-12 flex flex-col items-center text-center">
 
