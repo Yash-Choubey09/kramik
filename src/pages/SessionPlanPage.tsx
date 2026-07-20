@@ -3,6 +3,11 @@ import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Printer, Sparkles, AlertCircle, CheckCircle2, Clock, Signal } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useChildren } from '@/hooks/useChildren';
+import bubbleImg from '@/assets/session_visuals/bubble_pop_visual.png';
+import mirrorImg from '@/assets/session_visuals/mirror_mimic_visual.png';
+import { ImageCarousel } from '@/components/ImageCarousel';
+import { ExportButtons } from '@/components/ExportButtons';
+
 
 interface SessionPlanResponse {
     isMock?: boolean;
@@ -181,6 +186,8 @@ export function SessionPlanPage() {
                                     <span className="bg-[var(--color-primary)] bg-opacity-10 dark:bg-opacity-20 px-3 py-1 rounded">{difficulty}</span>
                                 </div>
                                 <p className="text-[var(--color-text-muted)] border-l-2 border-[var(--color-primary)] pl-4 py-1 italic">
+                                    <ImageCarousel images={[bubbleImg, mirrorImg]} />
+                                    <ExportButtons plan={plan} />
                                     Focus: {goal.text}
                                 </p>
                             </div>
