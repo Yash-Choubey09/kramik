@@ -111,9 +111,9 @@ export function LandingPage() {
 
                 {/* Hero image strip */}
                 <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3 }} className="mt-20 w-full grid grid-cols-1 md:grid-cols-3 gap-6 rounded-3xl overflow-hidden shadow-2xl">
-                    <img src="/home-visuals/inclusive-classroom.svg" alt="Inclusive classroom with children learning together" className="h-64 md:h-80 w-full object-cover rounded-3xl" />
-                    <img src="/home-visuals/teacher-support.svg" alt="Teacher guiding students in a supportive classroom" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
-                    <img src="/home-visuals/special-needs-school.svg" alt="Special needs school classroom activity" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
+                    <img src="/home-visuals/children-playing.svg" alt="Special needs children playing together" className="h-64 md:h-80 w-full object-cover rounded-3xl" />
+                    <img src="/home-visuals/inclusive-school.svg" alt="Inclusive special needs school building" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
+                    <img src="/home-visuals/special-needs-school.svg" alt="Special needs classroom with teacher support" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
                 </motion.div>
             </section>
 

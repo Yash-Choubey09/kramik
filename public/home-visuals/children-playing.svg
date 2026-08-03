@@ -1,27 +1,30 @@
 <svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F4FFF8"/>
-      <stop offset="1" stop-color="#FFF3D6"/>
+      <stop stop-color="#E8FFF3"/>
+      <stop offset="1" stop-color="#FFF2D8"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="800" rx="56" fill="url(#bg)"/>
-  <path d="M0 620C120 540 240 530 340 570C420 602 490 650 600 640C710 630 790 570 880 550C1010 520 1110 560 1200 590V800H0V620Z" fill="#9FE0A7"/>
-  <circle cx="250" cy="300" r="64" fill="#F4C8A7"/>
-  <circle cx="480" cy="280" r="64" fill="#E8BE98"/>
-  <circle cx="730" cy="300" r="64" fill="#F0D0B4"/>
-  <circle cx="930" cy="280" r="64" fill="#ECC8A5"/>
-  <path d="M198 352C222 318 256 300 294 300C332 300 366 318 390 352" stroke="#3D7E5E" stroke-width="18" stroke-linecap="round"/>
-  <path d="M430 336C454 302 488 284 526 284C564 284 598 302 622 336" stroke="#9A5C3B" stroke-width="18" stroke-linecap="round"/>
-  <path d="M682 352C706 318 740 300 778 300C816 300 850 318 874 352" stroke="#4D6AA8" stroke-width="18" stroke-linecap="round"/>
-  <path d="M882 336C906 302 940 284 978 284C1016 284 1050 302 1074 336" stroke="#B46A34" stroke-width="18" stroke-linecap="round"/>
-  <circle cx="248" cy="300" r="18" fill="#FFF8F2"/>
-  <circle cx="480" cy="280" r="18" fill="#FFF8F2"/>
-  <circle cx="730" cy="300" r="18" fill="#FFF8F2"/>
-  <circle cx="930" cy="280" r="18" fill="#FFF8F2"/>
-  <rect x="350" y="450" width="500" height="24" rx="12" fill="#FFD56B"/>
-  <circle cx="430" cy="460" r="18" fill="#FF8A65"/>
-  <circle cx="600" cy="460" r="18" fill="#4FC3F7"/>
-  <circle cx="760" cy="460" r="18" fill="#7E57C2"/>
-  <text x="600" y="720" text-anchor="middle" fill="#4A6A48" font-family="Arial, sans-serif" font-size="44" font-weight="700">Children Playing</text>
+  <circle cx="160" cy="130" r="58" fill="#FFD56B" opacity="0.9"/>
+  <path d="M0 640C120 590 230 565 350 590C460 613 560 666 680 650C800 633 900 560 1020 545C1090 536 1142 548 1200 570V800H0V640Z" fill="#8FD3A8"/>
+  <path d="M250 610C310 530 368 500 442 500C518 500 576 544 640 544C708 544 756 502 824 502C890 502 946 538 1000 590" stroke="#4E8B67" stroke-width="18" stroke-linecap="round"/>
+  <path d="M350 590C350 510 352 458 384 420C416 382 470 362 520 362C568 362 612 380 646 418C678 454 682 506 682 590" stroke="#6E543B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M864 594C864 510 862 458 830 420C798 382 744 362 694 362C646 362 602 380 568 418C536 454 532 506 532 590" stroke="#6E543B" stroke-width="16" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="434" cy="316" r="46" fill="#F4C8A7"/>
+  <circle cx="790" cy="316" r="46" fill="#EBC19A"/>
+  <circle cx="612" cy="280" r="50" fill="#F0D0B4"/>
+  <path d="M402 318C420 286 448 270 478 270C508 270 536 286 554 318" stroke="#3D7E5E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M754 318C772 286 800 270 830 270C860 270 888 286 906 318" stroke="#4D6AA8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M574 320C590 288 612 272 636 272C660 272 682 288 698 320" stroke="#A45E38" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="434" cy="316" r="16" fill="#FFF8F2"/>
+  <circle cx="790" cy="316" r="16" fill="#FFF8F2"/>
+  <circle cx="612" cy="280" r="18" fill="#FFF8F2"/>
+  <path d="M470 466C490 430 520 410 558 410C596 410 626 430 646 466" stroke="#3D7E5E" stroke-width="18" stroke-linecap="round"/>
+  <path d="M560 434L620 434" stroke="#FF8A65" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="270" cy="470" r="34" fill="#5CC8F2"/>
+  <circle cx="930" cy="470" r="34" fill="#FFB74D"/>
+  <path d="M248 470H292" stroke="#2F6F83" stroke-width="10" stroke-linecap="round"/>
+  <path d="M908 470H952" stroke="#A15B14" stroke-width="10" stroke-linecap="round"/>
+  <text x="600" y="720" text-anchor="middle" fill="#3E6350" font-family="Arial, sans-serif" font-size="44" font-weight="700">Children Playing</text>
 </svg>
