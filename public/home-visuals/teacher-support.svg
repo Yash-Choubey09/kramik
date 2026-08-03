@@ -1,0 +1,20 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3F7FF"/>
+      <stop offset="1" stop-color="#E3FFF4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="56" fill="url(#bg2)"/>
+  <rect x="160" y="180" width="880" height="420" rx="44" fill="#FFFFFF" fill-opacity="0.75"/>
+  <circle cx="420" cy="345" r="78" fill="#F4C8A7"/>
+  <circle cx="770" cy="355" r="82" fill="#F0C39C"/>
+  <path d="M350 338C370 280 414 250 466 254C522 258 560 292 578 350C550 336 528 334 502 342C474 351 450 365 422 366C394 366 370 354 350 338Z" fill="#394046"/>
+  <path d="M698 350C720 290 768 258 824 262C886 267 926 304 944 366C916 352 892 350 866 358C838 367 814 381 786 382C756 383 720 370 698 350Z" fill="#354B5E"/>
+  <rect x="482" y="300" width="190" height="70" rx="35" fill="#A6D9FF"/>
+  <path d="M420 422C450 380 490 360 530 360C572 360 606 382 622 422" stroke="#3A7D4F" stroke-width="20" stroke-linecap="round"/>
+  <path d="M770 430C792 396 824 378 858 378C896 378 928 398 946 430" stroke="#A45E38" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="593" cy="335" r="42" fill="#FFF7F0" opacity="0.95"/>
+  <path d="M560 360C585 392 608 408 636 418" stroke="#5AA66A" stroke-width="18" stroke-linecap="round"/>
+  <text x="600" y="710" text-anchor="middle" fill="#355B4C" font-family="Arial, sans-serif" font-size="44" font-weight="700">Teacher Support</text>
+</svg>

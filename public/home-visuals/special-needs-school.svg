@@ -1,0 +1,24 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF4F7"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="56" fill="url(#bg3)"/>
+  <path d="M220 520L600 250L980 520V650H220V520Z" fill="#D89B73"/>
+  <rect x="330" y="430" width="180" height="220" rx="24" fill="#FFF8F1"/>
+  <rect x="690" y="430" width="180" height="220" rx="24" fill="#FFF8F1"/>
+  <rect x="520" y="500" width="160" height="150" rx="20" fill="#FFF8F1"/>
+  <rect x="560" y="560" width="80" height="90" rx="14" fill="#A7D7FF"/>
+  <circle cx="420" cy="390" r="50" fill="#F1C6A2"/>
+  <circle cx="780" cy="390" r="50" fill="#E9BE95"/>
+  <circle cx="600" cy="340" r="56" fill="#F7C7A5"/>
+  <path d="M380 388C402 356 436 340 474 340C512 340 548 356 570 388" stroke="#3A7D4F" stroke-width="18" stroke-linecap="round"/>
+  <path d="M740 388C762 356 796 340 834 340C872 340 908 356 930 388" stroke="#4E6C9D" stroke-width="18" stroke-linecap="round"/>
+  <path d="M555 406C570 382 586 370 600 370C614 370 630 382 645 406" stroke="#A45E38" stroke-width="18" stroke-linecap="round"/>
+  <rect x="520" y="210" width="160" height="110" rx="24" fill="#FFF7CC"/>
+  <path d="M600 210V320" stroke="#B98A00" stroke-width="16" stroke-linecap="round"/>
+  <path d="M520 265H680" stroke="#B98A00" stroke-width="16" stroke-linecap="round"/>
+  <text x="600" y="730" text-anchor="middle" fill="#6B4A44" font-family="Arial, sans-serif" font-size="44" font-weight="700">Special Needs School</text>
+</svg>

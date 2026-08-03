@@ -1,0 +1,33 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF6E8"/>
+      <stop offset="1" stop-color="#DDF0FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="56" fill="url(#bg)"/>
+  <rect x="180" y="150" width="840" height="450" rx="40" fill="#FFFFFF" fill-opacity="0.78"/>
+  <rect x="235" y="205" width="730" height="320" rx="28" fill="#EAF7EF"/>
+  <rect x="270" y="245" width="260" height="180" rx="24" fill="#CDE8FF"/>
+  <rect x="570" y="245" width="360" height="180" rx="24" fill="#FFE3D4"/>
+  <circle cx="338" cy="328" r="42" fill="#F7C7A5"/>
+  <circle cx="444" cy="328" r="42" fill="#EBC19A"/>
+  <circle cx="640" cy="328" r="42" fill="#F4D0B7"/>
+  <circle cx="748" cy="328" r="42" fill="#ECC8A5"/>
+  <circle cx="854" cy="328" r="42" fill="#F7C7A5"/>
+  <path d="M305 401C322 368 356 348 394 348C432 348 466 368 483 401" stroke="#3D7E5E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M608 401C625 368 659 348 697 348C735 348 769 368 786 401" stroke="#9A5C3B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M840 401C857 368 891 348 929 348C967 348 1001 368 1018 401" stroke="#4D6AA8" stroke-width="16" stroke-linecap="round"/>
+  <rect x="260" y="465" width="680" height="36" rx="18" fill="#B6D7A8"/>
+  <circle cx="320" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="380" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="440" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="500" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="560" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="620" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="680" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="740" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="800" cy="475" r="14" fill="#FFF7F0"/>
+  <circle cx="860" cy="475" r="14" fill="#FFF7F0"/>
+  <text x="600" y="710" text-anchor="middle" fill="#38596A" font-family="Arial, sans-serif" font-size="44" font-weight="700">Inclusive Classroom</text>
+</svg>

@@ -111,9 +111,9 @@ export function LandingPage() {
 
                 {/* Hero image strip */}
                 <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3 }} className="mt-20 w-full grid grid-cols-1 md:grid-cols-3 gap-6 rounded-3xl overflow-hidden shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Inclusive classroom with children learning together" className="h-64 md:h-80 w-full object-cover rounded-3xl" />
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Teacher guiding students in a supportive classroom" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
-                    <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Special needs school classroom activity" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
+                    <img src="/home-visuals/inclusive-classroom.svg" alt="Inclusive classroom with children learning together" className="h-64 md:h-80 w-full object-cover rounded-3xl" />
+                    <img src="/home-visuals/teacher-support.svg" alt="Teacher guiding students in a supportive classroom" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
+                    <img src="/home-visuals/special-needs-school.svg" alt="Special needs school classroom activity" className="h-64 md:h-80 w-full object-cover hidden md:block rounded-3xl" />
                 </motion.div>
             </section>
 
@@ -134,7 +134,7 @@ export function LandingPage() {
                             </p>
                         </motion.div>
                         <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} className="relative h-[300px] sm:h-[450px]">
-                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Supportive special education classroom" className="absolute inset-0 w-full h-full object-cover rounded-3xl shadow-xl grayscale contrast-125 opacity-80" />
+                            <img src="/home-visuals/supportive-classroom.svg" alt="Supportive special education classroom" className="absolute inset-0 w-full h-full object-cover rounded-3xl shadow-xl grayscale contrast-125 opacity-80" />
                             <div className="absolute inset-0 bg-red-900 bg-opacity-20 rounded-3xl mix-blend-overlay"></div>
                         </motion.div>
                     </div>
@@ -156,7 +156,7 @@ export function LandingPage() {
                             </ul>
                         </motion.div>
                         <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} className="md:order-1 h-[300px] sm:h-[450px]">
-                            <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Children learning in an inclusive special needs school" className="w-full h-full object-cover rounded-3xl shadow-xl" />
+                            <img src="/home-visuals/inclusive-school.svg" alt="Children learning in an inclusive special needs school" className="w-full h-full object-cover rounded-3xl shadow-xl" />
                         </motion.div>
                     </div>
 
@@ -193,7 +193,7 @@ export function LandingPage() {
                         className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
                         <div className="w-full h-40 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Inclusive school classroom" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/inclusive-classroom.svg" alt="Inclusive school classroom" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--color-primary)] text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <MapPin size={20} />
@@ -214,7 +214,7 @@ export function LandingPage() {
                         className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
                         <div className="w-full h-40 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Children learning and playing together" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/children-playing.svg" alt="Children learning and playing together" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-yellow-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <HeartHandshake size={20} />
@@ -235,7 +235,7 @@ export function LandingPage() {
                         className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
                         <div className="w-full h-40 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Special needs school community" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/special-needs-school.svg" alt="Special needs school community" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-emerald-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <Award size={20} />
@@ -256,7 +256,7 @@ export function LandingPage() {
                         className="group bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] shadow-sm hover:shadow-md transition-shadow text-left overflow-hidden flex flex-col"
                     >
                         <div className="w-full h-40 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Inclusive learning and guidance" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/teacher-support.svg" alt="Inclusive learning and guidance" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-purple-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <Trophy size={20} />
@@ -284,7 +284,7 @@ export function LandingPage() {
                         className="md:col-span-2 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-[var(--color-primary)] transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
                         <div className="w-full h-48 sm:h-64 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Teacher supporting special needs children" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/teacher-support.svg" alt="Teacher supporting special needs children" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-[var(--color-primary)] text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <Sparkles size={24} />
@@ -304,7 +304,7 @@ export function LandingPage() {
                         className="bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-blue-500 transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
                         <div className="w-full h-40 sm:h-56 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Special education classroom profile" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/special-needs-school.svg" alt="Special education classroom profile" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-blue-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <BookOpen size={24} />
@@ -324,7 +324,7 @@ export function LandingPage() {
                         className="bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-emerald-500 transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
                         <div className="w-full h-40 sm:h-56 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Children using learning resources" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/inclusive-school.svg" alt="Children using learning resources" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-emerald-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <Layers size={24} />
@@ -344,7 +344,7 @@ export function LandingPage() {
                         className="md:col-span-2 bg-[var(--color-surface)] rounded-3xl border border-[var(--color-border)] hover:border-purple-500 transition-colors cursor-pointer group overflow-hidden flex flex-col shadow-sm hover:shadow-md"
                     >
                         <div className="w-full h-48 sm:h-64 overflow-hidden relative mb-6">
-                            <img src="https://images.unsplash.com/photo-1734542021477-15bbc93f6f32?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Inclusive classroom progress dashboard" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img src="/home-visuals/inclusive-classroom.svg" alt="Inclusive classroom progress dashboard" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] to-transparent opacity-80" />
                             <div className="absolute top-6 left-6 sm:top-8 sm:left-8 w-12 h-12 rounded-full bg-purple-500 text-white shadow-lg flex items-center justify-center backdrop-blur-sm bg-opacity-90">
                                 <LineChart size={24} />
