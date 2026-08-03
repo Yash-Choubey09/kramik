@@ -1,0 +1,27 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4FFF8"/>
+      <stop offset="1" stop-color="#FFF3D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="56" fill="url(#bg)"/>
+  <path d="M0 620C120 540 240 530 340 570C420 602 490 650 600 640C710 630 790 570 880 550C1010 520 1110 560 1200 590V800H0V620Z" fill="#9FE0A7"/>
+  <circle cx="250" cy="300" r="64" fill="#F4C8A7"/>
+  <circle cx="480" cy="280" r="64" fill="#E8BE98"/>
+  <circle cx="730" cy="300" r="64" fill="#F0D0B4"/>
+  <circle cx="930" cy="280" r="64" fill="#ECC8A5"/>
+  <path d="M198 352C222 318 256 300 294 300C332 300 366 318 390 352" stroke="#3D7E5E" stroke-width="18" stroke-linecap="round"/>
+  <path d="M430 336C454 302 488 284 526 284C564 284 598 302 622 336" stroke="#9A5C3B" stroke-width="18" stroke-linecap="round"/>
+  <path d="M682 352C706 318 740 300 778 300C816 300 850 318 874 352" stroke="#4D6AA8" stroke-width="18" stroke-linecap="round"/>
+  <path d="M882 336C906 302 940 284 978 284C1016 284 1050 302 1074 336" stroke="#B46A34" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="248" cy="300" r="18" fill="#FFF8F2"/>
+  <circle cx="480" cy="280" r="18" fill="#FFF8F2"/>
+  <circle cx="730" cy="300" r="18" fill="#FFF8F2"/>
+  <circle cx="930" cy="280" r="18" fill="#FFF8F2"/>
+  <rect x="350" y="450" width="500" height="24" rx="12" fill="#FFD56B"/>
+  <circle cx="430" cy="460" r="18" fill="#FF8A65"/>
+  <circle cx="600" cy="460" r="18" fill="#4FC3F7"/>
+  <circle cx="760" cy="460" r="18" fill="#7E57C2"/>
+  <text x="600" y="720" text-anchor="middle" fill="#4A6A48" font-family="Arial, sans-serif" font-size="44" font-weight="700">Children Playing</text>
+</svg>

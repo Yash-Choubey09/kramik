@@ -1,0 +1,24 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7EE"/>
+      <stop offset="1" stop-color="#E4F4FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="56" fill="url(#bg)"/>
+  <rect x="210" y="180" width="780" height="430" rx="36" fill="#FFFFFF" fill-opacity="0.78"/>
+  <rect x="270" y="240" width="660" height="260" rx="28" fill="#F2FAF4"/>
+  <rect x="310" y="280" width="180" height="150" rx="22" fill="#D8ECFF"/>
+  <rect x="520" y="280" width="180" height="150" rx="22" fill="#FCE1D0"/>
+  <rect x="730" y="280" width="160" height="150" rx="22" fill="#E7E2FF"/>
+  <circle cx="400" cy="355" r="40" fill="#F4C8A7"/>
+  <circle cx="610" cy="355" r="40" fill="#E8BE98"/>
+  <circle cx="810" cy="355" r="40" fill="#F0D0B4"/>
+  <path d="M366 410C380 382 404 368 430 368C458 368 482 382 496 410" stroke="#3D7E5E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M576 410C590 382 614 368 640 368C668 368 692 382 706 410" stroke="#9A5C3B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M776 410C790 382 814 368 840 368C868 368 892 382 906 410" stroke="#5D6BAE" stroke-width="16" stroke-linecap="round"/>
+  <rect x="275" y="520" width="650" height="30" rx="15" fill="#B6D7A8"/>
+  <path d="M600 180V140" stroke="#B98A00" stroke-width="14" stroke-linecap="round"/>
+  <path d="M560 140H640" stroke="#B98A00" stroke-width="14" stroke-linecap="round"/>
+  <text x="600" y="700" text-anchor="middle" fill="#4C5B60" font-family="Arial, sans-serif" font-size="44" font-weight="700">Inclusive School</text>
+</svg>
