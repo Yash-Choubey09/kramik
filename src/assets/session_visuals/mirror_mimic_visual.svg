@@ -1,0 +1,31 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7F0"/>
+      <stop offset="1" stop-color="#FFE0C7"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="320" y1="120" x2="880" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7A4C2B"/>
+      <stop offset="1" stop-color="#C07944"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="56" fill="url(#bg2)"/>
+  <circle cx="930" cy="150" r="58" fill="#FFD46A" opacity="0.9"/>
+  <path d="M0 650C150 610 250 620 360 660C500 712 610 708 730 664C860 616 980 598 1200 650V800H0V650Z" fill="#F1C08A"/>
+  <rect x="410" y="130" width="380" height="520" rx="42" fill="url(#frame)"/>
+  <rect x="452" y="172" width="296" height="436" rx="28" fill="#FFFDF9"/>
+  <path d="M475 516C505 466 536 438 576 438C616 438 641 460 676 460C710 460 736 440 768 404V594H475V516Z" fill="#D9EEF7"/>
+  <circle cx="535" cy="280" r="56" fill="#F7C7A5"/>
+  <path d="M490 270C510 222 560 202 610 214C664 228 692 258 704 320C681 302 662 297 635 304C612 310 590 320 566 319C538 318 510 304 490 270Z" fill="#3A2B24"/>
+  <path d="M560 340C584 352 607 352 632 340" stroke="#6B3D26" stroke-width="8" stroke-linecap="round"/>
+  <path d="M535 282C534 278 531 275 528 275" stroke="#6B3D26" stroke-width="6" stroke-linecap="round"/>
+  <path d="M590 282C589 278 586 275 583 275" stroke="#6B3D26" stroke-width="6" stroke-linecap="round"/>
+  <path d="M860 206C852 178 820 162 794 170" stroke="#8B5B39" stroke-width="18" stroke-linecap="round"/>
+  <path d="M858 208C832 210 808 222 792 248" stroke="#8B5B39" stroke-width="18" stroke-linecap="round"/>
+  <path d="M824 284C854 296 872 316 876 348" stroke="#8B5B39" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="860" cy="206" r="36" fill="#F7C7A5"/>
+  <path d="M842 202C848 178 866 164 886 166C906 168 922 182 926 204C909 194 892 192 874 196C858 200 850 206 842 202Z" fill="#4A3127"/>
+  <path d="M840 292C836 326 824 352 800 376" stroke="#8B5B39" stroke-width="18" stroke-linecap="round"/>
+  <path d="M860 240C888 252 906 276 912 306" stroke="#8B5B39" stroke-width="18" stroke-linecap="round"/>
+  <text x="600" y="730" text-anchor="middle" fill="#8B5B39" font-family="Arial, sans-serif" font-size="44" font-weight="700">Mirror Mimic</text>
+</svg>

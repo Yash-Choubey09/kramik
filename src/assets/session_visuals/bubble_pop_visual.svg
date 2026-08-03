@@ -1,0 +1,30 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FAFC"/>
+      <stop offset="1" stop-color="#D8F3FF"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="160" y1="120" x2="260" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD36B"/>
+      <stop offset="1" stop-color="#FF9F43"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="56" fill="url(#bg)"/>
+  <circle cx="180" cy="160" r="74" fill="url(#sun)" opacity="0.95"/>
+  <path d="M0 620C120 560 200 560 320 610C450 665 530 680 640 640C770 590 860 560 980 600C1080 632 1140 652 1200 640V800H0V620Z" fill="#9AD8A7"/>
+  <path d="M140 610C210 560 260 520 340 520C430 520 470 570 535 570C603 570 648 516 722 516C792 516 847 555 908 602" stroke="#3F8E5E" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="370" cy="330" r="126" fill="white" fill-opacity="0.16" stroke="white" stroke-opacity="0.8" stroke-width="10"/>
+  <circle cx="370" cy="330" r="88" fill="white" fill-opacity="0.16" stroke="white" stroke-opacity="0.6" stroke-width="8"/>
+  <circle cx="760" cy="286" r="92" fill="white" fill-opacity="0.18" stroke="white" stroke-opacity="0.7" stroke-width="10"/>
+  <circle cx="760" cy="286" r="62" fill="white" fill-opacity="0.1" stroke="white" stroke-opacity="0.5" stroke-width="8"/>
+  <circle cx="560" cy="210" r="54" fill="white" fill-opacity="0.22" stroke="white" stroke-opacity="0.7" stroke-width="8"/>
+  <path d="M370 330L370 460" stroke="#2F7D4E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M370 460C344 490 320 518 288 542" stroke="#2F7D4E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M370 460C398 490 422 518 454 542" stroke="#2F7D4E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M760 286L760 410" stroke="#2F7D4E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M760 410C734 438 710 462 680 486" stroke="#2F7D4E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M760 410C786 438 810 462 842 486" stroke="#2F7D4E" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="370" cy="330" r="18" fill="#FFFEFE" opacity="0.95"/>
+  <circle cx="760" cy="286" r="14" fill="#FFFEFE" opacity="0.95"/>
+  <text x="600" y="730" text-anchor="middle" fill="#245F3B" font-family="Arial, sans-serif" font-size="44" font-weight="700">Bubble Pop Focus</text>
+</svg>

@@ -3,8 +3,8 @@ import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Printer, Sparkles, AlertCircle, CheckCircle2, Clock, Signal } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useChildren } from '@/hooks/useChildren';
-import bubbleImg from '@/assets/session_visuals/bubble_pop_visual.png';
-import mirrorImg from '@/assets/session_visuals/mirror_mimic_visual.png';
+import bubbleImg from '@/assets/session_visuals/bubble_pop_visual.svg';
+import mirrorImg from '@/assets/session_visuals/mirror_mimic_visual.svg';
 import { ImageCarousel } from '@/components/ImageCarousel';
 import { ExportButtons } from '@/components/ExportButtons';
 
