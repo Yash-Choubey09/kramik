@@ -8,7 +8,6 @@ import mirrorImg from '@/assets/session_visuals/mirror_mimic_visual.png';
 import { ImageCarousel } from '@/components/ImageCarousel';
 import { ExportButtons } from '@/components/ExportButtons';
 
-
 interface SessionPlanResponse {
     isMock?: boolean;
     activities: { name: string; description: string }[];
@@ -25,17 +24,13 @@ export function SessionPlanPage() {
     const child = children.find((c) => c.id === childId);
     const goal = (goalId ? child?.goals.find((g) => g.id === goalId) : child?.goals[0]) || null;
 
-    // Configuration Phase
     const [hasStarted, setHasStarted] = useState(false);
     const [duration, setDuration] = useState('15 mins');
     const [difficulty, setDifficulty] = useState('Beginner');
 
-    // Generation Phase
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [plan, setPlan] = useState<SessionPlanResponse | null>(null);
-
-    // --- HACKATHON OFFLINE KNOWLEDGE BASE --- //
     const KNOWLEDGE_BASE: Record<string, SessionPlanResponse[]> = {
         'Improve joint attention': [
             { activities: [{ name: 'Bubble Pop Focus', description: 'Blow bubbles and have the child pop them while making eye contact with you before each pop.' }], vocabulary: [{ word: 'Pop', description: 'To break the bubble.' }, { word: 'Look', description: 'Looking at my face.' }] },
