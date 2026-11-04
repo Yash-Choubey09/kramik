@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-01T14:30:00Z",
+  "title": "Design System: KRAMIK — Lavender Classroom + Editorial Landing",
+  "extensions": {
+    "colorMeta": {
+      "plum": {
+        "role": "primary",
+        "displayName": "Deep classroom plum",
+        "canonical": "#4b3275",
+        "tonalRamp": [
+          "#21152f",
+          "#33204a",
+          "#4b3275",
+          "#67518e",
+          "#8673aa",
+          "#a99bc5",
+          "#d0c8df",
+          "#f3f0f8"
+        ]
+      },
+      "plum-hover": {
+        "role": "primary",
+        "displayName": "Plum hover",
+        "canonical": "#39245f",
+        "tonalRamp": [
+          "#1a1028",
+          "#28183f",
+          "#39245f",
+          "#59437e",
+          "#7a679a",
+          "#9e91b7",
+          "#c8c0d5",
+          "#f0edf5"
+        ]
+      },
+      "violet": {
+        "role": "secondary",
+        "displayName": "Bright lavender violet",
+        "canonical": "#7953df",
+        "tonalRamp": [
+          "#251147",
+          "#43227f",
+          "#5e3cba",
+          "#7953df",
+          "#9877e9",
+          "#b7a1f1",
+          "#d7cbf8",
+          "#f4f0fd"
+        ]
+      },
+      "blush-canvas": {
+        "role": "neutral",
+        "displayName": "Blush canvas",
+        "canonical": "#fff6f8",
+        "tonalRamp": [
+          "#3e252d",
+          "#60404a",
+          "#886570",
+          "#b18c97",
+          "#d2adb7",
+          "#e8cbd3",
+          "#f5e4e9",
+          "#fff6f8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm paper",
+        "canonical": "#fffdfd",
+        "tonalRamp": [
+          "#303030",
+          "#4c4c4c",
+          "#696969",
+          "#878787",
+          "#a6a6a6",
+          "#c4c4c4",
+          "#e2e2e2",
+          "#fffdfd"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Plum ink",
+        "canonical": "#211b35",
+        "tonalRamp": [
+          "#100d1a",
+          "#211b35",
+          "#3c354f",
+          "#585269",
+          "#757086",
+          "#94909f",
+          "#b8b5bf",
+          "#f1eff4"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted mauve ink",
+        "canonical": "#716981",
+        "tonalRamp": [
+          "#24202d",
+          "#3b3547",
+          "#534c61",
+          "#716981",
+          "#8d859b",
+          "#aaa4b4",
+          "#ccc8d2",
+          "#f2f1f4"
+        ]
+      },
+      "blush-border": {
+        "role": "neutral",
+        "displayName": "Blush divider",
+        "canonical": "#f0e3eb",
+        "tonalRamp": [
+          "#32282e",
+          "#50434b",
+          "#71616a",
+          "#95848d",
+          "#baaab2",
+          "#d6c9cf",
+          "#e9dfe4",
+          "#f0e3eb"
+        ]
+      },
+      "blush-soft": {
+        "role": "neutral",
+        "displayName": "Powder blush",
+        "canonical": "#fbf0f5",
+        "tonalRamp": [
+          "#39252d",
+          "#5a3c49",
+          "#7f5b6a",
+          "#a98090",
+          "#cda8b8",
+          "#e4c7d2",
+          "#f3e0e8",
+          "#fbf0f5"
+        ]
+      },
+      "lavender-tint": {
+        "role": "neutral",
+        "displayName": "Lavender mist",
+        "canonical": "#eee4ff",
+        "tonalRamp": [
+          "#261b38",
+          "#3e2e59",
+          "#5b467f",
+          "#7b63a5",
+          "#9f87c8",
+          "#c0afe0",
+          "#ddd2f2",
+          "#eee4ff"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Steady mint",
+        "canonical": "#168a72",
+        "tonalRamp": [
+          "#082f27",
+          "#0d5546",
+          "#11745e",
+          "#168a72",
+          "#3aa58e",
+          "#71c2b0",
+          "#b1dfd5",
+          "#eaf7f4"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Warm coral",
+        "canonical": "#bb5364",
+        "tonalRamp": [
+          "#401b22",
+          "#692b38",
+          "#913d4d",
+          "#bb5364",
+          "#cf7886",
+          "#dfa2ac",
+          "#efcbd1",
+          "#faedf0"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Peach signal",
+        "canonical": "#c26737",
+        "tonalRamp": [
+          "#3c1e11",
+          "#64321c",
+          "#904824",
+          "#c26737",
+          "#d5885f",
+          "#e4ad91",
+          "#f2d4c4",
+          "#fcf1e9"
+        ]
+      },
+      "emerging": {
+        "role": "tertiary",
+        "displayName": "Soft apricot",
+        "canonical": "#dc874f",
+        "tonalRamp": [
+          "#45230f",
+          "#74401e",
+          "#a75e32",
+          "#dc874f",
+          "#e6a372",
+          "#efc19f",
+          "#f7dfcc",
+          "#fdf3ea"
+        ]
+      },
+      "story-ink": {
+        "role": "neutral",
+        "displayName": "Aubergine ink",
+        "canonical": "#2c2038",
+        "tonalRamp": [
+          "#15101b",
+          "#21182b",
+          "#2c2038",
+          "#493c56",
+          "#695d74",
+          "#8a8193",
+          "#b7b1bd",
+          "#e9e6eb"
+        ]
+      },
+      "story-ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft aubergine copy",
+        "canonical": "#51465a",
+        "tonalRamp": [
+          "#241d2b",
+          "#382f40",
+          "#51465a",
+          "#706579",
+          "#8d8495",
+          "#aaa4af",
+          "#c7c3ca",
+          "#e6e3e8"
+        ]
+      },
+      "story-paper": {
+        "role": "neutral",
+        "displayName": "Warm ivory",
+        "canonical": "#f5f1e9",
+        "tonalRamp": [
+          "#393531",
+          "#615c55",
+          "#89847c",
+          "#b3ada3",
+          "#d0c9be",
+          "#e4ddd2",
+          "#f0eadd",
+          "#f5f1e9"
+        ]
+      },
+      "story-paper-light": {
+        "role": "neutral",
+        "displayName": "Light paper",
+        "canonical": "#fcfaf5",
+        "tonalRamp": [
+          "#3d3935",
+          "#67625a",
+          "#8f8980",
+          "#b8b1a7",
+          "#d7d0c5",
+          "#e9e2d8",
+          "#f5f0e7",
+          "#fcfaf5"
+        ]
+      },
+      "story-line": {
+        "role": "neutral",
+        "displayName": "Paper divider",
+        "canonical": "#d9d1c5",
+        "tonalRamp": [
+          "#393330",
+          "#625c55",
+          "#898278",
+          "#aaa399",
+          "#bcb5aa",
+          "#cac3b9",
+          "#d2cbc1",
+          "#d9d1c5"
+        ]
+      },
+      "story-lavender": {
+        "role": "secondary",
+        "displayName": "Muted lavender",
+        "canonical": "#b5a2c8",
+        "tonalRamp": [
+          "#2b2035",
+          "#49385a",
+          "#6c567f",
+          "#8d78a1",
+          "#a08daf",
+          "#b5a2c8",
+          "#d1c5db",
+          "#ede8f1"
+        ]
+      },
+      "story-plum": {
+        "role": "primary",
+        "displayName": "Editorial plum",
+        "canonical": "#4b345b",
+        "tonalRamp": [
+          "#23182a",
+          "#35243f",
+          "#4b345b",
+          "#684f78",
+          "#826b92",
+          "#a08da9",
+          "#c4b9ca",
+          "#e9e3ec"
+        ]
+      },
+      "story-moss": {
+        "role": "tertiary",
+        "displayName": "Quiet moss",
+        "canonical": "#687968",
+        "tonalRamp": [
+          "#252c26",
+          "#3d4a3f",
+          "#536555",
+          "#687968",
+          "#83917f",
+          "#a2ad9e",
+          "#c4ccc1",
+          "#e9ede7"
+        ]
+      },
+      "story-clay": {
+        "role": "tertiary",
+        "displayName": "Clay signal",
+        "canonical": "#b86d4f",
+        "tonalRamp": [
+          "#42251d",
+          "#713e2c",
+          "#96563d",
+          "#b86d4f",
+          "#c98970",
+          "#d9aa96",
+          "#e9cbbd",
+          "#f7e9e1"
+        ]
+      },
+      "story-cta-text": {
+        "role": "neutral",
+        "displayName": "CTA ivory",
+        "canonical": "#fffaf3",
+        "tonalRamp": [
+          "#403c36",
+          "#756f65",
+          "#9d9689",
+          "#bdb5a7",
+          "#d4ccbe",
+          "#e6dfd2",
+          "#f1ebdf",
+          "#fffaf3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Authenticated educator dashboard hero and workspace heading in Lavender Classroom."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Authenticated page titles and workspace greeting."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory copy and learner context."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Compact metric and field labels."
+      },
+      "landing-display": {
+        "displayName": "Editorial display",
+        "purpose": "Fraunces hero headline on the public landing page."
+      },
+      "landing-headline": {
+        "displayName": "Editorial headline",
+        "purpose": "Fraunces section headings on the public landing page."
+      },
+      "landing-body": {
+        "displayName": "Landing body",
+        "purpose": "Public product-story paragraphs in Public Sans."
+      },
+      "landing-action": {
+        "displayName": "Landing action",
+        "purpose": "Compact public CTA labels in Public Sans."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft-lift",
+        "value": "0 10px 28px rgba(70, 43, 89, 0.08)",
+        "purpose": "Gentle separation under selected workspace cards."
+      },
+      {
+        "name": "floating-lift",
+        "value": "0 20px 44px rgba(70, 43, 89, 0.14)",
+        "purpose": "Landing preview or strongly lifted content."
+      },
+      {
+        "name": "story-preview",
+        "value": "0 25px 54px rgba(22,13,27,.27)",
+        "purpose": "Lift the illustrative educator workspace from the aubergine story field."
+      },
+      {
+        "name": "story-float",
+        "value": "0 12px 27px rgba(24,15,29,.2)",
+        "purpose": "Separate the connected-context note from the sample workspace."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "150ms ease",
+        "purpose": "Button, navigation, and control state changes."
+      },
+      {
+        "name": "progress-spring",
+        "value": "spring(stiffness: 180, damping: 22)",
+        "purpose": "Animated goal progress; duration becomes zero when reduced motion is requested."
+      },
+      {
+        "name": "story-action",
+        "value": "160ms ease",
+        "purpose": "Landing navigation, CTA hover, and small path affordances; reduced-motion mode reduces transitions to near zero."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-content",
+        "value": "1050px",
+        "purpose": "Landing hero changes to a single column."
+      },
+      {
+        "name": "tablet-shell",
+        "value": "850px",
+        "purpose": "Workspace sidebar narrows."
+      },
+      {
+        "name": "mobile",
+        "value": "680px",
+        "purpose": "Workspace navigation becomes an overlay and metrics stack."
+      },
+      {
+        "name": "story-compact",
+        "value": "1040px",
+        "purpose": "Compress asymmetric landing sections and editorial grids."
+      },
+      {
+        "name": "story-stack",
+        "value": "760px",
+        "purpose": "Stack landing content and reveal the mobile menu."
+      },
+      {
+        "name": "story-narrow",
+        "value": "480px",
+        "purpose": "Tighten the path illustration, sample workspace, and footer."
+      }
+    ],
+    "provenance": [
+      {
+        "source": "src/styles/index.css",
+        "covers": "Light and dark palette, typography roles, shell, shared controls, surfaces, metrics, responsive breakpoints, shadows, focus and progress motion."
+      },
+      {
+        "source": "src/components/Layout.tsx",
+        "covers": "Role-aware navigation shell, active destinations, top bar and mobile navigation."
+      },
+      {
+        "source": "src/pages/HomePage.tsx",
+        "covers": "Greeting, hero, intervention-cycle illustration, live caseload metrics, learner context and next actions."
+      },
+      {
+        "source": ".impeccable/review/desktop.png and .impeccable/review/mobile.png",
+        "covers": "Authenticated educator views reviewed at desktop and phone widths."
+      },
+      {
+        "source": "PRODUCT.md and .impeccable/direction-contract.md",
+        "covers": "Product truth and user-selected Lavender Classroom direction; attached dashboard reference dated 2026-11-01."
+      },
+      {
+        "source": "src/pages/LandingPage.tsx and src/styles/index.css (.kramik-story)",
+        "covers": "Public-only Editorial Learning Atlas identity, route-preserving story content, path geometry, sample workspace, and responsive layouts."
+      },
+      {
+        "source": ".impeccable/surfaces/src-pages-landingpage-tsx.md",
+        "covers": "User-pinned Persuade direction, product truth, scope, and landing-specific requirements."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main next step in a learner or educator workflow.",
+      "html": "<button class=\"ds-btn-primary\">Create a session <span aria-hidden=\"true\">→</span></button>",
+      "css": ".ds-btn-primary { display:inline-flex; min-height:40px; align-items:center; justify-content:center; gap:8px; padding:0 15px; border:1px solid transparent; border-radius:8px; background:var(--color-primary); color:#fff; font:650 13px 'Public Sans','Segoe UI',sans-serif; text-decoration:none; transition:background-color 150ms ease,transform 150ms ease; cursor:pointer; } .ds-btn-primary:hover { background:var(--color-primary-hover); transform:translateY(-1px); } .ds-btn-primary:focus-visible { outline:3px solid color-mix(in srgb,var(--color-accent) 72%,white); outline-offset:3px; } .ds-btn-primary:active { transform:translateY(0); }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A visible supporting action that remains subordinate to the main workflow step.",
+      "html": "<button class=\"ds-btn-secondary\">Add learner</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; min-height:40px; align-items:center; justify-content:center; padding:0 15px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface); color:var(--color-text); font:650 13px 'Public Sans','Segoe UI',sans-serif; transition:background-color 150ms ease,border-color 150ms ease; cursor:pointer; } .ds-btn-secondary:hover { border-color:#a9bfbe; background:var(--surface-soft); } .ds-btn-secondary:focus-visible { outline:3px solid color-mix(in srgb,var(--color-accent) 72%,white); outline-offset:3px; }"
+    },
+    {
+      "name": "Workspace navigation item",
+      "kind": "nav",
+      "refersTo": "navigation-current",
+      "description": "A persistent labeled destination in the educator workspace rail.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\"><span aria-hidden=\"true\">◦</span> Overview</a>",
+      "css": ".ds-nav-link { display:flex; min-height:43px; align-items:center; gap:12px; padding:0 12px; border-radius:10px; background:var(--color-primary); color:#eee7f5; font:560 13px 'Public Sans','Segoe UI',sans-serif; text-decoration:none; transition:background-color 150ms ease,color 150ms ease; } .ds-nav-link:hover { background:rgba(255,255,255,.09); color:#fff; } .ds-nav-link:focus-visible { outline:3px solid color-mix(in srgb,var(--color-accent) 72%,white); outline-offset:2px; } .ds-nav-link[aria-current='page'] { background:#7254a8; color:#fff; font-weight:700; box-shadow:inset 0 1px rgba(255,255,255,.2); }"
+    },
+    {
+      "name": "Learner summary card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Groups the learner, goal and current intervention context in one surface.",
+      "html": "<article class=\"ds-card\"><strong>Continue an intervention</strong><p>Actual learner · Current learning goal</p><span class=\"ds-chip\">Ready to plan</span></article>",
+      "css": ".ds-card { padding:21px; border:1px solid var(--color-border); border-radius:12px; background:var(--color-surface); color:var(--color-text); font:400 14px/1.55 'Public Sans','Segoe UI',sans-serif; } .ds-card strong { display:block; font-weight:670; } .ds-card p { margin:6px 0 12px; color:var(--color-text-muted); font-size:12px; } .ds-chip { display:inline-flex; padding:5px 9px; border-radius:6px; background:var(--surface-soft); color:var(--ink-subtle); font-size:10px; font-weight:700; }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A labeled record-entry field with visible keyboard focus.",
+      "html": "<label class=\"ds-field\"><span>Learner name</span><input placeholder=\"Enter learner name\" /></label>",
+      "css": ".ds-field { display:block; color:var(--color-text); font:650 12px/1.4 'Public Sans','Segoe UI',sans-serif; } .ds-field input { display:block; width:100%; min-height:40px; margin-top:6px; padding:0 11px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-bg-base); color:var(--color-text); font:400 12px 'Public Sans','Segoe UI',sans-serif; } .ds-field input:focus-visible { outline:3px solid color-mix(in srgb,var(--color-accent) 72%,white); outline-offset:3px; }"
+    },
+    {
+      "name": "Intervention path",
+      "kind": "custom",
+      "refersTo": "cycle-path",
+      "description": "A seven-stage labeled route that keeps intervention progress visible.",
+      "html": "<ol class=\"ds-cycle\"><li class=\"is-done\">Profile</li><li class=\"is-done\">Goal</li><li class=\"is-current\" aria-current=\"step\">Plan</li><li>Deliver</li><li>Observe</li><li>Review</li><li>Adapt</li></ol>",
+      "css": ".ds-cycle { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:0; padding:0; list-style:none; color:var(--color-text-muted); font:400 10px/1.35 'Public Sans','Segoe UI',sans-serif; text-align:center; } .ds-cycle li { position:relative; padding-top:18px; } .ds-cycle li::before { position:absolute; z-index:1; top:0; left:calc(50% - 5px); width:10px; height:10px; border:2px solid #a9bdb9; border-radius:50%; background:var(--color-surface); content:''; } .ds-cycle li+li::after { position:absolute; top:4px; right:50%; left:-50%; height:2px; background:#cbd8d4; content:''; } .ds-cycle li.is-done::before,.ds-cycle li.is-current::before { border-color:var(--color-primary); background:var(--color-primary); } .ds-cycle li.is-done+li::after,.ds-cycle li.is-current::after { background:var(--color-primary); } .ds-cycle li.is-current { color:var(--color-primary); font-weight:700; }"
+    },
+    {
+      "name": "Metric tile",
+      "kind": "card",
+      "refersTo": "metric-card",
+      "description": "A compact, colorful workload summary with a readable numeric value.",
+      "html": "<article class=\"ds-metric\"><span class=\"ds-metric-label\">Recorded sessions</span><strong>—</strong><small>Stored in this workspace</small></article>",
+      "css": ".ds-metric { min-width:0; padding:16px 18px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface); color:var(--color-text); font-family:'Public Sans','Segoe UI',sans-serif; } .ds-metric-label { display:block; color:var(--color-text-muted); font-size:11px; font-weight:650; letter-spacing:.035em; } .ds-metric strong { display:block; margin-top:8px; font-size:26px; font-weight:680; letter-spacing:-.04em; font-variant-numeric:tabular-nums; } .ds-metric small { display:block; margin-top:3px; color:var(--color-text-muted); font-size:11px; }"
+    },
+    {
+      "name": "Editorial landing action",
+      "kind": "button",
+      "refersTo": "landing-cta",
+      "description": "A clear, square-cornered sign-in action that retains KRAMIK’s existing route behavior.",
+      "html": "<button class=\"ds-story-cta\" type=\"button\">Explore KRAMIK <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 10h13M10 4l6 6-6 6\" /></svg></button>",
+      "css": ".ds-story-cta { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:18px; padding:0 18px; border:1px solid #4b345b; border-radius:3px; background:#4b345b; color:#fffaf3; font:650 12px/1 \"Public Sans\",sans-serif; cursor:pointer; transition:background 160ms ease,transform 160ms ease; } .ds-story-cta:hover { transform:translateY(-2px); background:#35243f; } .ds-story-cta:focus-visible { outline:3px solid #8767aa; outline-offset:4px; } .ds-story-cta svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; }"
+    },
+    {
+      "name": "Individual learning paths",
+      "kind": "custom",
+      "refersTo": "landing-path-illustration",
+      "description": "Editorial geometric paths show distinct learner journeys without suggesting quantified outcomes.",
+      "html": "<svg class=\"ds-story-path\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Distinct learning paths moving forward\"><path d=\"M4 124C58 124 48 59 106 59s48 49 102 49 38-64 87-64\"/><path d=\"M2 91c53 0 59-42 114-42s55 76 109 76 42-96 72-96\"/><path d=\"M37 151c49 0 45-78 99-78s50 50 102 50 34-48 64-48\"/><circle cx=\"106\" cy=\"59\" r=\"4\"/><circle cx=\"208\" cy=\"108\" r=\"4\"/></svg>",
+      "css": ".ds-story-path { display:block; width:100%; overflow:visible; } .ds-story-path path { fill:none; stroke:#9877c1; stroke-width:1.5; } .ds-story-path path:nth-child(2) { stroke:#b86d4f; } .ds-story-path path:nth-child(3) { stroke:#687968; } .ds-story-path circle { fill:#f5f1e9; stroke:#4b345b; stroke-width:1.5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lavender Classroom",
+    "overview": "Lavender Classroom makes an educator’s next useful intervention step feel visible, encouraging, and manageable. A deep plum navigation rail anchors the workspace while a blush-tinted canvas and nearly white paper cards create a warm, calm place to work. Bright violet highlights interactive moments; small mint, coral, and peach cues distinguish progress and state.\n\nThe signature is the connected intervention journey: learner profile, goals, session planning, delivery, observation, progress review, and adaptation. A compact greeting and hero introduce this cycle; real workload metrics and clear next actions support the daily workflow. The interface keeps educators in control and keeps actual learner evidence close to planning.",
+    "keyCharacteristics": [
+      "Deep aubergine navigation against a soft blush canvas.",
+      "Bright violet action cues, with restrained mint and warm status accents.",
+      "Rounded, lightly bordered pastel surfaces with gentle shadows.",
+      "A labeled intervention cycle connects learner context to the next action.",
+      "The authenticated workspace keeps the educator’s real workflow and records central."
+    ],
+    "rules": [
+      {
+        "name": "The Labeled-State Rule",
+        "body": "Color reinforces labeled status; never make progress, caution, or errors identifiable by color alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scan-First Type Rule",
+        "body": "Use size and weight to establish hierarchy; keep labels short and supporting copy visibly quieter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Context-Then-Action Rule",
+        "body": "Keep learner identity, current goal, intervention stage, evidence, and next action close enough to read as one working unit.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do retain learner, goal, cycle stage, evidence, and next step as connected context.",
+      "Do keep primary actions at least 40px high and preserve visible keyboard focus.",
+      "Do use semantic success, danger, warning, and emerging roles with readable labels.",
+      "Do honor reduced-motion preferences for animated progress.",
+      "Do preserve both light and dark theme role mapping.",
+      "Do use real workspace values and clearly identify sample workspace data."
+    ],
+    "donts": [
+      "Don't rely on color alone to communicate intervention state or errors.",
+      "Don't add decorative gradients, dense ornament, or large shadows to routine record surfaces.",
+      "Don't imply sample telemetry is validated evidence or that a recommendation replaces educator judgment.",
+      "Don't copy sample names, counts, schedules, awards, or claims from the dashboard reference into product records."
+    ],
+    "surfaceExtensions": [
+      {
+        "name": "Public landing — Editorial Learning Atlas",
+        "scope": "Public landing route only; authenticated Lavender Classroom remains unchanged.",
+        "overview": "Fraunces and Public Sans pair with warm ivory paper, aubergine anchors, muted lavender route fields, and sparse clay and moss points. An asymmetric, long-form product story moves from fragmented context to the connected intervention cycle and an educator-controlled account of intended adaptive intelligence.",
+        "keyCharacteristics": [
+          "Original branching route-line hero graphic.",
+          "Tonal paper surfaces, not a purple-pink gradient.",
+          "Editorial asymmetry with route and texture as geometric visual devices.",
+          "Illustrative workspace preview carries explicit sample labeling.",
+          "The public page keeps existing teacher, parent, school, and resource destinations."
+        ],
+        "rules": [
+          {
+            "name": "The Surface Boundary Rule",
+            "body": "Use the Editorial Learning Atlas only on the public landing page; keep Lavender Classroom for authenticated product workflows.",
+            "section": "layout"
+          }
+        ],
+        "dos": [
+          "Do keep the learner’s individuality and educator decision-making at the center.",
+          "Do label the workspace preview as illustrative."
+        ],
+        "donts": [
+          "Don’t present the sample UI or quantum graphic as measured learner impact.",
+          "Don’t copy this landing palette to authenticated surfaces without approval."
+        ]
+      }
+    ]
+  }
+}
