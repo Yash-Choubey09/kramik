@@ -1,66 +1,124 @@
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import {
+    Activity, BookOpen, ClipboardList, LineChart, LogOut,
+    Menu, ShieldCheck, Users, X, CalendarDays, NotebookPen,
+} from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '@/context/AuthContext';
-import { LogOut, BookOpen, Layers, Sparkles, LineChart } from 'lucide-react';
+import { BrandMark } from './BrandMark';
+
+type WorkspaceLink = { label: string; path: string; icon: typeof Activity; exact?: boolean };
 
 export function Layout() {
     const navigate = useNavigate();
     const location = useLocation();
-    const { logout, role, currentSchool } = useAuth();
+    const { logout, role, currentSchool, currentTeacher, childId } = useAuth();
+    const [mobileOpen, setMobileOpen] = useState(false);
+
+    const links: WorkspaceLink[] = role === 'parent'
+        ? [{ label: 'Learner timeline', path: childId ? `/app/timeline/${childId}` : '/app', icon: LineChart, exact: true }]
+        : role === 'school'
+            ? [{ label: 'Institution overview', path: '/app', icon: ShieldCheck, exact: true }]
+            : [
+                { label: 'Overview', path: '/app', icon: Activity, exact: true },
+                { label: 'Learners', path: '/app/students', icon: Users },
+                { label: 'Interventions', path: '/app/assistant', icon: ClipboardList },
+                { label: 'Sessions', path: '/app/studio', icon: CalendarDays },
+                { label: 'Observations', path: '/app/daily-log', icon: NotebookPen },
+                { label: 'Progress & reports', path: '/app/reports', icon: LineChart },
+                { label: 'Resources', path: '/app/resources', icon: BookOpen },
+            ];
+
+    const routeTitle = location.pathname.startsWith('/app/prepare/') ? 'Session planning'
+        : location.pathname.startsWith('/app/child/') ? 'Learners'
+            : location.pathname.startsWith('/app/log/') ? 'Observations'
+                : location.pathname.startsWith('/app/timeline/') || location.pathname.startsWith('/app/progress/')
+                    ? (role === 'parent' ? 'Learner timeline' : 'Progress & reports')
+                    : null;
+    const activeTitle = routeTitle || links.find((link) => link.exact
+        ? location.pathname === link.path || (link.path === '/app' && location.pathname.startsWith('/app/child/'))
+        : location.pathname.startsWith(link.path))?.label || 'Workspace';
 
     const handleLogout = () => {
         logout();
         navigate('/');
     };
 
-    const tabs = role === 'teacher' ? [
-        { name: 'IEP Manager', path: '/app', icon: <BookOpen size={18} /> },
-        { name: 'AI Intervention Assistant', path: '/app/assistant', icon: <Sparkles size={18} /> },
-        { name: 'Resource Studio', path: '/app/resources', icon: <Layers size={18} /> },
-        { name: 'Parent Reports & Timelines', path: '/app/reports', icon: <LineChart size={18} /> },
-    ] : [];
+    const closeMenu = () => setMobileOpen(false);
+    const navigation = (
+        <>
+            <div className="app-brand">
+                <BrandMark />
+                <span>Kramik<small>Intervention workspace</small></span>
+            </div>
+            <nav className="app-nav" aria-label="Workspace navigation">
+                <p className="app-nav-heading">Workspace</p>
+                {links.map(({ label, path, icon: Icon, exact }) => (
+                    <NavLink
+                        key={path}
+                        to={path}
+                        end={exact}
+                        onClick={closeMenu}
+                        className="app-nav-link"
+                        aria-label={label}
+                    >
+                        <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
+                        <span>{label}</span>
+                    </NavLink>
+                ))}
+            </nav>
+            <div className="app-side-bottom">
+                {role === 'school' && <div className="app-nav-heading">Administration</div>}
+                <button type="button" className="app-nav-link" onClick={handleLogout}>
+                    <LogOut size={17} strokeWidth={1.8} aria-hidden="true" />
+                    <span>Sign out</span>
+                </button>
+                <div className="app-user">
+                    <span className="app-user-avatar" aria-hidden="true">
+                        {(currentTeacher?.name || (role === 'parent' ? 'Parent' : 'Admin')).slice(0, 1).toUpperCase()}
+                    </span>
+                    <span>
+                        <strong>{currentTeacher?.name || (role === 'parent' ? 'Parent access' : 'School administrator')}</strong>
+                        <small>{role === 'teacher' ? 'Educator' : role === 'parent' ? 'Family' : 'Institution'}</small>
+                    </span>
+                </div>
+            </div>
+        </>
+    );
 
     return (
-        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)] transition-colors duration-300 flex flex-col font-sans">
-            <header className="h-16 flex items-center justify-between px-6 border-b border-[var(--color-border)] border-opacity-50 no-print sticky top-0 bg-[var(--color-bg-base)] z-50 shadow-sm">
-                <div className="flex gap-4 sm:gap-6 items-center">
-                    <div className="flex items-center gap-2 mr-4 text-xs font-bold uppercase tracking-widest text-[var(--color-primary)]">
-                        <img src="/logo.png" alt="Kramik Logo" className="h-5 object-contain" />
-                        <span className="hidden sm:inline opacity-90 truncate max-w-[150px]">
-                            {role === 'parent' ? 'Parent Analytics' : (currentSchool?.name || (role === 'school' ? 'Admin Portal' : 'Educator Workspace'))}
-                        </span>
-                    </div>
-
-                    <div className="flex items-center gap-4 sm:gap-6">
-                        {tabs.map((tab) => (
-                            <button
-                                key={tab.name}
-                                onClick={() => navigate(tab.path)}
-                                className={`flex items-center gap-2 text-sm font-semibold transition-colors ${location.pathname === tab.path || (tab.path === '/app' && location.pathname.includes('/child/'))
-                                    ? 'text-[var(--color-primary)]'
-                                    : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
-                                    }`}
-                            >
-                                {tab.icon} <span className="hidden sm:inline">{tab.name}</span>
-                            </button>
-                        ))}
-                    </div>
+        <div className="app-shell">
+            <aside className="app-sidebar">{navigation}</aside>
+            {mobileOpen && (
+                <div className="mobile-nav-overlay" role="presentation" onClick={closeMenu}>
+                    <aside className="app-sidebar mobile-nav-panel" aria-label="Mobile workspace navigation" onClick={(event) => event.stopPropagation()}>
+                        <button type="button" className="mobile-nav-trigger" aria-label="Close navigation" onClick={closeMenu}>
+                            <X size={19} />
+                        </button>
+                        {navigation}
+                    </aside>
                 </div>
-
-                <div className="flex items-center gap-6">
-                    <ThemeToggle />
-                    <button
-                        onClick={handleLogout}
-                        className="text-[var(--color-text-muted)] hover:text-[var(--color-danger)] transition-colors flex items-center gap-2 text-sm font-semibold"
-                    >
-                        <LogOut size={18} /> <span className="hidden sm:inline">Sign Out</span>
-                    </button>
-                </div>
-            </header>
-
-            <main className="flex-1 w-full max-w-7xl mx-auto relative px-4 sm:px-6 lg:px-8">
-                <Outlet />
-            </main>
+            )}
+            <div className="app-main-column">
+                <header className="app-topbar">
+                    <div className="app-topbar-actions">
+                        <button type="button" className="mobile-nav-trigger" aria-label="Open navigation" onClick={() => setMobileOpen(true)}>
+                            <Menu size={19} />
+                        </button>
+                        <div className="app-topbar-meta">
+                            <b>{currentSchool?.name || 'Kramik workspace'}</b>
+                            <span aria-hidden="true">/</span>
+                            <span>{activeTitle}</span>
+                        </div>
+                    </div>
+                    <div className="app-topbar-actions">
+                        <ThemeToggle />
+                    </div>
+                </header>
+                <main className="app-main"><Outlet /></main>
+            </div>
         </div>
     );
 }
+

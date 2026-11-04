@@ -72,9 +72,9 @@ export function ProgressPage() {
     if (!child) {
         return (
             <div className="text-center py-12 text-[var(--color-text-muted)]">
-                <p className="text-sm">Child not found.</p>
+                <p className="text-sm">Learner not found.</p>
                 <button
-                    onClick={() => navigate('/log')}
+                    onClick={() => navigate('/app/daily-log')}
                     className="mt-4 text-sm font-medium text-[var(--color-primary)] hover:underline focus-visible:outline-[var(--color-primary)]"
                 >
                     Return to Daily Log
@@ -93,7 +93,7 @@ export function ProgressPage() {
             <div className="flex items-center justify-between mb-6 no-print">
                 <div className="flex items-center gap-2">
                     <button
-                        onClick={() => navigate('/log')}
+                        onClick={() => navigate('/app/daily-log')}
                         className="p-1 -ml-1 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text)]
               hover:bg-[var(--color-border)] transition-colors
               focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"

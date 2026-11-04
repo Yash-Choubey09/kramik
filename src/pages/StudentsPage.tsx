@@ -24,15 +24,15 @@ export function StudentsPage() {
         setShowForm(true);
     };
 
-    const handleSave = (name: string, age: number | undefined, goalTexts: string[]) => {
+    const handleSave = (name: string, age: number | undefined, goalTexts: string[], strengths: string[], challenges: string[]) => {
         if (editingChild) {
             const goals: Goal[] = goalTexts.map((text, i) => ({
                 id: editingChild.goals[i]?.id ?? `goal-${(formIdCounter++).toString(36)}`,
                 text,
             }));
-            updateChild(editingChild.id, { name, age, goals });
+            updateChild(editingChild.id, { name, age, goals, strengths, challenges });
         } else {
-            addChild(name, age, goalTexts);
+            addChild(name, age, goalTexts, strengths, challenges);
         }
         setShowForm(false);
         setEditingChild(null);
@@ -56,10 +56,10 @@ export function StudentsPage() {
             <div className="flex items-center justify-between mb-5">
                 <div>
                     <h2 className="font-headline text-2xl font-semibold text-[var(--color-primary)]">
-                        Students
+                        Learners
                     </h2>
                     <p className="text-sm text-[var(--color-text-muted)] mt-0.5">
-                        {children.length} child{children.length !== 1 ? 'ren' : ''}
+                        {children.length} learner{children.length !== 1 ? 's' : ''}
                     </p>
                 </div>
                 {!showForm && (
@@ -160,11 +160,8 @@ export function StudentsPage() {
                                             {goal.text}
                                         </span>
                                         <button
-                                            onClick={() => navigate(`/session-plan/${child.id}?goalId=${goal.id}`)}
-                                            className="flex-shrink-0 ml-3 flex items-center gap-1 px-2 py-1 
-                        bg-[var(--color-primary)] bg-opacity-10 text-[var(--color-primary)] hover:bg-opacity-20
-                        rounded-lg text-xs font-medium transition-colors cursor-pointer
-                        focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+                                            onClick={() => navigate(`/app/prepare/${child.id}?goalId=${goal.id}`)}
+                                            className="prepare-goal-button"
                                             aria-label={`Prepare session for goal: ${goal.text}`}
                                         >
                                             <Sparkles size={12} fill="currentColor" />
@@ -184,13 +181,15 @@ export function StudentsPage() {
 /* ─── ChildForm ─── */
 interface ChildFormProps {
     initial?: Child | null;
-    onSave: (name: string, age: number | undefined, goalTexts: string[]) => void;
+    onSave: (name: string, age: number | undefined, goalTexts: string[], strengths: string[], challenges: string[]) => void;
     onCancel: () => void;
 }
 
 function ChildForm({ initial, onSave, onCancel }: ChildFormProps) {
     const [name, setName] = useState(initial?.name ?? '');
     const [age, setAge] = useState(initial?.age?.toString() ?? '');
+    const [strengths, setStrengths] = useState(initial?.strengths?.join(', ') ?? '');
+    const [challenges, setChallenges] = useState(initial?.challenges?.join(', ') ?? '');
     const [goals, setGoals] = useState<string[]>(
         initial?.goals.map((g) => g.text) ?? ['', '', '']
     );
@@ -218,7 +217,8 @@ function ChildForm({ initial, onSave, onCancel }: ChildFormProps) {
         if (!canSave) return;
         const trimmedGoals = goals.filter((g) => g.trim().length > 0);
         const parsedAge = age.trim() ? parseInt(age, 10) : undefined;
-        onSave(name.trim(), parsedAge && !isNaN(parsedAge) ? parsedAge : undefined, trimmedGoals);
+        const toItems = (value: string) => value.split(',').map((item) => item.trim()).filter(Boolean);
+        onSave(name.trim(), parsedAge && !isNaN(parsedAge) ? parsedAge : undefined, trimmedGoals, toItems(strengths), toItems(challenges));
     };
 
     return (
@@ -228,7 +228,7 @@ function ChildForm({ initial, onSave, onCancel }: ChildFormProps) {
         rounded-[var(--radius)] p-4 shadow-sm"
         >
             <h3 className="font-headline text-base font-semibold text-[var(--color-text)] mb-4">
-                {initial ? 'Edit Child' : 'Add Child'}
+                {initial ? 'Edit learner profile' : 'Add learner profile'}
             </h3>
 
             {/* Name */}
@@ -241,7 +241,7 @@ function ChildForm({ initial, onSave, onCancel }: ChildFormProps) {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Child's name"
+                    placeholder="Learner's name"
                     className="w-full px-3 py-2 rounded-lg text-sm
             bg-[var(--color-bg)] border border-[var(--color-border)]
             text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] placeholder:opacity-50
@@ -249,6 +249,11 @@ function ChildForm({ initial, onSave, onCancel }: ChildFormProps) {
             focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
                     autoFocus
                 />
+            </div>
+
+            <div className="learner-profile-form-fields">
+                <label className="learner-profile-form-field"><span>Strengths and interests</span><textarea value={strengths} onChange={(event) => setStrengths(event.target.value)} placeholder="Add strengths or interests, separated by commas" /></label>
+                <label className="learner-profile-form-field"><span>Support needs</span><textarea value={challenges} onChange={(event) => setChallenges(event.target.value)} placeholder="Add support needs, separated by commas" /></label>
             </div>
 
             {/* Age */}

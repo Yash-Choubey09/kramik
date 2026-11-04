@@ -1,17 +1,35 @@
 import { useState } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Printer, Sparkles, AlertCircle, CheckCircle2, Clock, Signal } from 'lucide-react';
+import { ChevronLeft, Printer, Sparkles, AlertCircle, CheckCircle2, Clock, Signal, Heart, Target, Brain, ListChecks } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useChildren } from '@/hooks/useChildren';
 import bubbleImg from '@/assets/session_visuals/bubble_pop_visual.svg';
 import mirrorImg from '@/assets/session_visuals/mirror_mimic_visual.svg';
 import { ImageCarousel } from '@/components/ImageCarousel';
 import { ExportButtons } from '@/components/ExportButtons';
+import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
 
 interface SessionPlanResponse {
-    isMock?: boolean;
     activities: { name: string; description: string }[];
     vocabulary: { word: string; description: string }[];
+    strategy: string;
+    quantum: {
+        trajectory?: string;
+        sessionQualityScore?: number;
+        fadingVelocityPct?: number;
+        currentIndependenceRate?: number;
+    };
+}
+
+function getRelevantSessionVisual(goalText: string, activityName: string) {
+    const context = `${goalText} ${activityName}`.toLowerCase();
+    if (/(eye contact|greeting|imitat|mirror|social|joint attention)/.test(context)) {
+        return { src: mirrorImg, label: 'Mirror mimic · face-to-face interaction' };
+    }
+    if (/(focus|attention|engage|sensory|bubble)/.test(context)) {
+        return { src: bubbleImg, label: 'Bubble focus · shared attention' };
+    }
+    return { src: mirrorImg, label: 'Face-to-face connection · modeled interaction' };
 }
 
 export function SessionPlanPage() {
@@ -31,41 +49,73 @@ export function SessionPlanPage() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [plan, setPlan] = useState<SessionPlanResponse | null>(null);
-    const KNOWLEDGE_BASE: Record<string, SessionPlanResponse[]> = {
-        'Improve joint attention': [
-            { activities: [{ name: 'Bubble Pop Focus', description: 'Blow bubbles and have the child pop them while making eye contact with you before each pop.' }], vocabulary: [{ word: 'Pop', description: 'To break the bubble.' }, { word: 'Look', description: 'Looking at my face.' }] },
-            { activities: [{ name: 'Mirror Mimic', description: 'Sit face-to-face with a mirror and take turns copying funny faces.' }], vocabulary: [{ word: 'Face', description: 'Where our eyes and mouth are.' }, { word: 'Same', description: 'Doing what I do.' }] },
-            { activities: [{ name: 'Pass the Texture Ball', description: 'Roll a spiked ball back and forth, requiring eye contact before rolling it back.' }], vocabulary: [{ word: 'Roll', description: 'Pushing the ball to you.' }, { word: 'Catch', description: 'Grabbing the ball.' }] }
-        ],
-        'default': [
-            { activities: [{ name: 'Structured Sorting', description: 'Sort colored blocks into matching bins to build focused task completion.' }, { name: 'Sensory Sand Hunt', description: 'Hide plastic letters in kinetic sand for tactile engagement.' }], vocabulary: [{ word: 'Find', description: 'Looking for a hidden toy.' }, { word: 'Sort', description: 'Putting same things together.' }, { word: 'Finished', description: 'All done with the game!' }] },
-            { activities: [{ name: 'Rhythm Follow', description: 'Tap a simple drum sequence and have the child echo it back.' }, { name: 'Emotion Card Match', description: 'Match faces with emotions using physical flashcards.' }], vocabulary: [{ word: 'Tap', description: 'Hitting the drum.' }, { word: 'Listen', description: 'Using our ears.' }, { word: 'Happy', description: 'A big smiling face.' }] },
-            { activities: [{ name: 'Obstacle Course Mini', description: 'Set up 3 pillows to step over and a tunnel to crawl through.' }, { name: 'Building Tower', description: 'Stack 10 blocks as high as possible before knocking them down.' }], vocabulary: [{ word: 'Over', description: 'Stepping high.' }, { word: 'Up', description: 'Putting things on top.' }, { word: 'Crash', description: 'Falling down fast!' }] }
-        ]
-    };
-
+    const [simulation, setSimulation] = useState<{ trialsCount: number; independentRate: number; avgLatency: number } | null>(null);
+    const relevantVisual = plan ? getRelevantSessionVisual(goal?.text || '', plan.activities[0]?.name || '') : null;
     const handleGenerate = () => {
         if (!child || !goal) return;
         setHasStarted(true);
         setLoading(true);
         setError(null);
-
-        // Fake AI deliberation delay
-        setTimeout(() => {
-            // Check if goal text matches our specific KB, otherwise use default
-            const isAttention = goal.text.toLowerCase().includes('attention');
-            const pool = isAttention ? KNOWLEDGE_BASE['Improve joint attention'] : KNOWLEDGE_BASE['default'];
-
-            // Randomly select one of the 3 templates so it looks different every time
-            const randomTemplate = pool[Math.floor(Math.random() * pool.length)];
-
-            setPlan({
-                isMock: true,
-                activities: randomTemplate.activities.map(a => ({ ...a, description: a.description.replace('{child}', child.name) })),
-                vocabulary: randomTemplate.vocabulary
+        try {
+            const engine = getKramikEngine();
+            const engineChildId = getEngineChildId(child.id);
+            const engineGoalId = getEngineGoalId(child.id, goal.text);
+            if (!engineChildId || !engineGoalId) throw new Error('This student is not yet mapped into the clinical workspace.');
+            const generated = engine.AIInterventionAssistant.generatePlan(engineChildId, engineGoalId, {
+                methodology: 'auto',
+                targetTrials: Math.max(5, Math.round(Number(duration.split(' ')[0]) / 1.5)),
             });
+            if (!generated) throw new Error('The intervention engine could not generate a plan for this goal.');
+            const generatedPlan = generated as {
+                recommendedStrategy?: string;
+                quantumInsights?: SessionPlanResponse['quantum'];
+                warmup: { activity: string; materials: string[] };
+                coreIntervention: { activity: string; promptingSequence: string[] };
+                sessionBlueprint: {
+                    warmup: { activity: string; materials: string[] };
+                    coreIntervention: { activity: string; promptingSequence: string[] };
+                };
+            };
+            const blueprint = generatedPlan.sessionBlueprint;
+            setPlan({
+                activities: [
+                    { name: blueprint.warmup.activity, description: `Materials: ${blueprint.warmup.materials.join(', ')}.` },
+                    { name: blueprint.coreIntervention.activity, description: blueprint.coreIntervention.promptingSequence.join(' ') },
+                ],
+                vocabulary: [{ word: 'Independent response', description: 'Allow an expectant pause before prompting.' }],
+                strategy: String(generatedPlan.recommendedStrategy || 'Adaptive intervention protocol'),
+                quantum: generatedPlan.quantumInsights || {},
+            });
+        } catch (generationError) {
+            setError(generationError instanceof Error ? generationError.message : 'Unable to generate an intervention plan.');
+        } finally {
             setLoading(false);
-        }, 1200); // 1.2s delay feels psychological like AI
+        }
+    };
+
+    const handleRunSimulation = () => {
+        if (!child || !goal) return;
+        const engineChildId = getEngineChildId(child.id);
+        const engineGoalId = getEngineGoalId(child.id, goal.text);
+        if (!engineChildId || !engineGoalId) {
+            setError('This student or goal is not mapped to the Quantum workspace.');
+            return;
+        }
+        try {
+            const result = getKramikEngine().AIInterventionAssistant.simulateSession(engineChildId, engineGoalId, {
+                methodology: 'auto',
+                targetTrials: Math.max(5, Math.round(Number(duration.split(' ')[0]) / 1.5)),
+            });
+            setSimulation({
+                trialsCount: Number(result.trialsCount || 0),
+                independentRate: Number(result.independentRate || 0),
+                avgLatency: Number(result.avgLatency || 0),
+            });
+            const updatedQuantum = result.quantumPostEvaluation as SessionPlanResponse['quantum'] | undefined;
+            if (updatedQuantum && plan) setPlan({ ...plan, quantum: updatedQuantum });
+        } catch (simulationError) {
+            setError(simulationError instanceof Error ? simulationError.message : 'Unable to run the Quantum session simulation.');
+        }
     };
 
     if (!child) return <div className="p-10 text-center">Student not found.</div>;
@@ -115,7 +165,7 @@ export function SessionPlanPage() {
                                             <button
                                                 key={t}
                                                 onClick={() => setDuration(t)}
-                                                className={`flex-1 py-3 rounded-xl border ${duration === t ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)] shadow-sm' : 'bg-[var(--color-surface)] border-[var(--color-border)] hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:bg-opacity-5'} transition-all`}
+                                                className={`session-choice ${duration === t ? 'is-selected' : ''}`}
                                             >
                                                 {t}
                                             </button>
@@ -132,7 +182,7 @@ export function SessionPlanPage() {
                                             <button
                                                 key={d}
                                                 onClick={() => setDifficulty(d)}
-                                                className={`flex-1 py-3 rounded-xl border ${difficulty === d ? 'bg-[var(--color-text)] text-[var(--color-bg-base)] border-[var(--color-text)]' : 'bg-[var(--color-surface)] border-[var(--color-border)] hover:border-[var(--color-text)]'} transition-all`}
+                                                className={`session-choice ${difficulty === d ? 'is-selected' : ''}`}
                                             >
                                                 {d}
                                             </button>
@@ -143,7 +193,7 @@ export function SessionPlanPage() {
 
                             <button
                                 onClick={handleGenerate}
-                                className="w-full bg-[var(--color-text)] text-[var(--color-bg-base)] py-5 px-6 rounded-2xl font-headline text-xl shadow-[var(--shadow-md)] flex justify-center items-center gap-3 hover:opacity-90 transition-opacity"
+                                className="action-primary session-generate-button"
                             >
                                 <Sparkles size={24} />
                                 Curate Lesson Plan
@@ -174,26 +224,55 @@ export function SessionPlanPage() {
                     {/* Phase 4: Output Rendering */}
                     {plan && !loading && !error && (
                         <motion.div key="plan" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-                            <div className="mb-10 print:mb-6">
-                                <h1 className="font-headline text-4xl leading-tight mb-4">{child.name}'s Blueprint</h1>
-                                <div className="flex gap-4 text-xs font-semibold text-[var(--color-primary)] uppercase tracking-wider mb-6">
-                                    <span className="bg-[var(--color-primary)] bg-opacity-10 dark:bg-opacity-20 px-3 py-1 rounded">{duration}</span>
-                                    <span className="bg-[var(--color-primary)] bg-opacity-10 dark:bg-opacity-20 px-3 py-1 rounded">{difficulty}</span>
+                                    <div className="mb-8 print:mb-6">
+                                        <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.18em] font-bold text-[var(--color-primary)] mb-3">
+                                            <span className="px-2.5 py-1 rounded-full bg-[var(--color-primary)]/10">{duration}</span>
+                                            <span className="px-2.5 py-1 rounded-full bg-[var(--color-primary)]/10">{difficulty}</span>
+                                            <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700">Quantum adapted</span>
                                 </div>
-                                <p className="text-[var(--color-text-muted)] border-l-2 border-[var(--color-primary)] pl-4 py-1 italic">
-                                    <ImageCarousel images={[bubbleImg, mirrorImg]} />
-                                    <ExportButtons plan={plan} />
-                                    Focus: {goal.text}
-                                </p>
-                            </div>
+                                        <h1 className="font-headline text-4xl sm:text-5xl leading-tight mb-3">{child.name}'s session blueprint</h1>
+                                        <p className="text-[var(--color-text-muted)] max-w-2xl">A calm, goal-focused plan for <strong className="text-[var(--color-text)]">{goal.text.toLowerCase()}</strong>. Follow the sequence, watch for the learner’s signal, and let the next prompt be earned—not assumed.</p>
+                                    </div>
+
+                                    <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-6 mb-10">
+                                        <div className="rounded-3xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm">
+                                            <ImageCarousel images={relevantVisual ? [relevantVisual.src] : [mirrorImg]} />
+                                            <div className="p-5">
+                                                <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-primary)] font-bold mb-2">Today’s anchor activity</p>
+                                                <h2 className="font-headline text-2xl mb-2">{plan.activities[0]?.name}</h2>
+                                                <p className="text-sm text-[var(--color-text-muted)]">{relevantVisual?.label}. Use the visual cue as an invitation, not a demand. Pause, observe, then respond to the learner’s communication.</p>
+                                            </div>
+                                        </div>
+                                        <div className="rounded-3xl bg-[var(--color-primary)] text-white p-6 shadow-lg">
+                                            <div className="flex items-center gap-2 text-[var(--color-accent)] mb-4"><Brain size={18} /><span className="text-[10px] uppercase tracking-[0.18em] font-bold">Session guidance</span></div>
+                                            <h2 className="font-headline text-2xl mb-5">Why this plan fits {child.name}</h2>
+                                            <div className="space-y-4 text-sm">
+                                                <p><span className="text-[var(--color-text-muted)] block text-xs uppercase">Recommended approach</span><strong>{plan.strategy}</strong></p>
+                                                <p><span className="text-[var(--color-text-muted)] block text-xs uppercase">Current trajectory</span><strong className="text-[var(--color-success)]">{plan.quantum.trajectory || 'Baseline pending'}</strong></p>
+                                                <p><span className="text-[var(--color-text-muted)] block text-xs uppercase">Best next signal</span><strong>Wait for an independent initiation before adding support.</strong></p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="grid sm:grid-cols-3 gap-3 mb-10">
+                                        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"><Heart size={17} className="text-rose-500 mb-3" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Lean into</p><p className="font-semibold text-sm">{child.strengths?.[0] || 'Visual cues and predictable routines'}</p></div>
+                                        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"><Target size={17} className="text-[var(--color-primary)] mb-3" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Target</p><p className="font-semibold text-sm">{goal.text}</p></div>
+                                        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"><ListChecks size={17} className="text-amber-500 mb-3" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Watch for</p><p className="font-semibold text-sm">{child.challenges?.[0] || 'Signs of fatigue or prompt dependency'}</p></div>
+                                    </div>
+
+                                    <div className="mb-10 no-print">
+                                        <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-muted)] font-bold mb-2">Share or save this session</p>
+                                        <ExportButtons plan={plan} />
+                                    </div>
 
                             <div className="space-y-10">
                                 <section>
-                                    <h3 className="font-headline text-xl font-semibold mb-6 flex items-center gap-3"><Sparkles size={20} /> Directed Activities</h3>
+                                    <h3 className="font-headline text-2xl font-semibold mb-6 flex items-center gap-3"><Sparkles size={20} className="text-[var(--color-accent)]" /> Your session sequence</h3>
                                     <div className="space-y-6">
                                         {plan.activities.map((act, i) => (
-                                            <div key={i} className="group pb-6 border-b border-[var(--color-border)] last:border-0 relative">
-                                                <h4 className="font-medium text-lg mb-2">Activity {i + 1}: {act.name}</h4>
+                                            <div key={i} className="group pb-6 border-b border-[var(--color-border)] last:border-0 relative pl-12">
+                                                <div className="absolute left-0 top-0 w-8 h-8 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center font-bold">{i + 1}</div>
+                                                <h4 className="font-medium text-lg mb-2">{act.name}</h4>
                                                 <p className="text-[var(--color-text-muted)] leading-relaxed">{act.description}</p>
                                             </div>
                                         ))}
@@ -213,7 +292,12 @@ export function SessionPlanPage() {
                                         ))}
                                     </ul>
                                 </section>
-                                {plan.isMock && <div className="text-xs text-[var(--color-primary)] font-semibold italic opacity-80 no-print pt-6 border-t border-[var(--color-border)]">* Showing localized smart-template to ensure zero-latency.</div>}
+                                <div className="mt-6 pt-6 border-t border-[var(--color-border)] grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
+                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Trajectory</p><p className="font-semibold">{plan.quantum.trajectory || 'Baseline pending'}</p></div>
+                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Quality</p><p className="font-semibold">{plan.quantum.sessionQualityScore ?? 0}/100</p></div>
+                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Independence</p><p className="font-semibold">{plan.quantum.currentIndependenceRate ?? 0}%</p></div>
+                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Strategy</p><p className="font-semibold text-xs">{plan.strategy}</p></div>
+                                </div>
                             </div>
                         </motion.div>
                     )}
@@ -222,14 +306,25 @@ export function SessionPlanPage() {
 
             <AnimatePresence>
                 {plan && !loading && !error && (
-                    <motion.div initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[var(--color-bg-base)] via-[var(--color-bg-base)] to-transparent no-print pointer-events-none z-50 flex justify-center">
-                        <div className="w-full max-w-4xl mx-auto flex items-center gap-4 pointer-events-auto">
+                    <motion.div initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} className="fixed bottom-0 left-0 right-0 p-6 bg-[var(--color-bg-base)]/95 no-print pointer-events-none z-50 flex justify-center">
+                        <div className="w-full max-w-4xl mx-auto pointer-events-auto">
+                            {simulation && <div className="mb-3 rounded-xl bg-[var(--color-primary)] text-white px-4 py-3 text-xs flex flex-wrap gap-4 shadow-lg">
+                                <span className="text-[var(--color-accent)] font-bold uppercase tracking-wider">Latest session trial</span>
+                                <span>{simulation.trialsCount} trials</span>
+                                <span>{simulation.independentRate}% independent</span>
+                                <span>{simulation.avgLatency}s average latency</span>
+                            </div>}
+                            <div className="flex items-center gap-3">
+                            <button onClick={handleRunSimulation} className="px-4 h-14 shrink-0 rounded-2xl bg-[var(--color-primary)] text-white shadow hover:shadow-md transition-all border border-[var(--color-border)] text-xs font-bold">
+                                Run Quantum Trial
+                            </button>
                             <button onClick={() => window.print()} className="w-14 h-14 shrink-0 flex items-center justify-center rounded-2xl bg-[var(--color-surface)] shadow hover:shadow-md transition-all border border-[var(--color-border)]">
                                 <Printer size={20} />
                             </button>
                             <button onClick={() => navigate(`/app/log/${child.id}`)} className="flex-1 bg-[var(--color-primary)] text-white h-14 rounded-2xl shadow font-semibold text-lg hover:shadow-lg transition-all flex items-center justify-center">
                                 Conclude Session
                             </button>
+                            </div>
                         </div>
                     </motion.div>
                 )}
@@ -237,3 +332,5 @@ export function SessionPlanPage() {
         </div>
     );
 }
+
+

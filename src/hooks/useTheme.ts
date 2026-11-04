@@ -8,9 +8,6 @@ export function useTheme() {
             const stored = localStorage.getItem('kramik-theme') as Theme | null;
             if (stored === 'light' || stored === 'dark') return stored;
         } catch { /* ignore */ }
-        if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark';
-        }
         return 'light';
     });
 

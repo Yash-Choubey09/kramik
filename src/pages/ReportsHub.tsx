@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useChildren } from '@/hooks/useChildren';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LineChart, ArrowRight, UserCircle2 } from 'lucide-react';
+import { LineChart, ArrowRight, UserCircle2, Gauge, Activity, AlertTriangle } from 'lucide-react';
+import { getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
 
 export function ReportsHub() {
     const { children } = useChildren();
@@ -13,8 +14,8 @@ export function ReportsHub() {
                 <div className="mx-auto bg-[var(--color-success)] text-white w-14 h-14 rounded-full flex items-center justify-center mb-4 shadow-lg shadow-[var(--color-success)]/20">
                     <LineChart size={28} />
                 </div>
-                <h1 className="font-headline text-3xl sm:text-4xl leading-tight text-[var(--color-text)] mb-3">Parent Reports</h1>
-                <p className="text-[var(--color-text-muted)] max-w-lg mx-auto">Select a student to log post-session observations and automatically dispatch a neuro-affirming progress report to the Parent Portal.</p>
+                <h1 className="font-headline text-3xl sm:text-4xl leading-tight text-[var(--color-text)] mb-3">Progress & reports</h1>
+                <p className="text-[var(--color-text-muted)] max-w-lg mx-auto">Review recent progress patterns or add an observation after a session. Reports remain part of this workspace.</p>
             </motion.div>
 
             {children.length === 0 ? (
@@ -39,7 +40,7 @@ export function ReportsHub() {
                                     onClick={() => navigate(`/app/log/${child.id}`)}
                                     className="w-full text-left p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] shadow-sm hover:shadow-[var(--shadow-md)] hover:border-[var(--color-success)] transition-all group flex items-center justify-between"
                                 >
-                                    <div>
+                                    <div className="flex-1">
                                         <div className="w-10 h-10 rounded-full bg-[var(--color-success)] text-white flex items-center justify-center font-headline text-xl mb-3 group-hover:scale-110 transition-transform">
                                             {child.name.charAt(0)}
                                         </div>
@@ -47,6 +48,15 @@ export function ReportsHub() {
                                         <p className="text-sm text-[var(--color-text-muted)] truncate max-w-[200px]">
                                             {child.goals[0]?.text || "No active goals"}
                                         </p>
+                                        {(() => {
+                                            const goalId = child.goals[0] ? getEngineGoalId(child.id, child.goals[0].text) : null;
+                                            const telemetry = goalId ? getKramikEngine().QuantumEngine.evaluateGoal(goalId) : null;
+                                            return telemetry ? <div className="flex flex-wrap gap-3 mt-4 text-[10px] uppercase tracking-wider">
+                                                <span className="flex items-center gap-1 text-[var(--color-success)]"><Activity size={12} /> {telemetry.currentIndependenceRate ?? 0}% independent</span>
+                                                <span className="flex items-center gap-1 text-[var(--color-primary)]"><Gauge size={12} /> {telemetry.trajectory || 'Baseline'}</span>
+                                                <span className="flex items-center gap-1 text-[var(--color-warning)]"><AlertTriangle size={12} /> {telemetry.indicators?.filter((item) => item.requiresReview).length ?? 0} review flags</span>
+                                            </div> : null;
+                                        })()}
                                     </div>
                                     <ArrowRight size={20} className="text-[var(--color-text-muted)] group-hover:text-[var(--color-success)] transition-colors" />
                                 </button>

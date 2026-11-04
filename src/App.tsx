@@ -1,18 +1,24 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Layout } from '@/components/Layout';
-import { LandingPage } from '@/pages/LandingPage';
-import { HomePage } from '@/pages/HomePage';
-import { ChildGoalPage } from '@/pages/ChildGoalPage';
-import { SessionPlanPage } from '@/pages/SessionPlanPage';
-import { PostSessionPage } from '@/pages/PostSessionPage';
-import { TimelinePage } from '@/pages/TimelinePage';
-import { ResourceStudioPage } from '@/pages/ResourceStudioPage';
-import { LoginPage } from '@/pages/LoginPage';
-import { SchoolAdminPage } from '@/pages/SchoolAdminPage';
-import { AssistantHub } from '@/pages/AssistantHub';
-import { ReportsHub } from '@/pages/ReportsHub';
-import { OverviewPage } from '@/pages/OverviewPage';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
+
+const Layout = lazy(() => import('@/components/Layout').then(module => ({ default: module.Layout })));
+const LandingPage = lazy(() => import('@/pages/LandingPage').then(module => ({ default: module.LandingPage })));
+const HomePage = lazy(() => import('@/pages/HomePage').then(module => ({ default: module.HomePage })));
+const ChildGoalPage = lazy(() => import('@/pages/ChildGoalPage').then(module => ({ default: module.ChildGoalPage })));
+const SessionPlanPage = lazy(() => import('@/pages/SessionPlanPage').then(module => ({ default: module.SessionPlanPage })));
+const PostSessionPage = lazy(() => import('@/pages/PostSessionPage').then(module => ({ default: module.PostSessionPage })));
+const TimelinePage = lazy(() => import('@/pages/TimelinePage').then(module => ({ default: module.TimelinePage })));
+const ResourceStudioPage = lazy(() => import('@/pages/ResourceStudioPage').then(module => ({ default: module.ResourceStudioPage })));
+const LoginPage = lazy(() => import('@/pages/LoginPage').then(module => ({ default: module.LoginPage })));
+const SchoolAdminPage = lazy(() => import('@/pages/SchoolAdminPage').then(module => ({ default: module.SchoolAdminPage })));
+const AssistantHub = lazy(() => import('@/pages/AssistantHub').then(module => ({ default: module.AssistantHub })));
+const ReportsHub = lazy(() => import('@/pages/ReportsHub').then(module => ({ default: module.ReportsHub })));
+const OverviewPage = lazy(() => import('@/pages/OverviewPage').then(module => ({ default: module.OverviewPage })));
+const SessionStudioPage = lazy(() => import('@/pages/SessionStudioPage').then(module => ({ default: module.SessionStudioPage })));
+const StudentsPage = lazy(() => import('@/pages/StudentsPage').then(module => ({ default: module.StudentsPage })));
+const DailyLogPage = lazy(() => import('@/pages/DailyLogPage').then(module => ({ default: module.DailyLogPage })));
+const ProgressPage = lazy(() => import('@/pages/ProgressPage').then(module => ({ default: module.ProgressPage })));
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
     const { isAuthenticated } = useAuth();
@@ -23,7 +29,9 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 function RoleBasedHome() {
     const { role, childId } = useAuth();
     if (role === 'school') return <SchoolAdminPage />;
-    if (role === 'parent') return <Navigate to={`/app/timeline/${childId}`} replace />;
+    if (role === 'parent') return childId
+        ? <Navigate to={`/app/timeline/${childId}`} replace />
+        : <div className="empty-state"><h2>No learner is linked yet</h2><p>Contact your school to connect your family account to a learner profile.</p></div>;
     return <HomePage />;
 }
 
@@ -31,7 +39,8 @@ export default function App() {
     return (
         <AuthProvider>
             <BrowserRouter>
-                <Routes>
+                <Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Opening KRAMIK…</div>}>
+                  <Routes>
                     {/* Public */}
                     <Route path="/" element={<LandingPage />} />
                     <Route path="/login" element={<LoginPage />} />
@@ -44,9 +53,13 @@ export default function App() {
                     }>
                         <Route index element={<RoleBasedHome />} />
                         <Route path="child/:childId" element={<ChildGoalPage />} />
+                        <Route path="students" element={<StudentsPage />} />
                         <Route path="assistant" element={<AssistantHub />} />
+                        <Route path="studio" element={<SessionStudioPage />} />
                         <Route path="prepare/:childId" element={<SessionPlanPage />} />
                         <Route path="reports" element={<ReportsHub />} />
+                        <Route path="daily-log" element={<DailyLogPage />} />
+                        <Route path="progress/:childId" element={<ProgressPage />} />
                         <Route path="log/:childId" element={<PostSessionPage />} />
                         <Route path="timeline/:childId" element={<TimelinePage />} />
                         <Route path="resources" element={<ResourceStudioPage />} />
@@ -55,7 +68,8 @@ export default function App() {
 
                     <Route path="/overview/:topic" element={<OverviewPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
+                  </Routes>
+                </Suspense>
             </BrowserRouter>
         </AuthProvider>
     );

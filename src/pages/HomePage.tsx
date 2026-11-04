@@ -1,192 +1,188 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+    ArrowRight, ArrowUpRight, Check, ChevronDown, Filter, Plus,
+    Search, Users, Target, Activity, Clock3, Sparkles, Layers3, TrendingUp,
+} from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
-import { UserPlus, Users, Target, Activity, Settings2 } from 'lucide-react';
+import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
+import { BrandMark } from '@/components/BrandMark';
+
+type SortBy = 'alpha' | 'goals';
 
 export function HomePage() {
     const { children, addChild } = useChildren();
     const { currentTeacher, currentSchool } = useAuth();
     const navigate = useNavigate();
-    const [isAdding, setIsAdding] = useState(false);
+    const [adding, setAdding] = useState(false);
+    const [name, setName] = useState('');
+    const [goalText, setGoalText] = useState('');
+    const [query, setQuery] = useState('');
+    const [sortBy, setSortBy] = useState<SortBy>('alpha');
 
-    const [newName, setNewName] = useState('');
-    const [newGoal, setNewGoal] = useState('');
+    const activeChild = children.find((child) => child.goals.length > 0) || children[0];
+    const activeGoal = activeChild?.goals[0];
+    const engine = getKramikEngine();
+    const telemetry = activeChild && activeGoal
+        ? engine.QuantumEngine.evaluateGoal(getEngineGoalId(activeChild.id, activeGoal.text) || '')
+        : null;
+    const learnerIds = useMemo(() => new Set(children
+        .map((child) => getEngineChildId(child.id))
+        .filter((id): id is string => Boolean(id))), [children]);
+    const recordedSessions = engine.storage.db.sessions.filter((session) => learnerIds.has(session.studentId));
+    const totalGoals = children.reduce((total, child) => total + child.goals.length, 0);
+    const visibleChildren = [...children]
+        .filter((child) => `${child.name} ${child.goals.map((goal) => goal.text).join(' ')}`.toLowerCase().includes(query.toLowerCase()))
+        .sort((a, b) => sortBy === 'alpha' ? a.name.localeCompare(b.name) : b.goals.length - a.goals.length);
 
-    const [showFilters, setShowFilters] = useState(false);
-    const [sortBy, setSortBy] = useState<'alpha' | 'goals'>('alpha');
-
-    const handleAdd = () => {
-        if (newName.trim() && newGoal.trim()) {
-            addChild(newName, undefined, [newGoal], ["Visual learner"], ["Short attention span"]);
-            setIsAdding(false);
-            setNewName('');
-            setNewGoal('');
-        }
+    const handleAdd = (event: React.FormEvent) => {
+        event.preventDefault();
+        if (!name.trim() || !goalText.trim()) return;
+        addChild(name.trim(), undefined, [goalText.trim()]);
+        setName('');
+        setGoalText('');
+        setAdding(false);
     };
 
     return (
-        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)] flex flex-col pt-12 pb-24 px-6 relative overflow-hidden font-sans">
-
-            {/* Decorative Blob */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--color-secondary)] rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-
-            {/* Hero Greeting */}
-            <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="mb-10 z-10 flex justify-between items-end"
-            >
+        <div className="workspace-home">
+            <header className="page-heading">
                 <div>
-                    <p className="text-sm font-medium tracking-wide text-[var(--color-text-muted)] uppercase mb-2">{currentSchool?.name || 'Workspace'}</p>
-                    <h1 className="font-headline text-4xl leading-tight text-[var(--color-text)]">
-                        Morning,<br />
-                        <span className="text-[var(--color-primary)] font-serif italic pr-2">{currentTeacher?.name ? currentTeacher.name.split(' ')[0] : 'Educator'}</span> ☀️
-                    </h1>
+                    <h1>Good morning{currentTeacher?.name ? `, ${currentTeacher.name.split(' ')[0]}` : ''}.</h1>
+                    <p>See each learner’s next step and keep today's support moving.</p>
                 </div>
-                <button
-                    onClick={() => setIsAdding(true)}
-                    className="w-12 h-12 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center shadow-md hover:shadow-lg transition-transform hover:scale-105"
-                >
-                    <UserPlus size={20} />
-                </button>
-            </motion.div>
+            </header>
 
-            {/* Add Student Modal / Form */}
-            <AnimatePresence>
-                {isAdding && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="mb-8 z-10"
-                    >
-                        <div className="bg-[var(--color-surface)] p-6 rounded-[var(--radius-lg)] shadow-[var(--shadow-md)] border border-[var(--color-border)]">
-                            <h3 className="font-headline text-xl mb-4">New Student Entry</h3>
-                            <input
-                                type="text"
-                                placeholder="Student Name"
-                                className="w-full mb-3 px-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                                value={newName}
-                                onChange={e => setNewName(e.target.value)}
-                            />
-                            <input
-                                type="text"
-                                placeholder="Primary IEP Goal (e.g. Improve Eye Contact)"
-                                className="w-full mb-4 px-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                                value={newGoal}
-                                onChange={e => setNewGoal(e.target.value)}
-                            />
-                            <div className="flex gap-3">
-                                <button
-                                    onClick={handleAdd}
-                                    disabled={!newName.trim() || !newGoal.trim()}
-                                    className="flex-1 py-3 bg-[var(--color-primary)] text-white rounded-lg font-medium disabled:opacity-50"
-                                >
-                                    Save Profile
-                                </button>
-                                <button
-                                    onClick={() => setIsAdding(false)}
-                                    className="px-6 py-3 bg-[var(--color-secondary)] text-[var(--color-text)] rounded-lg font-medium"
-                                >
-                                    Cancel
-                                </button>
+            <section className="home-overview-grid" aria-label="Intervention workspace overview">
+                <div className="home-hero-card">
+                    <div className="home-hero-copy">
+                        <div className="home-hero-brand"><BrandMark /><span>Kramik</span></div>
+                        <h2>Adaptive intervention intelligence for every learner.</h2>
+                        <p>Plan, deliver, monitor, and adapt individualized support with each learner’s goals and observations in view.</p>
+                        <div className="home-hero-actions">
+                            <button type="button" className="action-primary" onClick={() => navigate('/app/assistant')}><Sparkles size={16} /> Create a session</button>
+                            <button type="button" className="action-secondary" onClick={() => setAdding(true)}><Plus size={16} /> Add learner</button>
+                        </div>
+                    </div>
+                    <div className="home-hero-art" aria-hidden="true">
+                        <span className="home-art-orb home-art-orb-one" /><span className="home-art-orb home-art-orb-two" />
+                        <div className="home-art-stack"><Layers3 size={62} strokeWidth={1.3} /><span><i /><i /><i /></span></div>
+                        <Sparkles className="home-art-spark home-art-spark-one" size={25} /><Sparkles className="home-art-spark home-art-spark-two" size={17} />
+                    </div>
+                </div>
+                <aside className="home-cycle-card">
+                    <div className="home-cycle-title"><span><Layers3 size={19} /></span><div><h2>The intervention cycle</h2><p>One connected learner journey</p></div></div>
+                    <div className="home-cycle-visual" aria-label="Learner profile, goals, session planning, delivery, observation, progress review, and adaptation">
+                        <div className="home-cycle-ring" />
+                        <div className="home-cycle-center"><BrandMark /></div>
+                        {['Profile', 'Set goals', 'Plan session', 'Deliver', 'Observe', 'Review progress', 'Adapt'].map((stage, index) => <span className={`home-cycle-node home-cycle-node-${index + 1}`} key={stage}>{stage}</span>)}
+                    </div>
+                </aside>
+            </section>
+
+            {adding && (
+                <form className="surface home-add-form" onSubmit={handleAdd}>
+                    <div className="section-heading">
+                        <div><h2>Add a learner profile</h2><p>Start with a learner and one current learning goal.</p></div>
+                        <button type="button" className="action-quiet" onClick={() => setAdding(false)}>Close</button>
+                    </div>
+                    <label><span className="field-label">Learner name</span><input value={name} onChange={(event) => setName(event.target.value)} required placeholder="Enter learner name" /></label>
+                    <label><span className="field-label">First learning goal</span><input value={goalText} onChange={(event) => setGoalText(event.target.value)} required placeholder="Describe a measurable goal" /></label>
+                    <button className="action-primary" type="submit" disabled={!name.trim() || !goalText.trim()}><Check size={16} /> Save profile</button>
+                </form>
+            )}
+
+            <section className="metric-grid home-metrics" aria-label="Caseload summary">
+                <div className="metric-card"><div className="metric-label"><Users size={15} /> Learners in your care</div><div className="metric-value">{children.length}</div><div className="metric-note">Current educator caseload</div></div>
+                <div className="metric-card"><div className="metric-label"><Activity size={15} /> Recorded sessions</div><div className="metric-value">{recordedSessions.length}</div><div className="metric-note">Stored in this workspace</div></div>
+                <div className="metric-card"><div className="metric-label"><Target size={15} /> Individualized goals</div><div className="metric-value">{totalGoals}</div><div className="metric-note">Across assigned learners</div></div>
+                <div className="metric-card"><div className="metric-label"><TrendingUp size={15} /> Goal progress</div><div className="metric-value">{telemetry?.currentIndependenceRate ?? 0}%</div><div className="metric-note">{activeChild?.name || 'Selected learner'} · independence</div></div>
+            </section>
+
+            {activeChild && activeGoal ? (
+                <section className="home-focus-grid">
+                    <div className="surface home-focus">
+                        <div className="section-heading">
+                            <div><h2>Continue an intervention</h2><p>Your learner, goal, and current step in one place.</p></div>
+                            <button type="button" className="action-quiet" onClick={() => navigate(`/app/child/${activeChild.id}`)}>View profile <ArrowUpRight size={15} /></button>
+                        </div>
+                        <div className="home-learner-row">
+                            <div className="avatar">{activeChild.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div>
+                            <div className="home-learner-details"><strong>{activeChild.name}</strong><span>{activeGoal.text}</span></div>
+                            <span className="status-chip status-chip-warm">{recordedSessions.some((session) => session.studentId === getEngineChildId(activeChild.id)) ? 'Review next step' : 'Ready to plan'}</span>
+                        </div>
+                        <div className="cycle-path" aria-label="Intervention cycle">
+                            {['Profile', 'Goal', 'Plan', 'Deliver', 'Observe', 'Review', 'Adapt'].map((step, index) => {
+                                const currentIndex = recordedSessions.some((session) => session.studentId === getEngineChildId(activeChild.id)) ? 5 : 2;
+                                return <div key={step} className={`cycle-step ${index < currentIndex ? 'is-done' : ''} ${index === currentIndex ? 'is-current' : ''}`}>{step}</div>;
+                            })}
+                        </div>
+                        <div className="home-evidence-row">
+                            <div>
+                                <strong>Progress signal</strong>
+                                <p>{telemetry?.trajectory || 'Baseline pending'} · {telemetry?.sessionsCount ?? 0} sessions recorded</p>
+                            </div>
+                            <div className="home-evidence-rate">
+                                <span>Independent responses</span>
+                                <strong>{telemetry?.currentIndependenceRate ?? 0}%</strong>
                             </div>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Children List */}
-            {/* Dashboard Metrics */}
-            <div className="grid grid-cols-3 gap-4 mb-10 z-10">
-                <div className="bg-[var(--color-surface)] p-5 rounded-2xl border border-[var(--color-border)] shadow-sm">
-                    <div className="flex items-center gap-3 text-[var(--color-text-muted)] mb-2"><Users size={18} /> <span className="text-sm font-semibold uppercase">Roster</span></div>
-                    <p className="text-3xl font-headline">{children.length}</p>
-                </div>
-                <div className="bg-[var(--color-surface)] p-5 rounded-2xl border border-[var(--color-border)] shadow-sm">
-                    <div className="flex items-center gap-3 text-[var(--color-primary)] mb-2"><Target size={18} /> <span className="text-sm font-semibold uppercase">Active Goals</span></div>
-                    <p className="text-3xl font-headline">{children.reduce((acc, c) => acc + c.goals.length, 0)}</p>
-                </div>
-                <div className="bg-[var(--color-surface)] p-5 rounded-2xl border border-[var(--color-border)] shadow-sm">
-                    <div className="flex items-center gap-3 text-emerald-500 mb-2"><Activity size={18} /> <span className="text-sm font-semibold uppercase">System</span></div>
-                    <p className="text-3xl font-headline text-emerald-500">Live</p>
-                </div>
-            </div>
-
-            {/* IEP Database Header */}
-            <div className="flex justify-between items-center mb-6 z-10 border-b border-[var(--color-border)] pb-4">
-                <h2 className="text-xl font-headline font-semibold">Active Caseload (IEP Database)</h2>
-                <div className="flex items-center gap-4">
-                    <AnimatePresence>
-                        {showFilters && (
-                            <motion.div initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: 'auto' }} exit={{ opacity: 0, width: 0 }} className="flex gap-2 overflow-hidden">
-                                <button onClick={() => setSortBy('alpha')} className={`text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border transition-colors whitespace-nowrap ${sortBy === 'alpha' ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)]' : 'border-[var(--color-border)] hover:border-[var(--color-primary)]'}`}>A-Z</button>
-                                <button onClick={() => setSortBy('goals')} className={`text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border transition-colors whitespace-nowrap ${sortBy === 'goals' ? 'bg-[var(--color-primary)] text-white border-[var(--color-primary)]' : 'border-[var(--color-border)] hover:border-[var(--color-primary)]'}`}>Goals</button>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                    <button
-                        onClick={() => setShowFilters(!showFilters)}
-                        className={`text-sm font-medium transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-full border ${showFilters ? 'bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text)]' : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface)]'}`}
-                    >
-                        <Settings2 size={16} /> Filter
-                    </button>
-                </div>
-            </div>
-
-            {/* Children Grid */}
-            <div className="z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-                {children.length === 0 && !isAdding && (
-                    <div className="col-span-full text-center py-16 bg-[var(--color-surface)] border border-dashed border-[var(--color-border)] rounded-2xl">
-                        <UserPlus size={40} className="mx-auto mb-4 opacity-40" />
-                        <p className="text-[var(--color-text-muted)]">Your caseload is currently empty. Add your first student.</p>
+                        <button type="button" className="action-primary" onClick={() => navigate(`/app/prepare/${activeChild.id}?goalId=${activeGoal.id}`)}>
+                            {recordedSessions.length ? 'Review and plan next session' : 'Prepare this session'} <ArrowRight size={16} />
+                        </button>
                     </div>
+
+                    <aside className="surface home-next-panel">
+                        <div className="section-heading"><div><h2>Coming up</h2><p>Keep the next actions within reach.</p></div><Clock3 size={17} /></div>
+                        <button type="button" className="home-action-row" onClick={() => navigate('/app/studio')}>
+                            <span className="home-action-marker" aria-hidden="true" /><span><strong>Run a live session</strong><small>Record prompts and learner responses</small></span><ArrowRight size={15} />
+                        </button>
+                        <button type="button" className="home-action-row" onClick={() => navigate(`/app/log/${activeChild.id}`)}>
+                            <span className="home-action-marker" aria-hidden="true" /><span><strong>Log an observation</strong><small>Capture what happened after a session</small></span><ArrowRight size={15} />
+                        </button>
+                        <button type="button" className="home-action-row" onClick={() => navigate(`/app/timeline/${activeChild.id}`)}>
+                            <span className="home-action-marker" aria-hidden="true" /><span><strong>Review progress</strong><small>See the learner’s recent session history</small></span><ArrowRight size={15} />
+                        </button>
+                        <p className="home-workspace-note">{currentSchool?.name || 'Kramik workspace'} · Sample workspace data</p>
+                    </aside>
+                </section>
+            ) : (
+                <section className="empty-state home-empty">
+                    <h2>Start with a learner profile</h2>
+                    <p>Add a learner and an individualized goal to begin planning sessions and tracking observations.</p>
+                    <button type="button" className="action-primary" onClick={() => setAdding(true)}><Plus size={16} /> Add learner</button>
+                </section>
+            )}
+
+            <section className="home-caseload">
+                <div className="section-heading">
+                    <div><h2>Your learners</h2><p>Open a profile to review goals, strengths, and support needs.</p></div>
+                    <button type="button" className="action-secondary" onClick={() => navigate('/app/students')}>All learners <ArrowRight size={15} /></button>
+                </div>
+                <div className="home-caseload-tools">
+                    <label className="home-search"><Search size={16} /><input aria-label="Search learners" placeholder="Search learners or goals" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+                    <div className="home-sort" aria-label="Sort learners">
+                        <Filter size={15} />
+                        <button type="button" aria-pressed={sortBy === 'alpha'} onClick={() => setSortBy('alpha')}>Name</button>
+                        <button type="button" aria-pressed={sortBy === 'goals'} onClick={() => setSortBy('goals')}>Goals <ChevronDown size={13} /></button>
+                    </div>
+                </div>
+                {visibleChildren.length ? (
+                    <div className="home-learner-list">
+                        {visibleChildren.slice(0, 6).map((child) => (
+                            <button type="button" className="home-learner-list-row" key={child.id} onClick={() => navigate(`/app/child/${child.id}`)}>
+                                <span className="avatar">{child.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</span>
+                                <span className="home-list-name"><strong>{child.name}</strong><small>{child.goals[0]?.text || 'No current learning goal'}</small></span>
+                                <span className="home-list-count">{child.goals.length} {child.goals.length === 1 ? 'goal' : 'goals'}</span>
+                                <ArrowUpRight size={16} />
+                            </button>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="empty-state"><h3>No learners match that search</h3><p>Try a different name or goal.</p></div>
                 )}
-                {[...children]
-                    .sort((a, b) => sortBy === 'alpha' ? a.name.localeCompare(b.name) : b.goals.length - a.goals.length)
-                    .map((child, i) => (
-                        <motion.div
-                            key={child.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: i * 0.1, ease: "easeOut" }}
-                        >
-                            <div className="bg-[var(--color-surface)] p-6 rounded-[var(--radius-lg)] shadow-sm border border-[var(--color-border)] flex flex-col h-full hover:border-[var(--color-primary)] transition-colors">
-                                <div className="flex items-start justify-between mb-6">
-                                    <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 rounded-full bg-[var(--color-text)] text-[var(--color-bg-base)] flex items-center justify-center font-headline text-xl">
-                                            {child.name.charAt(0)}
-                                        </div>
-                                        <div>
-                                            <h3 className="font-headline text-xl font-bold">{child.name}</h3>
-                                            <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-semibold">Age: {child.age || 'N/A'}</p>
-                                        </div>
-                                    </div>
-                                    <span className="bg-[var(--color-primary)] bg-opacity-10 text-[var(--color-primary)] px-3 py-1 rounded-full text-xs font-bold">
-                                        {child.goals.length} Goals
-                                    </span>
-                                </div>
-
-                                <div className="flex-1 mb-6">
-                                    <p className="text-sm text-[var(--color-text-muted)] italic max-w-sm line-clamp-2 pl-4 border-l-2 border-[var(--color-border)]">
-                                        "{child.goals[0]?.text || "No primary goal defined yet."}"
-                                    </p>
-                                </div>
-
-                                <button
-                                    onClick={() => navigate(`/app/child/${child.id}`)}
-                                    className="w-full py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl font-semibold text-sm hover:bg-[var(--color-text)] hover:text-[var(--color-bg-base)] transition-all flex items-center justify-center gap-2"
-                                >
-                                    Open IEP Profile <Target size={16} />
-                                </button>
-                            </div>
-                        </motion.div>
-                    ))}
-            </div>
-
+            </section>
         </div>
     );
 }

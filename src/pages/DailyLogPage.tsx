@@ -76,16 +76,16 @@ export function DailyLogPage() {
         return (
             <div>
                 <h2 className="font-headline text-2xl font-semibold text-[var(--color-primary)] mb-1">
-                    Daily Log
+                    Daily observations
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] mb-5">
-                    Select a child to log today's progress
+                    Choose a learner to record today's goal observations.
                 </p>
 
                 {children.length === 0 ? (
                     <div className="text-center py-12 text-[var(--color-text-muted)]">
-                        <p className="text-sm">No children added yet.</p>
-                        <p className="text-sm">Add children in the Students tab to get started.</p>
+                        <p className="text-sm">No learner profiles yet.</p>
+                        <p className="text-sm">Add a learner profile before recording observations.</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 gap-3">
@@ -242,7 +242,7 @@ export function DailyLogPage() {
                             <span className="text-sm font-semibold">Today's progress saved</span>
                         </div>
                         <button
-                            onClick={() => navigate(`/progress/${selectedChild.id}`)}
+                            onClick={() => navigate(`/app/progress/${selectedChild.id}`)}
                             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg
                 bg-[var(--color-surface)] text-[var(--color-primary)] font-medium text-sm
                 shadow-sm border border-[var(--color-border)] hover:border-[var(--color-primary)]

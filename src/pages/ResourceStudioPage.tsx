@@ -1,8 +1,16 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Printer, Image as ImageIcon, Star, Grid, ThermometerSun, FastForward, BookHeart, LayoutTemplate, MessageSquare } from 'lucide-react';
+import { useChildren } from '@/hooks/useChildren';
+import { getEngineGoalId, getEngineChildId, getKramikEngine } from '@/lib/kramikEngine';
 
 export function ResourceStudioPage() {
+    const { children } = useChildren();
+    const activeChild = children[0];
+    const activeGoal = activeChild?.goals[0];
+    const catalog = activeChild && activeGoal
+        ? getKramikEngine().ResourceStudio.getCatalog(getEngineChildId(activeChild.id) || undefined, getEngineGoalId(activeChild.id, activeGoal.text) || undefined)
+        : [];
     const [selectedResource, setSelectedResource] = useState<string | null>(null);
     const [variationIndex, setVariationIndex] = useState<number>(0);
 
@@ -189,9 +197,9 @@ export function ResourceStudioPage() {
     );
 
     const TemplateCoreBoard = () => (
-        <div className="grid grid-cols-3 gap-4 border-4 border-purple-800 bg-purple-100 p-4 rounded-xl">
+        <div className="grid grid-cols-3 gap-4 border border-[var(--color-border)] bg-[var(--surface-soft)] p-4 rounded-xl">
             {resourceData['core_board'].content[variationIndex].map((word: string, i: number) => (
-                <div key={i} className="aspect-square bg-white border-2 border-purple-300 rounded-lg flex flex-col items-center justify-center p-2 shadow-sm">
+                <div key={i} className="aspect-square bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg flex flex-col items-center justify-center p-2 shadow-sm">
                     <span className="text-gray-400 italic text-xs mb-2">Symbol</span>
                     <span className="font-bold text-lg text-gray-800 uppercase">{word}</span>
                 </div>
@@ -206,8 +214,23 @@ export function ResourceStudioPage() {
                     <Printer size={32} className="relative z-10" />
                 </div>
                 <h1 className="font-headline text-3xl sm:text-4xl leading-tight text-[var(--color-text)] mb-3">Resource Studio</h1>
-                <p className="text-[var(--color-text-muted)] max-w-xl mx-auto">Instantly generate and print deterministic physical tools, routine charts, and AAC boards.</p>
+                <p className="text-[var(--color-text-muted)] max-w-xl mx-auto">Choose and print visual supports for routines, communication, regulation, and classroom activities.</p>
             </motion.div>
+
+            {catalog.length > 0 && (
+                <div className="resource-suggestions no-print">
+                    <div className="flex items-center justify-between mb-4">
+                        <div><h2 className="font-headline text-xl">Session-based ideas for {activeChild?.name}</h2><p>Prototype suggestions based on local session data. Review them against the learner’s current goal and your observations.</p></div>
+                    </div>
+                    <div className="resource-suggestions-list">
+                        {catalog.slice(0, 3).map((item) => <div key={item.id} className="resource-suggestion-row">
+                            <span>{item.category}</span>
+                            <h3>{item.title}</h3>
+                            <p>Starting point to adapt to the learner’s goal and preferences.</p>
+                        </div>)}
+                    </div>
+                </div>
+            )}
 
             {/* Redesigned 4-Column Grid for Resources */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 no-print">
@@ -236,7 +259,7 @@ export function ResourceStudioPage() {
 
                             {/* Fallbacks / Variations Selector */}
                             <div className="flex-1 w-full">
-                                <p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-3">Select Template Preset</p>
+                                <p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-3">Choose a starting template</p>
                                 <div className="flex flex-wrap gap-2">
                                     {resourceData[selectedResource].variations.map((v: string, idx: number) => (
                                         <button
@@ -251,8 +274,8 @@ export function ResourceStudioPage() {
                             </div>
 
                             <div className="border-l border-[var(--color-border)] pl-6 flex items-center justify-end">
-                                <button onClick={() => window.print()} className="flex items-center gap-2 bg-[var(--color-text)] text-[var(--color-bg-base)] px-8 py-4 rounded-xl font-bold shadow-md hover:scale-105 transition-transform w-full md:w-auto">
-                                    <Printer size={20} /> Print A4 Template
+                                <button onClick={() => window.print()} className="action-primary">
+                                    <Printer size={17} /> Print template
                                 </button>
                             </div>
                         </div>
@@ -280,7 +303,7 @@ export function ResourceStudioPage() {
 
                             {/* Template Footer */}
                             <div className="mt-16 pt-8 border-t-2 border-dashed border-gray-300 text-center text-xs font-semibold text-gray-400 uppercase tracking-widest">
-                                Generated confidentially via Kramik Resource Studio
+                                Prepared in KRAMIK Resource Studio · Review and adapt before use
                             </div>
 
                         </div>
@@ -290,3 +313,4 @@ export function ResourceStudioPage() {
         </div>
     );
 }
+

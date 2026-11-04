@@ -1,243 +1,145 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldAlert, BookOpen, KeyRound, Sparkles, Building2, UserCircle2, Heart } from 'lucide-react';
+import { BrandMark } from '@/components/BrandMark';
+import {
+    ArrowLeft, ArrowRight, BookOpen, Building2, Check, Heart,
+    KeyRound, Mail, ShieldCheck, Users,
+} from 'lucide-react';
+
+type LoginTab = 'admin' | 'teacher' | 'parent';
+
+const demoAccounts: Array<{
+    label: string;
+    name: string;
+    email: string;
+    password: string;
+    role: LoginTab;
+    icon: typeof ShieldCheck;
+}> = [
+    { label: 'School administrator', name: 'Dr. Savita Ramanathan', email: 'admin@sunriseacademy.edu.in', password: 'admin123', role: 'admin', icon: ShieldCheck },
+    { label: 'Class educator', name: 'Ananya Sharma', email: 'ananya.sharma@sunriseacademy.edu.in', password: 'teacher123', role: 'teacher', icon: BookOpen },
+    { label: 'Academic coordinator', name: 'Radhika Deshmukh', email: 'radhika.coordinator@sunriseacademy.edu.in', password: 'teacher123', role: 'teacher', icon: Users },
+    { label: 'Family', name: 'Meera Sharma', email: 'meera.vance@gmail.com', password: 'parent123', role: 'parent', icon: Heart },
+    { label: 'Therapist', name: 'Dr. Arjun Roy', email: 'dr.arjun.therapist@cadabams.org', password: 'therapist123', role: 'parent', icon: Heart },
+];
 
 export function LoginPage() {
-    const { loginSchool, loginTeacher, loginParent, registerSchool } = useAuth();
+    const { loginCredentials, registerInstitution } = useAuth();
     const navigate = useNavigate();
-
-    // Read query params for initial tab
-    const searchParams = new URLSearchParams(window.location.search);
-    const initialRole = searchParams.get('role') === 'school' ? 'admin' : (searchParams.get('role') === 'parent' ? 'parent' : 'teacher');
-
-    const [activeTab, setActiveTab] = useState<'admin' | 'teacher' | 'parent'>(initialRole);
-    const [adminMode, setAdminMode] = useState<'login' | 'register'>('login');
-
-    // Registration States
-    const [newSchoolName, setNewSchoolName] = useState('');
-    const [newAdminPwd, setNewAdminPwd] = useState('');
-    const [generatedSchoolId, setGeneratedSchoolId] = useState<string | null>(null);
-
-    // Login States
-    const [schoolId, setSchoolId] = useState('');
-    const [teacherId, setTeacherId] = useState('');
-    const [childId, setChildId] = useState(''); // Parent uses childId 
+    const [searchParams] = useSearchParams();
+    const requestedRole = searchParams.get('role');
+    const [activeTab, setActiveTab] = useState<LoginTab>(requestedRole === 'parent' ? 'parent' : requestedRole === 'school' || requestedRole === 'admin' ? 'admin' : 'teacher');
+    const [registerMode, setRegisterMode] = useState(false);
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [demoLoaded, setDemoLoaded] = useState('');
 
-    const resetError = () => setError('');
-
-    const handleAdminRegister = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!newSchoolName || !newAdminPwd) return setError('All fields required.');
-
-        // Register in DB
-        const school = registerSchool(newSchoolName, newAdminPwd);
-        setGeneratedSchoolId(school.schoolId);
-
-        // Auto populate login fields
-        setSchoolId(school.schoolId);
-        setPassword(newAdminPwd);
-    };
-
-    const handleLogin = (e: React.FormEvent) => {
-        e.preventDefault();
+    const handleSubmit = (event: React.FormEvent) => {
+        event.preventDefault();
         setError('');
         setLoading(true);
-
-        setTimeout(() => {
-            if (activeTab === 'admin') {
-                if (!schoolId || !password) {
-                    setError('School ID and Password required.');
-                    setLoading(false);
-                    return;
-                }
-                const success = loginSchool(schoolId, password);
-                if (success) {
-                    navigate('/app');
-                } else {
-                    setError('Invalid School credentials. Did you register?');
-                }
-            } else if (activeTab === 'teacher') {
-                if (!schoolId || !teacherId || !password) {
-                    setError('All 3 credentials are required.');
-                    setLoading(false);
-                    return;
-                }
-                const success = loginTeacher(schoolId, teacherId, password);
-                if (success) {
-                    navigate('/app');
-                } else {
-                    setError('Invalid Educator credentials.');
-                }
-            } else if (activeTab === 'parent') {
-                if (!schoolId || !childId) {
-                    setError('School Root ID and Child Access Code required.');
-                    setLoading(false);
-                    return;
-                }
-                const success = loginParent(schoolId, childId);
-                if (success) {
-                    navigate(`/app/timeline/${childId}`);
-                } else {
-                    setError('Invalid Parent Access codes.');
-                }
+        window.setTimeout(() => {
+            if (registerMode) {
+                const result = registerInstitution(name, email, password);
+                if (!result.success) setError(result.error || 'Unable to register institution. Check the details and try again.');
+                else navigate('/app');
+            } else {
+                const result = loginCredentials(email, password);
+                if (!result.success) setError(result.error || 'Unable to sign in. Check your email and password.');
+                else navigate('/app');
             }
             setLoading(false);
-        }, 600);
+        }, 250);
     };
 
+    const quickFill = (account: typeof demoAccounts[number]) => {
+        setEmail(account.email);
+        setPassword(account.password);
+        setActiveTab(account.role);
+        setDemoLoaded(account.label);
+        setError('');
+    };
+
+    const tabs: Array<{ id: LoginTab; label: string; icon: typeof ShieldCheck }> = [
+        { id: 'admin', label: 'School', icon: ShieldCheck },
+        { id: 'teacher', label: 'Educator', icon: BookOpen },
+        { id: 'parent', label: 'Family', icon: Heart },
+    ];
+
     return (
-        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)] flex items-center justify-center p-6 relative overflow-hidden font-sans">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--color-primary)] opacity-10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-
-            <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="w-full max-w-md bg-[var(--color-surface)] p-6 sm:p-10 rounded-3xl shadow-[var(--shadow-md)] border border-[var(--color-border)] z-10"
-            >
-                <div className="flex justify-center mb-6">
-                    <Sparkles className="text-[var(--color-primary)]" size={32} />
+        <main className="login-page">
+            <section className="login-context">
+                <button type="button" className="login-brand" onClick={() => navigate('/')} aria-label="Kramik home">
+                    <BrandMark /><span>KRAMIK</span>
+                </button>
+                <div className="login-context-copy">
+                    <h1>Keep every learner’s next step in view.</h1>
+                    <p>Plan, deliver, and reflect on individualized support in one connected workspace.</p>
                 </div>
-                <h2 className="text-3xl font-headline text-center mb-2">Workspace Portal</h2>
-                <p className="text-[var(--color-text-muted)] text-center mb-8">Rigorous role-based authentication.</p>
-
-                {/* Top Role Selector */}
-                <div className="flex bg-[var(--color-bg-base)] rounded-xl p-1 mb-8 border border-[var(--color-border)] overflow-x-auto">
-                    <button
-                        type="button"
-                        onClick={() => { setActiveTab('admin'); resetError(); }}
-                        className={`flex-1 min-w-[100px] py-3 text-xs sm:text-sm font-semibold rounded-lg flex justify-center items-center gap-2 transition-colors ${activeTab === 'admin' ? 'bg-[var(--color-text)] text-[var(--color-bg-base)] shadow' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'}`}
-                    >
-                        <ShieldAlert size={14} /> Admin
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => { setActiveTab('teacher'); resetError(); }}
-                        className={`flex-1 min-w-[100px] py-3 text-xs sm:text-sm font-semibold rounded-lg flex justify-center items-center gap-2 transition-colors ${activeTab === 'teacher' ? 'bg-[var(--color-text)] text-[var(--color-bg-base)] shadow' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'}`}
-                    >
-                        <BookOpen size={14} /> Educator
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => { setActiveTab('parent'); resetError(); }}
-                        className={`flex-1 min-w-[100px] py-3 text-xs sm:text-sm font-semibold rounded-lg flex justify-center items-center gap-2 transition-colors ${activeTab === 'parent' ? 'bg-[var(--color-text)] text-[var(--color-bg-base)] shadow' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'}`}
-                    >
-                        <Heart size={14} /> Parent
-                    </button>
+                <div className="login-context-flow" aria-label="Intervention workflow">
+                    {['Learner', 'Goal', 'Session', 'Observation', 'Next step'].map((step, index) => (
+                        <div className="login-flow-step" key={step}>
+                            <span className={index < 2 ? 'is-current' : ''} />
+                            <small>{step}</small>
+                        </div>
+                    ))}
                 </div>
+                <p className="login-context-note">Built around educator judgment, learner goals, and useful observations.</p>
+            </section>
 
-                {activeTab === 'admin' && adminMode === 'register' && !generatedSchoolId && (
-                    <form onSubmit={handleAdminRegister} className="space-y-4">
+            <section className="login-panel-wrap">
+                <div className="login-panel">
+                    <div className="login-panel-head">
                         <div>
-                            <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">School Name</label>
-                            <div className="relative">
-                                <Building2 size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                <input required type="text" value={newSchoolName} onChange={e => setNewSchoolName(e.target.value)} className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
-                            </div>
+                            <h2>{registerMode ? 'Create a school workspace' : 'Welcome to KRAMIK'}</h2>
+                            <p>{registerMode ? 'Set up your institution to begin organizing learner support.' : 'Choose your workspace, then sign in.'}</p>
                         </div>
-                        <div>
-                            <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">Admin Password</label>
-                            <div className="relative">
-                                <KeyRound size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                <input required type="password" value={newAdminPwd} onChange={e => setNewAdminPwd(e.target.value)} className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
-                            </div>
-                        </div>
-                        <button type="submit" className="w-full bg-[var(--color-primary)] text-white py-4 rounded-xl font-semibold shadow-[var(--shadow-sm)] hover:opacity-90">
-                            Register Institution
-                        </button>
-                        <div className="text-center mt-4 text-sm font-medium">
-                            <span className="text-[var(--color-text-muted)]">Already enrolled? </span>
-                            <button type="button" onClick={() => setAdminMode('login')} className="text-[var(--color-primary)] hover:underline">Sign In</button>
-                        </div>
-                    </form>
-                )}
-
-                {/* Showing generated ID after registration */}
-                {activeTab === 'admin' && adminMode === 'register' && generatedSchoolId && (
-                    <div className="text-center">
-                        <div className="bg-[var(--color-success)] bg-opacity-10 text-[var(--color-success)] p-4 rounded-xl border border-[var(--color-success)] mb-6">
-                            <p className="font-semibold text-sm mb-1">Registration Successful!</p>
-                            <p className="text-xs opacity-80">This is your permanent School ID. Save it.</p>
-                            <div className="mt-3 font-mono font-bold text-lg select-all bg-black/10 dark:bg-white/10 p-2 rounded">{generatedSchoolId}</div>
-                        </div>
-                        <button onClick={() => { setAdminMode('login'); }} className="w-full bg-[var(--color-text)] text-[var(--color-bg-base)] py-4 rounded-xl font-semibold">
-                            Proceed to Sign In
-                        </button>
+                        <button type="button" className="action-quiet login-back" onClick={() => navigate('/')}><ArrowLeft size={15} /> Home</button>
                     </div>
-                )}
 
-                {(activeTab === 'teacher' || activeTab === 'parent' || (activeTab === 'admin' && adminMode === 'login')) && (
-                    <form onSubmit={handleLogin} className="space-y-4">
-                        <div>
-                            <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">School Root ID</label>
-                            <div className="relative">
-                                <Building2 size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                <input type="text" value={schoolId} onChange={(e) => setSchoolId(e.target.value)} placeholder="e.g. SCH-XXXXXX" className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] uppercase" />
-                            </div>
-                        </div>
+                    <div className="login-mode-tabs" role="group" aria-label="Sign in or register">
+                        <button type="button" aria-pressed={!registerMode} onClick={() => { setRegisterMode(false); setError(''); }}>Sign in</button>
+                        <button type="button" aria-pressed={registerMode} onClick={() => { setRegisterMode(true); setActiveTab('admin'); setError(''); }}>Register school</button>
+                    </div>
 
-                        {activeTab === 'teacher' && (
-                            <div>
-                                <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">Educator ID</label>
-                                <div className="relative">
-                                    <UserCircle2 size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                    <input type="text" value={teacherId} onChange={(e) => setTeacherId(e.target.value)} placeholder="e.g. TCH-XXXXXX" className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] uppercase" />
-                                </div>
-                            </div>
-                        )}
+                    {!registerMode && <div className="login-role-tabs" role="group" aria-label="Choose account type">
+                        {tabs.map(({ id, label, icon: Icon }) => (
+                            <button key={id} type="button" aria-pressed={activeTab === id} onClick={() => { setActiveTab(id); setError(''); }}>
+                                <Icon size={15} /> {label}
+                            </button>
+                        ))}
+                    </div>}
 
-                        {activeTab === 'parent' && (
-                            <div>
-                                <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">Child Access Code</label>
-                                <div className="relative">
-                                    <UserCircle2 size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                    <input type="text" value={childId} onChange={(e) => setChildId(e.target.value)} placeholder="e.g. child-XXXXXX" className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
-                                </div>
-                            </div>
-                        )}
-
-                        {(activeTab === 'admin' || activeTab === 'teacher') && (
-                            <div>
-                                <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">Access Sequence</label>
-                                <div className="relative">
-                                    <KeyRound size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
-                                </div>
-                            </div>
-                        )}
-
-                        <AnimatePresence>
-                            {error && (
-                                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[var(--color-danger)] text-sm font-medium">
-                                    {error}
-                                </motion.p>
-                            )}
-                        </AnimatePresence>
-
-                        <button type="submit" disabled={loading} className="w-full bg-[var(--color-primary)] text-white py-4 rounded-xl font-semibold shadow hover:opacity-90 flex justify-center mt-2">
-                            {loading ? <Sparkles size={20} className="animate-spin" /> : 'Authenticate System'}
+                    <form className="login-form" onSubmit={handleSubmit}>
+                        {registerMode && <label><span className="field-label">Institution name</span><span className="login-input-wrap"><Building2 size={16} /><input required autoComplete="organization" value={name} onChange={(event) => setName(event.target.value)} placeholder="Your school or organization" /></span></label>}
+                        <label><span className="field-label">Email address</span><span className="login-input-wrap"><Mail size={16} /><input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@institution.org" /></span></label>
+                        <label><span className="field-label">Password</span><span className="login-input-wrap"><KeyRound size={16} /><input required type="password" autoComplete={registerMode ? 'new-password' : 'current-password'} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" /></span></label>
+                        {error && <p role="alert" className="login-message login-error">{error}</p>}
+                        {demoLoaded && !registerMode && <p role="status" className="login-message login-success"><Check size={15} /> Demo details loaded for {demoLoaded}.</p>}
+                        <button className="action-primary login-submit" disabled={loading} type="submit">
+                            {loading ? 'Connecting…' : registerMode ? 'Create school workspace' : `Sign in as ${activeTab === 'admin' ? 'school administrator' : activeTab === 'parent' ? 'family' : 'educator'}`}
+                            {!loading && <ArrowRight size={16} />}
                         </button>
-
-                        {activeTab === 'admin' && (
-                            <div className="text-center mt-4 text-sm font-medium">
-                                <span className="text-[var(--color-text-muted)]">New Institution? </span>
-                                <button type="button" onClick={() => { setAdminMode('register'); resetError(); }} className="text-[var(--color-primary)] hover:underline">Deploy Here</button>
-                            </div>
-                        )}
                     </form>
-                )}
 
-                <div className="mt-8 text-center border-t border-[var(--color-border)] pt-4">
-                    <button onClick={() => navigate('/')} className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)] underline transition-colors">
-                        Escape to landing
-                    </button>
+                    {!registerMode && <div className="login-demo-list">
+                        <div className="section-heading"><div><h3>Explore a demo workspace</h3><p>Use a sample account to see the role-specific experience.</p></div></div>
+                        {demoAccounts.map((account) => {
+                            const Icon = account.icon;
+                            return <button key={account.email} type="button" className={`login-demo-row ${demoLoaded === account.label ? 'is-selected' : ''}`} onClick={() => quickFill(account)}>
+                                <span className="login-demo-icon"><Icon size={15} /></span>
+                                <span><strong>{account.name}</strong><small>{account.label}</small></span>
+                                <ArrowRight size={14} />
+                            </button>;
+                        })}
+                        <p className="login-demo-note">Sample credentials are preconfigured for local exploration.</p>
+                    </div>}
                 </div>
-            </motion.div>
-        </div>
+            </section>
+        </main>
     );
 }

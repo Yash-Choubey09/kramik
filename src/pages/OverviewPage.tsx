@@ -154,8 +154,8 @@ export function OverviewPage() {
                             <div className="space-y-6 text-lg opacity-90 leading-relaxed">
                                 <p>Research consistently shows that early intervention services can change a child's developmental path and improve outcomes for children, families, and communities.</p>
                                 <p>When children with developmental delays receive targeted support during their most formative years, they build critical neural pathways for communication, emotional regulation, and social engagement. This early foundation reduces the need for intensive support later in life.</p>
-                                <div className="bg-[var(--color-bg-base)] p-6 rounded-2xl border-l-4 border-yellow-500 mt-4">
-                                    <h4 className="font-bold text-yellow-600 dark:text-yellow-400 mb-2">Did you know?</h4>
+                                <div className="bg-[var(--color-bg-base)] p-6 rounded-2xl border border-[var(--color-border)] mt-4">
+                                    <h4 className="font-bold text-[var(--color-primary)] mb-2">Did you know?</h4>
                                     <p className="text-base text-[var(--color-text-muted)]">Inclusive classrooms not only benefit neurodivergent students, but also help neurotypical students develop greater empathy, collaboration skills, and cognitive flexibility.</p>
                                 </div>
                             </div>
@@ -165,18 +165,18 @@ export function OverviewPage() {
                     {topic === 'champion-schools' && (
                         <div ref={contentRef} className="mt-20 max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
                             <div className="bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-lg hover:-translate-y-1 transition-transform">
-                                <span className="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2 block">Featured School</span>
-                                <h3 className="text-2xl font-headline mb-3">Oakwood Inclusive Academy</h3>
-                                <p className="opacity-80 mb-4">Pioneering a student-led, sensory-friendly campus design where learning spaces adapt to students, not the other way around.</p>
+                                <span className="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2 block">Inclusive environment</span>
+                                <h3 className="text-2xl font-headline mb-3">A supportive learning space</h3>
+                                <p className="opacity-80 mb-4">Flexible spaces and predictable routines can help learners participate in ways that work for them.</p>
                                 <div className="flex gap-2 flex-wrap">
                                     <span className="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full text-sm font-medium">Sensory Gardens</span>
                                     <span className="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full text-sm font-medium">Adapted Sports</span>
                                 </div>
                             </div>
                             <div className="bg-[var(--color-surface)] p-8 rounded-3xl border border-[var(--color-border)] shadow-lg hover:-translate-y-1 transition-transform">
-                                <span className="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2 block">Innovation Award 2025</span>
-                                <h3 className="text-2xl font-headline mb-3">Bright Horizons Center</h3>
-                                <p className="opacity-80 mb-4">Recognized for their groundbreaking integration of assistive tech and community-based vocational training programs.</p>
+                                <span className="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2 block">Individualized support</span>
+                                <h3 className="text-2xl font-headline mb-3">Connected intervention planning</h3>
+                                <p className="opacity-80 mb-4">Consistent notes and shared goals help educators carry useful context from one session into the next.</p>
                                 <div className="flex gap-2 flex-wrap">
                                     <span className="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full text-sm font-medium">Vocational Training</span>
                                     <span className="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full text-sm font-medium">Tech Integration</span>
@@ -187,31 +187,9 @@ export function OverviewPage() {
 
                     {topic === 'careers-competitions' && (
                         <div ref={contentRef} className="mt-20 max-w-4xl mx-auto">
-                            <div className="bg-gradient-to-br from-purple-500/5 to-indigo-500/5 border border-purple-500/20 rounded-[32px] p-8 sm:p-10 shadow-lg">
-                                <h3 className="text-3xl font-headline mb-8 text-purple-600 dark:text-purple-400">Upcoming Opportunities</h3>
-                                <div className="space-y-4">
-                                    <div className="bg-[var(--color-surface)] p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-shadow border border-[var(--color-border)]">
-                                        <div>
-                                            <h4 className="text-xl font-bold mb-1">National Inclusive Tech Fair</h4>
-                                            <p className="opacity-70 text-sm">A platform for young minds to showcase assistive technology prototypes and creative coding projects.</p>
-                                        </div>
-                                        <button onClick={() => alert('Applications for the Inclusive Tech Fair open next month! Stay tuned.')} className="px-5 py-2 bg-purple-500/10 text-purple-600 dark:text-purple-300 rounded-full font-semibold whitespace-nowrap hover:bg-purple-500/20 transition-colors">Learn More</button>
-                                    </div>
-                                    <div className="bg-[var(--color-surface)] p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-shadow border border-[var(--color-border)]">
-                                        <div>
-                                            <h4 className="text-xl font-bold mb-1">Vocational Skill Building Workshop</h4>
-                                            <p className="opacity-70 text-sm">A hands-on weekend workshop partnering with local businesses to practice real-world work skills.</p>
-                                        </div>
-                                        <button onClick={() => alert('Spots format for the Workshop will be available soon.')} className="px-5 py-2 bg-purple-500/10 text-purple-600 dark:text-purple-300 rounded-full font-semibold whitespace-nowrap hover:bg-purple-500/20 transition-colors">Learn More</button>
-                                    </div>
-                                    <div className="bg-[var(--color-surface)] p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-shadow border border-[var(--color-border)]">
-                                        <div>
-                                            <h4 className="text-xl font-bold mb-1">Creative Arts Showcase</h4>
-                                            <p className="opacity-70 text-sm">An annual gallery event celebrating the artistic talents of neurodivergent expressors in our community.</p>
-                                        </div>
-                                        <button onClick={() => alert('Gallery submissions for the Arts Showcase will open in early Spring.')} className="px-5 py-2 bg-purple-500/10 text-purple-600 dark:text-purple-300 rounded-full font-semibold whitespace-nowrap hover:bg-purple-500/20 transition-colors">Learn More</button>
-                                    </div>
-                                </div>
+                            <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8 sm:p-10">
+                                <h3 className="text-3xl font-headline mb-5 text-[var(--color-primary)]">Plan for participation that fits the learner</h3>
+                                <p className="text-[var(--color-text-muted)] leading-relaxed">When exploring activities or community programs, start with the learner’s interests, communication preferences, and support needs. Confirm accessibility details with the provider, agree on a manageable goal, and record observations that can inform future planning.</p>
                             </div>
                         </div>
                     )}
@@ -220,3 +198,6 @@ export function OverviewPage() {
         </div>
     );
 }
+
+
+

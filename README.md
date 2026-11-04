@@ -35,6 +35,21 @@ The platform simplifies student management, learning plan creation, assessment, 
 
 ---
 
+## Unified platform architecture
+
+KRAMIK is delivered as one React/Vite application. The original TFT relational and deterministic quantum engine is loaded as the platform data layer, while the React interface supplies the unified responsive UI.
+
+| Layer | Responsibility |
+|---|---|
+| React/Vite shell | Landing page, authenticated navigation, IEP workflows, resources, reports, and parent timeline |
+| Multi-tenant engine | Institutions, users, classes, students, goals, sessions, role-aware access, and browser persistence |
+| Quantum engine | Explainable prompt-fading, latency, independence, trajectory, and session-quality telemetry |
+| Intervention assistant | Session blueprints generated from learner, goal, historical telemetry, accommodations, and teacher controls |
+
+The deployable application is the `kramik` directory. The sibling `KRAMIK - TFT` directory is retained as the original standalone portal reference.
+
+---
+
 # Key Features
 
 ## Student Management
@@ -87,11 +102,11 @@ The platform simplifies student management, learning plan creation, assessment, 
 * Quick access to ongoing interventions
 * Simplified classroom management
 
-## Secure Authentication
+## Demo authentication
 
-* User authentication
-* Role-based access
-* Protected student information
+* Role-specific demo sign-in for school, educator, and family views
+* Browser-persisted demo records and session state
+* The current browser engine is for local exploration only; it is not production authentication or protected student-data storage
 
 ---
 
@@ -106,12 +121,13 @@ The platform simplifies student management, learning plan creation, assessment, 
 
 ### UI Components
 
-* shadcn/ui
+* Project-specific React components and CSS design system
 * Lucide Icons
 
-### Backend & Database
+### Data and services
 
-* Supabase
+* Seeded browser-side engine and `localStorage` for demonstration
+* Optional Express/Gemini service in `server/`; it is separate from the static frontend deployment
 
 ### Deployment
 
@@ -160,11 +176,39 @@ Start the development server:
 npm run dev
 ```
 
+Build for static deployment:
+
+```bash
+npm run build
+```
+
+Deploy the generated `dist/` directory to Vercel. The included `vercel.json` sends app routes to the SPA entry point so direct links and refreshes resolve correctly. For another static host, configure an equivalent SPA fallback to `/index.html`.
+
+## Demo accounts
+
+The seeded TFT workspace is available through the unified React login:
+
+| Role | Email | Password |
+|---|---|---|
+| School admin | `admin@sunriseacademy.edu.in` | `admin123` |
+| Educator | `ananya.sharma@sunriseacademy.edu.in` | `teacher123` |
+| Parent | `meera.vance@gmail.com` | `parent123` |
+
+Session, seeded demo accounts, and engine data are available in browser code and persisted in browser storage. **This build is suitable for a public UI/demo deployment only. Do not use it with real learner records or passwords.** Before a production launch for schools, replace the browser engine with server-backed authentication, tenant-enforced authorization, and encrypted server-side persistence; remove seeded credentials; and review privacy, retention, and access policies.
+
 Build for production:
 
 ```bash
 npm run build
 ```
+
+---
+
+# Deployment boundary
+
+`npm run build` runs the TypeScript project build and produces the static site in `dist/`. Vercel can build with `npm run build` and publish `dist/`. The Express service is not included in that static deployment and must be deployed separately if it is used. Configure its origin, secrets, request limits, and CORS allowlist on the server; never put a Gemini key in a `VITE_*` variable.
+
+The browser engine currently contains demo accounts and records, and performs role checks client-side. Static deployment does not make those records private. Treat the public build as a visual/product demo until the data and authentication boundary is moved server-side.
 
 ---
 

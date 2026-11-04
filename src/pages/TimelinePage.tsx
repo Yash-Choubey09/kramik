@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ChevronLeft, CalendarClock, Trophy } from 'lucide-react';
+import { ChevronLeft, CalendarClock, Trophy, Activity, Gauge, Clock3 } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
+import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
 
 export function TimelinePage() {
     const { childId } = useParams();
@@ -10,23 +11,22 @@ export function TimelinePage() {
     const { children } = useChildren();
     const { role } = useAuth();
 
-    const child = children.find(c => c.id === childId);
+    const engineChildId = childId ? getEngineChildId(childId) : null;
+    const engineStudent = engineChildId
+        ? getKramikEngine().storage.db.students.find((student) => student.id === engineChildId)
+        : undefined;
+    const child = children.find(c => c.id === childId) || children.find(c =>
+        engineStudent && c.name.toLowerCase() === engineStudent.fullName.split(' ')[0].toLowerCase()
+    );
     if (!child) return null;
     const goal = child.goals[0];
 
-    // Mocking 10 days of past timeline history for the wow effect
-    const history = Array.from({ length: 5 }).map((_, i) => ({
-        id: i,
-        date: new Date(Date.now() - (i + (i === 0 ? 0 : 1)) * 86400000).toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' }),
-        emotion: ['🌼', '🌱', '😊', '😐', '🌱'][i],
-        note: [
-            "Followed instructions perfectly today.",
-            "Got slightly distracted but recovered well.",
-            "Really enjoyed the mirror play.",
-            "Reluctant today, we paused early.",
-            "Great eye contact during bubble time."
-        ][i]
-    }));
+    const engine = getKramikEngine();
+    const engineGoalId = engineChildId ? getEngineGoalId(child.id, goal.text) : null;
+    const telemetry = engineGoalId ? engine.QuantumEngine.evaluateGoal(engineGoalId) : null;
+    const sessions = engineChildId
+        ? engine.storage.db.sessions.filter((session) => session.studentId === engineChildId).slice().reverse()
+        : [];
 
     return (
         <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)] flex flex-col font-sans px-6 pb-24">
@@ -51,7 +51,14 @@ export function TimelinePage() {
                     <h1 className="font-headline text-4xl leading-tight mb-2 text-[var(--color-text)]">
                         {child.name}'s Journey
                     </h1>
-                    <p className="text-[var(--color-text-muted)] font-medium mb-10">"{goal.text}"</p>
+                    <p className="text-[var(--color-text-muted)] font-medium mb-6">"{goal.text}"</p>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
+                    <div className="rounded-xl bg-[var(--color-primary)] text-white p-4"><Gauge size={17} className="text-[var(--color-accent)] mb-2" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Trajectory</p><p className="font-semibold text-sm">{telemetry?.trajectory || 'Baseline pending'}</p></div>
+                    <div className="rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] p-4"><Activity size={17} className="text-[var(--color-success)] mb-2" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Independence</p><p className="font-semibold text-sm">{telemetry?.currentIndependenceRate ?? 0}%</p></div>
+                    <div className="rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] p-4"><Clock3 size={17} className="text-[var(--color-primary)] mb-2" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Latency</p><p className="font-semibold text-sm">{telemetry?.latencyMetrics?.mean ?? 0}s</p></div>
+                    <div className="rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] p-4"><Trophy size={17} className="text-[var(--color-warning)] mb-2" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Quality</p><p className="font-semibold text-sm">{telemetry?.sessionQualityScore ?? 0}/100</p></div>
+                    </div>
 
                     <div className="mb-12">
                         <h3 className="font-headline text-lg mb-3 flex items-center gap-2">
@@ -65,7 +72,7 @@ export function TimelinePage() {
                             <div className="flex-1 bg-[var(--color-border)] h-full rounded-full" />
                             <div className="flex-1 bg-[var(--color-border)] h-full rounded-full" />
                         </div>
-                        <p className="text-xs text-[var(--color-text-muted)] mt-2 font-medium uppercase tracking-wider">Growing Phase</p>
+                        <p className="text-xs text-[var(--color-text-muted)] mt-2 font-medium uppercase tracking-wider">{telemetry?.trajectory || 'Baseline pending'}</p>
                     </div>
 
                     <h3 className="font-headline text-xl mb-6 flex items-center gap-2">
@@ -74,9 +81,11 @@ export function TimelinePage() {
                     </h3>
 
                     <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-[var(--color-border)] before:to-transparent">
-                        {history.map((item, index) => (
+                        {sessions.length === 0 ? (
+                            <div className="rounded-xl border border-dashed border-[var(--color-border)] p-8 text-center text-sm text-[var(--color-text-muted)]">No engine sessions have been recorded for this learner yet.</div>
+                        ) : sessions.map((session, index) => (
                             <motion.div
-                                key={item.id}
+                                key={String(session.id)}
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -84,20 +93,19 @@ export function TimelinePage() {
                             >
                                 {/* Icon */}
                                 <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 text-xl">
-                                    {item.emotion}
+                                    {Array.isArray(session.outcomes) && session.outcomes.length > 0 ? '✓' : '·'}
                                 </div>
 
                                 {/* Card */}
                                 <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm">
                                     <div className="flex items-center justify-between mb-2">
                                         <span className="text-xs font-semibold uppercase text-[var(--color-primary)]">
-                                            {item.date}
+                                            {new Date(String(session.date)).toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' })}
                                         </span>
                                         {index === 0 && <span className="text-[10px] bg-[var(--color-success)] text-white px-2 py-0.5 rounded-full font-bold">NEW</span>}
                                     </div>
-                                    <p className="text-sm text-[var(--color-text)]">
-                                        {item.note}
-                                    </p>
+                                    <p className="text-sm text-[var(--color-text)]">{String(session.educatorObservation || 'Intervention session recorded in the Quantum workspace.')}</p>
+                                    <p className="text-[10px] text-[var(--color-text-muted)] mt-2 uppercase tracking-wider">{Array.isArray(session.outcomes) ? session.outcomes.length : 0} trials · {String(session.durationMinutes || 15)} min</p>
                                 </div>
                             </motion.div>
                         ))}
@@ -108,3 +116,5 @@ export function TimelinePage() {
         </div>
     );
 }
+
+

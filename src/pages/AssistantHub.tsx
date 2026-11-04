@@ -1,21 +1,18 @@
 import { useNavigate } from 'react-router-dom';
 import { useChildren } from '@/hooks/useChildren';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, ArrowRight, UserCircle2 } from 'lucide-react';
+import { ArrowRight, UserCircle2, Activity, Gauge, PlayCircle } from 'lucide-react';
+import { getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
 
 export function AssistantHub() {
     const { children } = useChildren();
     const navigate = useNavigate();
 
     return (
-        <div className="py-6 sm:py-10 px-4 sm:px-0">
-            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-12 text-center">
-                <div className="mx-auto bg-[var(--color-primary)] text-white w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-[var(--color-primary)]/20 shadow-[0_0_40px_rgba(var(--color-primary-rgb),0.4)] relative">
-                    <div className="absolute inset-0 bg-white/20 rounded-full animate-ping opacity-75"></div>
-                    <Sparkles size={32} className="relative z-10" />
-                </div>
-                <h1 className="font-headline text-3xl sm:text-4xl leading-tight text-[var(--color-text)] mb-3">AI Intervention Assistant</h1>
-                <p className="text-[var(--color-text-muted)] max-w-lg mx-auto text-lg">Who are we architecting a session for today?</p>
+        <div className="py-8 sm:py-10">
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="assistant-heading">
+                <div><h1>Session planning</h1><p>Build a structured session around each learner’s goals and recent observations.</p></div>
+                <button onClick={() => navigate('/app/studio')} className="action-primary"><PlayCircle size={17} /> Open Session Studio</button>
             </motion.div>
 
             {children.length === 0 ? (
@@ -27,7 +24,7 @@ export function AssistantHub() {
                     </button>
                 </div>
             ) : (
-                <div className="max-w-3xl mx-auto space-y-4">
+                <div className="grid lg:grid-cols-2 gap-4">
                     <AnimatePresence>
                         {children.map((child, i) => (
                             <motion.div
@@ -38,20 +35,22 @@ export function AssistantHub() {
                             >
                                 <button
                                     onClick={() => navigate(`/app/prepare/${child.id}`)}
-                                    className="w-full text-left p-6 bg-gradient-to-r from-[var(--color-surface)] to-[var(--color-bg-base)] border border-[var(--color-border)] rounded-[var(--radius-lg)] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[var(--color-primary)] transition-all duration-300 group flex items-center gap-6 relative overflow-hidden"
+                                    className="assistant-learner-row"
                                 >
-                                    <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--color-primary)] opacity-5 rounded-full blur-3xl group-hover:opacity-20 transition-opacity"></div>
-
-                                    <div className="w-16 h-16 rounded-full bg-[var(--color-bg-base)] border border-[var(--color-border)] text-[var(--color-primary)] flex items-center justify-center font-headline text-2xl font-bold group-hover:scale-110 group-hover:bg-[var(--color-primary)] group-hover:text-white transition-all shadow-sm shrink-0">
+                                    <div className="assistant-learner-avatar">
                                         {child.name.charAt(0)}
                                     </div>
 
                                     <div className="flex-1">
-                                        <h3 className="font-headline text-2xl text-[var(--color-text)] mb-1 group-hover:text-[var(--color-primary)] transition-colors">{child.name}</h3>
-                                        <div className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
-                                            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                        <h3 className="font-bold text-base text-slate-950 mb-1">{child.name}</h3>
+                                        <div className="flex items-center gap-2 text-xs text-slate-500">
+                                            <span className="assistant-status-dot"></span>
                                             <span className="truncate max-w-sm">Targeting: {child.goals[0]?.text || "General IEP"}</span>
                                         </div>
+                                        {child.goals[0] && (() => {
+                                            const telemetry = getKramikEngine().QuantumEngine.evaluateGoal(getEngineGoalId(child.id, child.goals[0].text) || '');
+                                            return <div className="flex gap-3 mt-3 text-[10px] font-mono uppercase text-slate-400"><span className="flex items-center gap-1"><Activity size={12} /> {telemetry.currentIndependenceRate ?? 0}% independent</span><span className="flex items-center gap-1"><Gauge size={12} /> {telemetry.trajectory || 'Baseline'}</span></div>;
+                                        })()}
                                     </div>
 
                                     <div className="flex items-center gap-3 shrink-0">
