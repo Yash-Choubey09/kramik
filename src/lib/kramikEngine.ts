@@ -73,6 +73,13 @@ export interface KramikEngine {
             trajectory?: string;
             sessionQualityScore?: number;
             currentIndependenceRate?: number;
+            overallIndependenceRate?: number;
+            ewmaIndependence?: number;
+            fadingVelocityPct?: number;
+            slopePerSession?: number;
+            masteryReadinessScore?: number;
+            projectedSessionsToMastery?: number | null;
+            confidenceBand?: 'HIGH' | 'MODERATE' | 'PRELIMINARY';
             latencyMetrics?: { mean: number; stdDev: number; trend: string };
             indicators?: Array<{ result: string; recommendation: string; requiresReview?: boolean }>;
             sessionsCount?: number;
@@ -85,7 +92,9 @@ export interface KramikEngine {
         }>) => {
             trialsCount: number;
             currentMeanLatency: number;
+            ewmaLatency?: number;
             independentRate: number;
+            independentStreak?: number;
             latestPromptLevel: string;
             intraSessionFading: string;
             liveRecommendation: string;

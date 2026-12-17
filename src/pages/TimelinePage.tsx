@@ -4,12 +4,14 @@ import { ChevronLeft, CalendarClock, Trophy, Activity, Gauge, Clock3 } from 'luc
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
 import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
+import { KramikMilestoneIcon } from '@/components/KramikGlyphs';
 
 export function TimelinePage() {
     const { childId } = useParams();
     const navigate = useNavigate();
     const { children } = useChildren();
-    const { role } = useAuth();
+    const { role, rawRole } = useAuth();
+    const isTherapist = rawRole === 'therapist';
 
     const engineChildId = childId ? getEngineChildId(childId) : null;
     const engineStudent = engineChildId
@@ -41,8 +43,8 @@ export function TimelinePage() {
                         <ChevronLeft size={24} />
                     </button>
                 )}
-                <span className="text-sm font-medium tracking-wide text-[var(--color-text-muted)] uppercase">
-                    {role === 'parent' ? 'Parent Portal • Timeline' : 'Timeline'}
+                <span className="status-chip">
+                    {role === 'parent' ? (isTherapist ? 'Allied Therapist • Clinical Timeline' : 'Family Portal • Learner Journey') : 'Timeline'}
                 </span>
             </div>
 
@@ -60,19 +62,30 @@ export function TimelinePage() {
                     <div className="rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] p-4"><Trophy size={17} className="text-[var(--color-warning)] mb-2" /><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Quality</p><p className="font-semibold text-sm">{telemetry?.sessionQualityScore ?? 0}/100</p></div>
                     </div>
 
-                    <div className="mb-12">
-                        <h3 className="font-headline text-lg mb-3 flex items-center gap-2">
-                            <Trophy size={18} className="text-[var(--color-warning)]" />
-                            Overall Progress
-                        </h3>
-                        <div className="flex items-center gap-1.5 h-3">
-                            <div className="flex-1 bg-[var(--color-success)] h-full rounded-full opacity-100" />
-                            <div className="flex-1 bg-[var(--color-success)] h-full rounded-full opacity-100" />
-                            <div className="flex-1 bg-[var(--color-success)] h-full rounded-full opacity-40 mx-1" />
-                            <div className="flex-1 bg-[var(--color-border)] h-full rounded-full" />
-                            <div className="flex-1 bg-[var(--color-border)] h-full rounded-full" />
+                    <div className="mb-12 surface surface-pad">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 className="font-headline text-lg flex items-center gap-2">
+                                <Trophy size={18} className="text-[var(--tomato)]" />
+                                {isTherapist ? 'Clinical Mastery & Readiness' : 'Overall Progress'}
+                            </h3>
+                            <span className="status-chip">
+                                {telemetry?.currentIndependenceRate ?? 0}% independent · Readiness {telemetry?.masteryReadinessScore ?? 0}/100
+                            </span>
                         </div>
-                        <p className="text-xs text-[var(--color-text-muted)] mt-2 font-medium uppercase tracking-wider">{telemetry?.trajectory || 'Baseline pending'}</p>
+                        <div className="w-full h-3.5 rounded-full bg-[var(--beech)] overflow-hidden">
+                            <div
+                                className="h-full rounded-full transition-all duration-500"
+                                style={{
+                                    width: `${Math.min(100, Math.max(4, telemetry?.currentIndependenceRate ?? 0))}%`,
+                                    background: (telemetry?.currentIndependenceRate ?? 0) >= 80 ? 'var(--teal-ink)' : 'var(--blue)',
+                                }}
+                            />
+                        </div>
+                        <p className="text-xs text-[var(--muted)] mt-3 font-bold uppercase tracking-wider">
+                            {telemetry?.trajectory || 'Baseline pending'}
+                            {isTherapist && telemetry?.slopePerSession !== undefined ? ` · Slope ${telemetry.slopePerSession >= 0 ? '+' : ''}${telemetry.slopePerSession}% / session` : ''}
+                            {telemetry?.projectedSessionsToMastery ? ` · Est. ${telemetry.projectedSessionsToMastery} sessions to 80% criterion` : ''}
+                        </p>
                     </div>
 
                     <h3 className="font-headline text-xl mb-6 flex items-center gap-2">
@@ -92,8 +105,8 @@ export function TimelinePage() {
                                 className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active"
                             >
                                 {/* Icon */}
-                                <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 text-xl">
-                                    {Array.isArray(session.outcomes) && session.outcomes.length > 0 ? '✓' : '·'}
+                                <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                    <KramikMilestoneIcon completed={Array.isArray(session.outcomes) && session.outcomes.length > 0} size={20} />
                                 </div>
 
                                 {/* Card */}

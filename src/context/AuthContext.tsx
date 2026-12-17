@@ -20,13 +20,14 @@ interface Teacher {
 interface AuthContextType {
     isAuthenticated: boolean;
     role: Role;
+    rawRole: string | null;
     schoolId: string | null;
     teacherId: string | null;
     childId: string | null;
     currentSchool: School | null;
     currentTeacher: Teacher | null;
     registerSchool: (name: string, adminPassword: string) => School;
-    registerTeacher: (schoolId: string, name: string, password: string) => Teacher;
+    registerTeacher: (schoolId: string, name: string, password: string, educatorRole?: string) => Teacher;
     loginSchool: (schoolId: string, adminPassword: string) => boolean;
     loginTeacher: (schoolId: string, teacherId: string, password: string) => boolean;
     loginParent: (schoolId: string, childId: string) => boolean;
@@ -61,36 +62,36 @@ function applySession(session: KramikSession | null, setters: {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [role, setRole] = useState<Role>(null);
+    const [rawRole, setRawRole] = useState<string | null>(null);
     const [schoolId, setSchoolId] = useState<string | null>(null);
     const [teacherId, setTeacherId] = useState<string | null>(null);
     const [childId, setChildId] = useState<string | null>(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [ready, setReady] = useState(false);
 
-    useEffect(() => {
-        applySession(getKramikEngine().Auth.getSession(), {
+    const syncFromSession = useCallback((session: KramikSession | null) => {
+        setRawRole(session?.role || null);
+        applySession(session, {
             setRole,
             setSchoolId,
             setTeacherId,
             setChildId,
             setAuthenticated: setIsAuthenticated,
         });
-        setReady(true);
     }, []);
+
+    useEffect(() => {
+        syncFromSession(getKramikEngine().Auth.getSession());
+        setReady(true);
+    }, [syncFromSession]);
 
     const loginCredentials = useCallback((email: string, password: string) => {
         const result = getKramikEngine().Auth.login(email, password);
         if (result.success && result.session) {
-            applySession(result.session, {
-                setRole,
-                setSchoolId,
-                setTeacherId,
-                setChildId,
-                setAuthenticated: setIsAuthenticated,
-            });
+            syncFromSession(result.session);
         }
         return { success: result.success, error: result.error };
-    }, []);
+    }, [syncFromSession]);
 
     const registerInstitution = useCallback((name: string, email: string, password: string) => {
         const result = getKramikEngine().Auth.registerSchool({
@@ -102,16 +103,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             principalName: name,
         });
         if (result.success && result.session) {
-            applySession(result.session, {
-                setRole,
-                setSchoolId,
-                setTeacherId,
-                setChildId,
-                setAuthenticated: setIsAuthenticated,
-            });
+            syncFromSession(result.session);
         }
         return { success: result.success, error: result.success ? undefined : 'Unable to register institution.' };
-    }, []);
+    }, [syncFromSession]);
 
     const registerSchool = useCallback((name: string, adminPassword: string): School => {
         const email = `admin.${Date.now()}@kramik.local`;
@@ -120,13 +115,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { schoolId: schoolId || '', name, adminPassword };
     }, [registerInstitution, schoolId]);
 
-    const registerTeacher = useCallback((institutionId: string, name: string, password: string): Teacher => {
+    const registerTeacher = useCallback((institutionId: string, name: string, password: string, educatorRole = 'class_teacher'): Teacher => {
         const email = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@${institutionId}.kramik.local`;
         const user = getKramikEngine().InstitutionManager.addTeacher(institutionId, {
             email,
             password,
             fullName: name,
-            role: 'subject_teacher',
+            role: educatorRole,
         });
         return { teacherId: user.id, schoolId: institutionId, name, password, email };
     }, []);
@@ -159,14 +154,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const logout = useCallback(() => {
         getKramikEngine().Auth.logout();
-        applySession(null, {
-            setRole,
-            setSchoolId,
-            setTeacherId,
-            setChildId,
-            setAuthenticated: setIsAuthenticated,
-        });
-    }, []);
+        syncFromSession(null);
+    }, [syncFromSession]);
 
     const currentSchool = schoolId
         ? (() => {
@@ -186,7 +175,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (!ready) return null;
     return <AuthContext.Provider value={{
-        isAuthenticated, role, schoolId, teacherId, childId, currentSchool, currentTeacher,
+        isAuthenticated, role, rawRole, schoolId, teacherId, childId, currentSchool, currentTeacher,
         registerSchool, registerTeacher, loginSchool, loginTeacher, loginParent, loginCredentials,
         registerInstitution, logout, getTeachersBySchool,
     }}>{children}</AuthContext.Provider>;

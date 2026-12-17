@@ -435,6 +435,36 @@
     },
 
     /**
+     * Exponentially Weighted Moving Average (gives higher weight to recent trials)
+     */
+    _ewma(nums, alpha = 0.35) {
+      if (!nums || nums.length === 0) return 0;
+      let acc = nums[0];
+      for (let i = 1; i < nums.length; i++) {
+        acc = alpha * nums[i] + (1 - alpha) * acc;
+      }
+      return acc;
+    },
+
+    /**
+     * Ordinary least-squares linear regression slope across ordered series
+     */
+    _linearSlope(nums) {
+      if (!nums || nums.length < 2) return 0;
+      const n = nums.length;
+      const meanX = (n - 1) / 2;
+      const meanY = this._mean(nums);
+      let num = 0;
+      let den = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = i - meanX;
+        num += dx * (nums[i] - meanY);
+        den += dx * dx;
+      }
+      return den === 0 ? 0 : num / den;
+    },
+
+    /**
      * Computes trial breakdown across standardized prompt tiers
      */
     _getPromptBreakdown(trials) {
@@ -587,8 +617,29 @@
       const totalIndepCount = allTrials.filter(t => t.promptLevel === 'Independent' && t.response === 'Success').length;
       const overallIndependenceRate = Math.round((totalIndepCount / allTrials.length) * 100);
 
-      // Global Session Quality Score
+      // Global Session Quality Score & Quantum Regression Telemetry
       const avgSessionQuality = Math.round(this._mean(sessionSummaries.map(s => s.sessionQualityScore)));
+      const sessionRates = sessionSummaries.map(s => s.independenceRate);
+      const slopePerSession = Math.round(this._linearSlope(sessionRates) * 10) / 10;
+      const ewmaIndependence = Math.round(this._ewma(allTrials.map(t => (t.promptLevel === 'Independent' && t.response === 'Success' ? 100 : 0)), 0.25));
+      const cvLatency = latencyMean > 0 ? Math.min(1, latencyStdDev / latencyMean) : 0;
+      const normalizedVelocity = Math.min(100, Math.max(0, 50 + fadingVelocityPct));
+      const masteryReadinessScore = Math.min(100, Math.round(
+        ewmaIndependence * 0.45 +
+        normalizedVelocity * 0.25 +
+        (1 - cvLatency) * 100 * 0.15 +
+        avgSessionQuality * 0.15
+      ));
+      const projectedSessionsToMastery = currentIndependenceRate >= 80
+        ? 0
+        : slopePerSession > 0.5
+          ? Math.min(24, Math.ceil((80 - currentIndependenceRate) / slopePerSession))
+          : null;
+      const confidenceBand = (allTrials.length >= 20 && sessions.length >= 3)
+        ? 'HIGH'
+        : allTrials.length >= 8
+          ? 'MODERATE'
+          : 'PRELIMINARY';
 
       // Current prompt tier
       const latestTrial = allTrials[allTrials.length - 1];
@@ -760,7 +811,12 @@
         totalTrials: allTrials.length,
         currentIndependenceRate,
         overallIndependenceRate,
+        ewmaIndependence,
         fadingVelocityPct,
+        slopePerSession,
+        masteryReadinessScore,
+        projectedSessionsToMastery,
+        confidenceBand,
         currentPromptTier,
         sessionQualityScore: avgSessionQuality,
         latencyMetrics: {
@@ -828,9 +884,15 @@
 
       const latencies = trials.map(t => Number(t.latencySeconds) || 3);
       const meanLat = Math.round(this._mean(latencies) * 10) / 10;
+      const ewmaLatency = Math.round(this._ewma(latencies, 0.4) * 10) / 10;
       const weights = trials.map(t => PROMPT_WEIGHTS[t.promptLevel] || 3);
       const independentCount = trials.filter(t => t.promptLevel === 'Independent' && t.response === 'Success').length;
       const indepRate = Math.round((independentCount / trials.length) * 100);
+      let independentStreak = 0;
+      for (let i = trials.length - 1; i >= 0; i--) {
+        if (trials[i].promptLevel === 'Independent' && trials[i].response === 'Success') independentStreak++;
+        else break;
+      }
 
       // Intra-session fading (first half vs second half)
       let intraFading = 'Stable';
@@ -856,7 +918,9 @@
       return {
         trialsCount: trials.length,
         currentMeanLatency: meanLat,
+        ewmaLatency,
         independentRate: indepRate,
+        independentStreak,
         latestPromptLevel: lastTrial ? lastTrial.promptLevel : 'None',
         intraSessionFading: intraFading,
         liveRecommendation

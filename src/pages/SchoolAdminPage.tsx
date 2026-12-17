@@ -1,14 +1,34 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { motion } from 'framer-motion';
-import { Plus, User, Key, Users } from 'lucide-react';
+import { Plus, User, Key, Users, Activity, ShieldCheck, TrendingUp } from 'lucide-react';
+import { getKramikEngine } from '@/lib/kramikEngine';
 
 export function SchoolAdminPage() {
-    const { registerTeacher, getTeachersBySchool, schoolId } = useAuth();
+    const { registerTeacher, getTeachersBySchool, schoolId, currentSchool } = useAuth();
 
     const [teacherName, setTeacherName] = useState('');
     const [teacherPass, setTeacherPass] = useState('');
+    const [educatorRole, setEducatorRole] = useState('class_teacher');
     const [lastGeneratedId, setLastGeneratedId] = useState<string | null>(null);
+    const [formError, setFormError] = useState('');
+
+    const institutionStats = useMemo(() => {
+        const engine = getKramikEngine();
+        const db = engine.storage.db;
+        const students = db.students.filter((s) => !schoolId || s.institutionId === schoolId);
+        const studentIds = new Set(students.map((s) => s.id));
+        const sessions = db.sessions.filter((s) => studentIds.has(s.studentId));
+        const evals = students.map((s) => {
+            const goals = db.learningGoals.filter((g) => g.studentId === s.id);
+            const g = goals[0];
+            return g ? engine.QuantumEngine.evaluateGoal(g.id) : null;
+        }).filter((e): e is NonNullable<typeof e> => Boolean(e && !e.error && (e.sessionsCount ?? 0) > 0));
+        const avgIndep = evals.length > 0
+            ? Math.round(evals.reduce((sum, e) => sum + (e.currentIndependenceRate ?? 0), 0) / evals.length)
+            : 0;
+        return { studentsCount: students.length, sessionsCount: sessions.length, avgIndep };
+    }, [schoolId]);
 
     if (!schoolId) return null;
 
@@ -16,89 +36,123 @@ export function SchoolAdminPage() {
 
     const handleRegister = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!teacherName || !teacherPass) return;
-        const t = registerTeacher(schoolId, teacherName, teacherPass);
+        if (!teacherName.trim() || !teacherPass.trim()) {
+            setFormError('Enter an educator name and initial password to continue.');
+            return;
+        }
+        setFormError('');
+        const t = registerTeacher(schoolId, teacherName.trim(), teacherPass.trim(), educatorRole);
         setLastGeneratedId(t.teacherId);
         setTeacherName('');
         setTeacherPass('');
     };
 
     return (
-        <div className="py-6 sm:py-10 px-4 sm:px-0 max-w-4xl mx-auto space-y-10">
-
-            <div>
-                <h1 className="text-3xl font-headline tracking-tight mb-2">School Admin Portal</h1>
-                <p className="text-[var(--color-text-muted)]">Manage your institution's educators effortlessly.</p>
-                <div className="mt-4 p-4 bg-[var(--color-primary)] text-white rounded-xl inline-block shadow-sm">
-                    <span className="opacity-80 text-xs uppercase tracking-widest block mb-1">Your School Root ID</span>
-                    <span className="font-mono text-lg font-bold">{schoolId}</span>
+        <div className="py-4 sm:py-6 max-w-5xl mx-auto space-y-8">
+            <header className="page-heading">
+                <div>
+                    <h1>{currentSchool?.name || 'School'} Administration</h1>
+                    <p>Oversee institutional educator accounts, learner caseloads, and real-time intervention continuity.</p>
                 </div>
-            </div>
+                <div className="status-chip" style={{ padding: '8px 16px' }}>
+                    <ShieldCheck size={15} /> Root ID: <span className="font-mono">{schoolId}</span>
+                </div>
+            </header>
 
-            <div className="grid md:grid-cols-2 gap-8">
-                {/* Registration Module */}
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-8 shadow-sm h-fit">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--color-border)]">
-                        <div className="p-2 bg-[var(--color-primary)] bg-opacity-10 text-[var(--color-primary)] rounded-lg">
-                            <Plus size={20} />
+            <section className="metric-grid" aria-label="Institutional summary">
+                <div className="metric-card">
+                    <div className="metric-label"><Users size={15} /> Active educators</div>
+                    <div className="metric-value">{teachers.length}</div>
+                    <div className="metric-note">Provisioned in this institution</div>
+                </div>
+                <div className="metric-card">
+                    <div className="metric-label"><Activity size={15} /> Learners &amp; sessions</div>
+                    <div className="metric-value">{institutionStats.studentsCount} · {institutionStats.sessionsCount}</div>
+                    <div className="metric-note">Enrolled learners · logged sessions</div>
+                </div>
+                <div className="metric-card">
+                    <div className="metric-label"><TrendingUp size={15} /> Avg independence</div>
+                    <div className="metric-value">{institutionStats.avgIndep}%</div>
+                    <div className="metric-note">Computed live via Quantum Engine</div>
+                </div>
+            </section>
+
+            <div className="grid md:grid-cols-2 gap-6">
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="surface surface-pad h-fit">
+                    <div className="section-heading">
+                        <div>
+                            <h2>Provision Educator Account</h2>
+                            <p>Create credentials for class educators, subject specialists, or coordinators.</p>
                         </div>
-                        <h2 className="text-xl font-headline">Register Educator</h2>
+                        <span className="status-chip"><Plus size={14} /> New</span>
                     </div>
 
                     <form onSubmit={handleRegister} className="space-y-4">
                         <div>
-                            <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">Educator Name</label>
-                            <div className="relative">
-                                <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                <input required type="text" value={teacherName} onChange={e => setTeacherName(e.target.value)} className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
+                            <label className="field-label">Educator Name</label>
+                            <div className="login-input-wrap">
+                                <User size={16} />
+                                <input required type="text" value={teacherName} onChange={(e) => setTeacherName(e.target.value)} placeholder="e.g. Priya Nair" />
                             </div>
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1 uppercase tracking-wider">Initial Password</label>
-                            <div className="relative">
-                                <Key size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-                                <input required type="password" value={teacherPass} onChange={e => setTeacherPass(e.target.value)} className="w-full pl-10 pr-4 py-3 bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
+                            <label className="field-label">Role</label>
+                            <div className="login-input-wrap">
+                                <select value={educatorRole} onChange={(e) => setEducatorRole(e.target.value)} className="w-full bg-transparent outline-none text-xs font-bold">
+                                    <option value="class_teacher">Class Educator</option>
+                                    <option value="academic_coordinator">Academic Coordinator</option>
+                                    <option value="subject_teacher">Subject Specialist</option>
+                                </select>
                             </div>
                         </div>
-                        <button type="submit" className="w-full bg-[var(--color-text)] text-[var(--color-bg-base)] py-3 rounded-xl text-sm font-semibold shadow hover:opacity-90">
-                            Provision Teacher Account
+                        <div>
+                            <label className="field-label">Initial Password</label>
+                            <div className="login-input-wrap">
+                                <Key size={16} />
+                                <input required type="password" value={teacherPass} onChange={(e) => setTeacherPass(e.target.value)} placeholder="Set temporary password" />
+                            </div>
+                        </div>
+                        <button type="submit" className="action-primary w-full">
+                            <Plus size={16} /> Provision Educator Account
                         </button>
                     </form>
+                    {formError && <p className="form-message form-message-error mt-3" role="alert">{formError}</p>}
 
                     {lastGeneratedId && (
-                        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mt-6 bg-[var(--color-success)] bg-opacity-10 border border-[var(--color-success)] p-4 rounded-xl text-center">
-                            <p className="text-xs font-semibold text-[var(--color-success)] mb-1 uppercase tracking-wider">Success: Provide this ID to the teacher</p>
-                            <p className="font-mono text-lg font-bold text-[var(--color-success)] select-all">{lastGeneratedId}</p>
+                        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="mt-5 p-4 rounded-2xl bg-[var(--beech)] text-center border border-[var(--ink-hairline)]">
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--teal-ink)] mb-1">Account Ready — Educator ID</p>
+                            <p className="font-mono text-base font-bold select-all text-[var(--ink)]">{lastGeneratedId}</p>
                         </motion.div>
                     )}
-
                 </motion.div>
 
-                {/* Existing Teachers List */}
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-[var(--color-bg-base)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-8">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--color-border)]">
-                        <div className="p-2 bg-[var(--color-text-muted)] bg-opacity-10 text-[var(--color-text-muted)] rounded-lg">
-                            <Users size={20} />
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="surface surface-pad">
+                    <div className="section-heading">
+                        <div>
+                            <h2>Active Educators ({teachers.length})</h2>
+                            <p>Verified staff members with workspace access.</p>
                         </div>
-                        <h2 className="text-xl font-headline">Active Educators</h2>
                     </div>
 
                     {teachers.length === 0 ? (
-                        <p className="text-[var(--color-text-muted)] text-sm italic">You have no educators enrolled yet.</p>
+                        <p className="text-sm text-[var(--muted)]">No educators enrolled yet.</p>
                     ) : (
                         <div className="space-y-3">
-                            {teachers.map(t => (
-                                <div key={t.teacherId} className="flex justify-between items-center p-3 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl">
-                                    <div>
-                                        <p className="font-semibold text-sm">{t.name}</p>
-                                        <p className="text-xs font-mono text-[var(--color-text-muted)]">{t.teacherId}</p>
+                            {teachers.map((t) => (
+                                <div key={t.teacherId} className="flex justify-between items-center p-3.5 rounded-2xl bg-[var(--cream)] border border-[var(--ink-hairline)]">
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <span className="avatar">{t.name.slice(0, 1).toUpperCase()}</span>
+                                        <div className="min-w-0">
+                                            <p className="font-extrabold text-sm truncate">{t.name}</p>
+                                            <p className="text-xs font-mono text-[var(--muted)] truncate">{t.email || t.teacherId}</p>
+                                        </div>
                                     </div>
+                                    <span className="status-chip">Active</span>
                                 </div>
                             ))}
                         </div>
                     )}
                 </motion.div>
-
             </div>
         </div>
     );

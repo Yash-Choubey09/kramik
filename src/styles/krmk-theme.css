@@ -1,0 +1,823 @@
+/* ==========================================================================
+   KRMK Design System — Applied across the entire KRAMIK platform
+   Palette: Cream (#FBF4E6), Beech (#F3E3C3), Tomato (#E26D5A / #B23F2D),
+            Sunflower (#F2C14E), Teal (#5FA8A0 / #2F6E67), Blue (#3B5B92),
+            Ink (#2A2622), Muted (#6A5F55), Surface White (#FFFDF8)
+   Typography: Bricolage Grotesque (Display) + Nunito (Body)
+   ========================================================================== */
+
+:root {
+  --gut: clamp(14px, 3vw, 40px);
+  --container-max: 1260px;
+}
+
+html,
+body,
+#root {
+  background-color: var(--cream) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-text) !important;
+  overflow-x: clip !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper film-grain overlay from krmk */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.065;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--sunflower);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--beech);
+  border-radius: 999px;
+  border: 2px solid var(--cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tomato);
+}
+
+/* Display typography */
+h1, h2, h3,
+.font-headline,
+.page-heading h1,
+.section-heading h2,
+.section-heading h3,
+.home-hero-card h2,
+.login-panel-head h2,
+.login-context-copy h1 {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.page-heading h1 {
+  font-size: clamp(1.85rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Brand mark */
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent !important;
+  color: var(--ink) !important;
+  flex-shrink: 0;
+}
+
+/* Tactile krmk Buttons */
+.action-primary,
+.story-cta,
+.nudge-btn-cyan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill) !important;
+  border: 0 !important;
+  background: var(--tomato) !important;
+  color: var(--cream) !important;
+  font-family: var(--font-text) !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 0 var(--tomato-ink) !important;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-bounce), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out) !important;
+}
+
+.action-primary:hover:not(:disabled),
+.story-cta:hover:not(:disabled),
+.nudge-btn-cyan:hover:not(:disabled) {
+  background: var(--tomato) !important;
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 7px 0 var(--tomato-ink) !important;
+}
+
+.action-primary:active:not(:disabled),
+.story-cta:active:not(:disabled),
+.nudge-btn-cyan:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--tomato-ink) !important;
+}
+
+.action-secondary,
+.nudge-btn-dark,
+.story-cta-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill) !important;
+  border: 2px solid var(--beech) !important;
+  background: var(--surface-white) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-text) !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 0 var(--beech) !important;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-bounce), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out) !important;
+}
+
+.action-secondary:hover:not(:disabled),
+.nudge-btn-dark:hover:not(:disabled),
+.story-cta-light:hover:not(:disabled) {
+  background: var(--beech) !important;
+  color: var(--ink) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--sunflower) !important;
+}
+
+.action-quiet {
+  border-radius: var(--radius-pill) !important;
+  color: var(--blue) !important;
+  font-weight: 800 !important;
+  padding: 8px 14px;
+}
+
+.action-quiet:hover {
+  background: var(--beech) !important;
+  color: var(--ink) !important;
+}
+
+/* Tactile krmk Cards & Surfaces */
+.surface,
+.metric-card,
+.home-hero-card,
+.home-cycle-card,
+.table-wrap,
+.home-learner-list,
+.assistant-learner-row {
+  background: var(--surface-white) !important;
+  border: 1.5px solid var(--ink-hairline) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
+}
+
+.metric-card:hover,
+.assistant-learner-row:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover) !important;
+}
+
+.metric-value {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  color: var(--blue) !important;
+  font-size: clamp(1.75rem, 2.4vw, 2.35rem) !important;
+}
+
+.metric-label {
+  color: var(--muted) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem !important;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--beech) !important;
+  color: var(--ink) !important;
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+}
+
+.status-chip-warm {
+  background: var(--sunflower-tint) !important;
+  color: var(--tomato-ink) !important;
+}
+
+.avatar,
+.app-user-avatar {
+  background: var(--sunflower) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+}
+
+.empty-state {
+  background: var(--surface-white) !important;
+  border: 2px dashed var(--beech) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.cycle-step.is-done::before,
+.cycle-step.is-current::before {
+  border-color: var(--tomato) !important;
+  background: var(--tomato) !important;
+}
+.cycle-step.is-done::after,
+.cycle-step.is-current::after {
+  background: var(--tomato) !important;
+}
+.cycle-step.is-current {
+  color: var(--tomato-ink) !important;
+}
+
+/* ==========================================================================
+   Authenticated Workspace Shell (.app-shell, .app-sidebar, .app-topbar)
+   ========================================================================== */
+
+.app-shell {
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+}
+
+.app-sidebar {
+  background: var(--blue) !important;
+  color: var(--cream) !important;
+  border-right: 1px solid rgba(42, 38, 34, 0.14);
+}
+
+.app-brand {
+  color: var(--cream) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.app-brand small {
+  color: var(--cream-muted) !important;
+  font-family: var(--font-text) !important;
+}
+
+.app-nav-heading {
+  color: rgba(251, 244, 230, 0.62) !important;
+}
+
+.app-nav-link {
+  border-radius: var(--radius-pill) !important;
+  color: rgba(251, 244, 230, 0.85) !important;
+  font-weight: 700 !important;
+  border-left: 0 !important;
+  padding: 0 14px !important;
+}
+
+.app-nav-link:hover {
+  background: rgba(251, 244, 230, 0.14) !important;
+  color: var(--cream) !important;
+}
+
+.app-nav-link[aria-current="page"] {
+  background: var(--sunflower) !important;
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 0 var(--tomato-ink);
+}
+
+.app-side-bottom {
+  border-top: 1px solid var(--cream-hairline) !important;
+}
+
+.app-user {
+  background: rgba(251, 244, 230, 0.1) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.app-user strong {
+  color: var(--cream) !important;
+}
+
+.app-user small {
+  color: var(--cream-muted) !important;
+}
+
+.app-topbar {
+  background: var(--cream-glass) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--ink-hairline) !important;
+}
+
+.app-topbar-meta b {
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+}
+
+.app-topbar-meta span {
+  color: var(--muted) !important;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Login & Registration Page (.login-page)
+   ========================================================================== */
+
+.login-page {
+  background: var(--cream) !important;
+}
+
+.login-context {
+  background: var(--blue) !important;
+  color: var(--cream) !important;
+  justify-content: center !important;
+  gap: 32px !important;
+}
+
+.login-brand {
+  position: absolute;
+  top: 32px;
+  left: clamp(28px, 5vw, 72px);
+}
+
+.login-context-copy {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .login-brand {
+    position: static;
+    margin-bottom: 12px;
+  }
+}
+
+.login-context-copy h1 {
+  color: var(--cream) !important;
+  font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.35rem) !important;
+  line-height: 1.02 !important;
+}
+
+.login-context-copy p,
+.login-context-note {
+  color: var(--cream-muted) !important;
+}
+
+.login-flow-step span {
+  background: var(--blue) !important;
+  border-color: var(--cream-muted) !important;
+}
+
+.login-flow-step span.is-current {
+  background: var(--sunflower) !important;
+  border-color: var(--sunflower) !important;
+}
+
+.login-panel {
+  background: var(--surface-white);
+  border: 1.5px solid var(--ink-hairline);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 38px);
+  box-shadow: 0 8px 0 var(--beech);
+}
+
+.login-mode-tabs,
+.login-role-tabs {
+  background: var(--beech) !important;
+  border: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 5px !important;
+}
+
+.login-mode-tabs button,
+.login-role-tabs button {
+  border-radius: var(--radius-pill) !important;
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+}
+
+.login-mode-tabs button[aria-pressed="true"],
+.login-role-tabs button[aria-pressed="true"] {
+  background: var(--surface-white) !important;
+  color: var(--blue) !important;
+  box-shadow: 0 2px 6px rgba(42, 38, 34, 0.12) !important;
+}
+
+.login-input-wrap {
+  background: var(--cream) !important;
+  border: 1.5px solid var(--ink-hairline) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.login-input-wrap:focus-within {
+  border-color: var(--blue) !important;
+  background: var(--surface-white) !important;
+}
+
+.login-demo-row:hover,
+.login-demo-row.is-selected {
+  color: var(--tomato-ink) !important;
+}
+
+.login-demo-icon {
+  background: var(--beech) !important;
+  color: var(--blue) !important;
+  border-radius: 50% !important;
+}
+
+/* ==========================================================================
+   Public Landing Page (.kramik-story) — Full krmk Editorial World
+   ========================================================================== */
+
+.kramik-story {
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-text) !important;
+}
+
+/* Floating Pill Nav matching krmk/styles/nav.css */
+.story-nav {
+  position: fixed !important;
+  top: 12px !important;
+  left: var(--gut) !important;
+  right: var(--gut) !important;
+  height: 58px !important;
+  z-index: 60 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px 0 16px !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--cream-glass) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid var(--ink-hairline) !important;
+  box-shadow: var(--shadow-nav) !important;
+}
+
+.story-brand {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  font-size: 1.2rem !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+
+.story-nav-links {
+  gap: 6px !important;
+}
+
+.story-nav-links > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px !important;
+  border-radius: var(--radius-pill) !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+}
+
+.story-nav-links > a:hover,
+.story-nav-platform:hover {
+  background: var(--beech) !important;
+  color: var(--ink) !important;
+}
+
+.story-nav-platform {
+  background: var(--beech) !important;
+  color: var(--ink) !important;
+}
+
+.story-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 18px !important;
+  border-radius: var(--radius-pill) !important;
+  border: 0 !important;
+  background: var(--tomato) !important;
+  color: var(--cream) !important;
+  font-weight: 800 !important;
+  font-size: 0.9rem !important;
+  box-shadow: 0 3px 0 var(--tomato-ink) !important;
+}
+
+.story-signin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--tomato-ink) !important;
+}
+
+/* Hero stage */
+.story-hero {
+  padding: 96px var(--gut) 48px !important;
+  background: var(--cream) !important;
+  gap: clamp(28px, 4vw, 56px) !important;
+}
+
+.story-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--beech) !important;
+  color: var(--teal-ink) !important;
+  border: 0 !important;
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.story-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tomato) !important;
+}
+
+.story-hero h1 {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  font-size: clamp(2.4rem, 1.3rem + 3.4vw, 4.15rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--ink) !important;
+}
+
+.story-hero-line {
+  white-space: normal !important;
+}
+
+.engine-stage {
+  padding: 18px 16px !important;
+  min-width: 0;
+}
+
+.engine-stage strong {
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem) !important;
+}
+
+.story-hero h1 em,
+.kramik-story h2 em {
+  font-style: normal !important;
+  color: var(--tomato) !important;
+  font-weight: 800 !important;
+}
+
+.kramik-story h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ink);
+}
+
+.story-hero-description {
+  color: var(--muted) !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+.hero-feature-item {
+  background: var(--beech);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.hero-feature-icon {
+  background: var(--surface-white) !important;
+  color: var(--blue) !important;
+  border-radius: 12px !important;
+}
+
+/* Hero dashboard preview framed in krmk beech & white */
+.hero-laptop-screen {
+  background: var(--surface-white) !important;
+  border: 2px solid var(--ink-hairline) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 10px 0 var(--beech), var(--shadow-float) !important;
+}
+
+.dashboard-rail {
+  background: var(--blue) !important;
+  color: var(--cream) !important;
+}
+
+.dashboard-active {
+  background: var(--sunflower) !important;
+  color: var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+.hero-float-card {
+  background: var(--cream-card) !important;
+  border: 1.5px solid var(--ink-hairline) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.float-icon-wrap {
+  background: var(--tomato-tint) !important;
+  color: var(--tomato-ink) !important;
+}
+
+.float-icon-green {
+  background: var(--teal-tint) !important;
+  color: var(--teal-ink) !important;
+}
+
+/* Audience Strip */
+.story-audience-strip {
+  background: var(--beech) !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--ink-hairline);
+  border-bottom: 1px solid var(--ink-hairline);
+}
+
+.story-audience-strip > div {
+  border-right-color: var(--ink-hairline) !important;
+}
+
+.story-audience-strip svg {
+  color: var(--tomato-ink) !important;
+}
+
+.story-audience-strip strong {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+}
+
+.story-audience-strip small {
+  color: var(--muted) !important;
+  font-weight: 700 !important;
+}
+
+/* Challenge, Cycle, People, FAQs */
+.story-challenge,
+.story-approach,
+.story-cycle,
+.story-engine,
+.story-people,
+.story-faqs {
+  background: var(--cream) !important;
+}
+
+.fragment-paper,
+.cycle-step,
+.engine-stage,
+.people-role,
+.faq-card {
+  background: var(--surface-white) !important;
+  border: 1.5px solid var(--ink-hairline) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.cycle-step:hover,
+.people-role:hover,
+.faq-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover) !important;
+}
+
+.cycle-step-index,
+.faq-index {
+  background: var(--sunflower) !important;
+  color: var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+}
+
+.story-workspace {
+  background: var(--beech) !important;
+  border-radius: var(--radius-2xl);
+  margin-inline: var(--gut);
+}
+
+.workspace-window {
+  background: var(--surface-white) !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1.5px solid var(--ink-hairline) !important;
+  box-shadow: var(--shadow-float) !important;
+}
+
+.workspace-rail {
+  background: var(--blue) !important;
+  color: var(--cream) !important;
+}
+
+.workspace-rail .rail-active {
+  background: var(--sunflower) !important;
+  color: var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+/* Closing CTA & Footer matching krmk/styles/teachers.css */
+.story-final-cta {
+  background: var(--blue) !important;
+  color: var(--cream) !important;
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0 !important;
+}
+
+.story-final-cta h2,
+.story-final-cta span {
+  color: var(--cream) !important;
+}
+
+.story-final-cta h2 em {
+  color: var(--sunflower) !important;
+}
+
+.kramik-editorial-footer {
+  background: var(--ink) !important;
+  color: var(--cream) !important;
+}
+
+.footer-orange-bar {
+  background: var(--sunflower) !important;
+}
+
+.footer-accent-line {
+  background: var(--tomato) !important;
+}
+
+.footer-editorial-quote em {
+  color: var(--sunflower) !important;
+}
+
+/* Smooth route transition & workspace polish */
+@keyframes krmk-main-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-main {
+  animation: krmk-main-enter 260ms var(--ease-out) both;
+}
+
+.krmk-stat-tile {
+  background: var(--beech);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  border: 1px solid var(--ink-hairline);
+}
+
+.krmk-stat-tile strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
+  color: var(--blue);
+  line-height: 1.1;
+}
+
+.krmk-stat-tile span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-main {
+    animation: none;
+  }
+}

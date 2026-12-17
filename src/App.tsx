@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 
 const Layout = lazy(() => import('@/components/Layout').then(module => ({ default: module.Layout })));
@@ -35,10 +36,39 @@ function RoleBasedHome() {
     return <HomePage />;
 }
 
+function PageMeta() {
+    const location = useLocation();
+
+    useEffect(() => {
+        const path = location.pathname;
+        const title = path === '/' ? 'KRAMIK — Adaptive Intervention Intelligence Platform'
+            : path === '/login' ? 'Sign in — KRAMIK'
+                : path.startsWith('/overview/') ? 'Explore inclusive education — KRAMIK'
+                    : path.startsWith('/app') ? 'Intervention workspace — KRAMIK'
+                        : 'KRAMIK — Every learner deserves a thoughtful next step';
+        const description = path === '/' ? 'KRAMIK connects individualized education planning, structured interventions, learner observations and adaptive intelligence to support special educators and allied professionals.'
+            : path === '/login' ? 'Sign in to the KRAMIK intervention workspace for educators, schools, and families.'
+                : path.startsWith('/app') ? 'Plan, deliver, and reflect on individualized learner support in the KRAMIK workspace.'
+                    : 'Explore KRAMIK resources for inclusive education and individualized learner support.';
+
+        document.title = title;
+        let descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+        if (!descriptionTag) {
+            descriptionTag = document.createElement('meta');
+            descriptionTag.name = 'description';
+            document.head.appendChild(descriptionTag);
+        }
+        descriptionTag.content = description;
+    }, [location.pathname]);
+
+    return null;
+}
+
 export default function App() {
     return (
         <AuthProvider>
             <BrowserRouter>
+                <PageMeta />
                 <Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Opening KRAMIK…</div>}>
                   <Routes>
                     {/* Public */}

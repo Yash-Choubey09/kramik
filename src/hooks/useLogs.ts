@@ -2,13 +2,19 @@ import { useCallback } from 'react';
 import { useLocalStorage } from './useLocalStorage';
 import { seedLogs } from '@/data/logs';
 import type { LogEntry, Rating, GoalRating } from '@/types';
+import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
 
 let logIdCounter = Date.now();
+
+function ratingToPromptLevel(rating: Rating): string {
+    if (rating === 'achieved') return 'Independent';
+    if (rating === 'emerging') return 'Verbal Cue';
+    return 'Partial Physical';
+}
 
 export function useLogs() {
     const [logs, setLogs] = useLocalStorage<LogEntry[]>('kramik-logs', seedLogs);
 
-    // Get or create today's log for a child
     const getTodayLog = useCallback((childId: string): LogEntry | undefined => {
         const todayStr = new Date().toISOString().slice(0, 10);
         return logs.find(
@@ -16,8 +22,45 @@ export function useLogs() {
         );
     }, [logs]);
 
-    // Save a single goal rating immediately (per-tap persistence)
+    const syncObservationToEngine = useCallback((childId: string, goalId: string, rating: Rating, note?: string) => {
+        try {
+            const engine = getKramikEngine();
+            const engStudentId = getEngineChildId(childId);
+            if (!engStudentId) return;
+            const engGoal = engine.storage.db.learningGoals.find((g) => g.id === goalId)
+                || engine.storage.db.learningGoals.find((g) => g.studentId === engStudentId);
+            const engGoalId = engGoal?.id || getEngineGoalId(childId, '') || goalId;
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const sessionId = `obs_${engStudentId}_${engGoalId}_${todayStr}`;
+            const existing = engine.storage.db.sessions.find((s) => s.id === sessionId);
+            const outcome = {
+                trialNumber: existing?.outcomes ? existing.outcomes.length + 1 : 1,
+                promptLevel: ratingToPromptLevel(rating),
+                response: rating === 'not_yet' ? 'Needs Support' : 'Success',
+                latencySeconds: rating === 'achieved' ? 2.1 : rating === 'emerging' ? 3.8 : 5.4,
+            };
+            if (existing) {
+                existing.outcomes = [...(existing.outcomes || []), outcome];
+                if (note) existing.educatorObservation = note;
+            } else {
+                engine.storage.db.sessions.push({
+                    id: sessionId,
+                    studentId: engStudentId,
+                    goalId: engGoalId,
+                    date: new Date().toISOString(),
+                    durationMinutes: 15,
+                    outcomes: [outcome],
+                    educatorObservation: note || 'Classroom observation logged via KRAMIK workspace.',
+                });
+            }
+            engine.storage.save();
+        } catch {
+            // Engine not loaded yet; localStorage still persists
+        }
+    }, []);
+
     const saveRating = useCallback((childId: string, goalId: string, rating: Rating) => {
+        syncObservationToEngine(childId, goalId, rating);
         setLogs((prev) => {
             const todayStr = new Date().toISOString().slice(0, 10);
             const existingIndex = prev.findIndex(
@@ -25,7 +68,6 @@ export function useLogs() {
             );
 
             if (existingIndex >= 0) {
-                // Update existing log entry
                 const existing = prev[existingIndex];
                 const ratingIndex = existing.ratings.findIndex((r) => r.goalId === goalId);
                 const newRating: GoalRating = { goalId, rating };
@@ -43,7 +85,6 @@ export function useLogs() {
                 return prev.map((log, i) => (i === existingIndex ? updated : log));
             }
 
-            // Create new log entry
             const newLog: LogEntry = {
                 id: `log-${(logIdCounter++).toString(36)}`,
                 childId,
@@ -53,9 +94,8 @@ export function useLogs() {
 
             return [...prev, newLog];
         });
-    }, [setLogs]);
+    }, [setLogs, syncObservationToEngine]);
 
-    // Save a note for today's log
     const saveNote = useCallback((childId: string, note: string) => {
         setLogs((prev) => {
             const todayStr = new Date().toISOString().slice(0, 10);
@@ -72,7 +112,6 @@ export function useLogs() {
                 return prev.map((log, i) => (i === existingIndex ? updated : log));
             }
 
-            // Create new log with just a note
             const newLog: LogEntry = {
                 id: `log-${(logIdCounter++).toString(36)}`,
                 childId,
@@ -85,7 +124,6 @@ export function useLogs() {
         });
     }, [setLogs]);
 
-    // Get all of today's logs
     const todayLogs = logs.filter(
         (log) => log.timestamp.slice(0, 10) === new Date().toISOString().slice(0, 10)
     );

@@ -21,11 +21,12 @@ export function SessionStudioPage() {
     const { children } = useChildren();
     const { teacherId } = useAuth();
     const [selectedChildId, setSelectedChildId] = useState(children[0]?.id || '');
+    const [selectedGoalId, setSelectedGoalId] = useState(children[0]?.goals[0]?.id || '');
     const [trials, setTrials] = useState<Trial[]>([]);
     const [latency, setLatency] = useState('3');
     const [saved, setSaved] = useState(false);
     const child = children.find((item) => item.id === selectedChildId) || children[0];
-    const goal = child?.goals[0];
+    const goal = child?.goals.find((g) => g.id === selectedGoalId) || child?.goals[0];
     const engineChildId = child ? getEngineChildId(child.id) : null;
     const engineGoalId = child && goal ? getEngineGoalId(child.id, goal.text) : null;
     const live = useMemo(() => getKramikEngine().QuantumEngine.evaluateLiveSession(trials), [trials]);
@@ -73,12 +74,19 @@ export function SessionStudioPage() {
                 <div className="space-y-5">
                     <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
                         <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 rounded-xl bg-[#01374B] text-white flex items-center justify-center font-bold">{child.name.slice(0, 2).toUpperCase()}</div>
+                            <div className="w-11 h-11 rounded-full bg-[var(--blue)] text-[var(--cream)] flex items-center justify-center font-bold">{child.name.slice(0, 2).toUpperCase()}</div>
                             <div><div className="flex items-center gap-2"><h2 className="font-bold text-[var(--color-text)]">{child.name}</h2><span className="text-[10px] px-2 py-1 rounded bg-[var(--surface-tint)] text-[var(--color-primary)] font-mono">Learner record</span></div><p className="text-xs text-[var(--color-text-muted)] mt-1">Goal: {goal.text}</p></div>
                         </div>
-                        <select value={selectedChildId} onChange={(event) => { setSelectedChildId(event.target.value); setTrials([]); setSaved(false); }} className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-xs font-semibold text-[var(--color-text)]">
-                            {children.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-                        </select>
+                        <div className="flex flex-wrap gap-2">
+                            <select value={selectedChildId} onChange={(event) => { const next = children.find((c) => c.id === event.target.value); setSelectedChildId(event.target.value); setSelectedGoalId(next?.goals[0]?.id || ''); setTrials([]); setSaved(false); }} className="rounded-full border border-[var(--ink-hairline)] bg-[var(--cream)] px-3.5 py-2 text-xs font-bold text-[var(--ink)]">
+                                {children.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                            </select>
+                            {child.goals.length > 1 && (
+                                <select value={goal.id} onChange={(event) => { setSelectedGoalId(event.target.value); setTrials([]); setSaved(false); }} className="rounded-full border border-[var(--ink-hairline)] bg-[var(--cream)] px-3.5 py-2 text-xs font-bold text-[var(--ink)] max-w-[240px]">
+                                    {child.goals.map((g) => <option key={g.id} value={g.id}>{g.text}</option>)}
+                                </select>
+                            )}
+                        </div>
                     </div>
 
                     <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-sm overflow-hidden">

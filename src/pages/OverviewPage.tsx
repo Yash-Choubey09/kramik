@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowRight, MapPin, HeartHandshake, Award, Trophy } from 'lucide-react';
+import { ArrowRight, MapPin, HeartHandshake, Award, Trophy, ShieldCheck } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { ParticleBackground } from '@/components/ParticleBackground';
 
@@ -49,6 +49,28 @@ const overviewConfig: Record<string, { title: string; subtitle: string; descript
             { title: 'Pathway Guidance', body: 'Explore coaching resources for meaningful work, volunteering, and creative careers.', icon: <MapPin size={20} /> },
         ],
         buttonText: 'Discover meaningful student pathways',
+    },
+    'privacy-policy': {
+        title: 'Privacy Policy',
+        subtitle: 'How KRAMIK approaches learner and school data.',
+        description: 'KRAMIK uses role-based access and secure storage practices to help institutions keep learner information limited to the people who need it for support. Contact us with privacy questions before onboarding.',
+        cards: [
+            { title: 'Role-based access', body: 'Educators, families, therapists, and administrators only see the workspace information relevant to their role.', icon: <HeartHandshake size={20} /> },
+            { title: 'Secure by design', body: 'Workspace data is protected in transit and at rest using the safeguards provided by the deployment environment.', icon: <ShieldCheck size={20} /> },
+            { title: 'Questions', body: 'Email yashchoubey70@gmail.com for privacy requests or onboarding questions.', icon: <MapPin size={20} /> },
+        ],
+        buttonText: 'Return to KRAMIK',
+    },
+    'terms': {
+        title: 'Terms & Conditions',
+        subtitle: 'The principles for using the KRAMIK workspace.',
+        description: 'KRAMIK is an educator-led support workspace. It provides planning and reflection tools, not diagnoses or a replacement for professional judgment. Institutions remain responsible for their records and decisions.',
+        cards: [
+            { title: 'Educator-led', body: 'Suggestions and generated plans are starting points for qualified professionals, who remain responsible for decisions.', icon: <HeartHandshake size={20} /> },
+            { title: 'Responsible access', body: 'Keep credentials private and only invite people who are authorized to support the learner.', icon: <ShieldCheck size={20} /> },
+            { title: 'Need help?', body: 'Email yashchoubey70@gmail.com if you need help with access or account questions.', icon: <MapPin size={20} /> },
+        ],
+        buttonText: 'Return to KRAMIK',
     },
 };
 
@@ -198,6 +220,4 @@ export function OverviewPage() {
         </div>
     );
 }
-
-
 
