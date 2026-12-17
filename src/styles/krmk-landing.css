@@ -122,7 +122,7 @@
 }
 
 .krmk-btn:hover:not(:disabled) {
-  transform: translateY(-3px) rotate(-1.5deg);
+  transform: translateY(-2px);
 }
 
 .krmk-btn:active:not(:disabled) {
@@ -138,11 +138,11 @@
 .krmk-btn--tomato {
   background: var(--tomato);
   color: var(--cream);
-  box-shadow: 0 4px 0 var(--tomato-ink);
+  box-shadow: 0 8px 22px rgba(178, 63, 45, 0.16);
 }
 
 .krmk-btn--tomato:hover:not(:disabled) {
-  box-shadow: 0 7px 0 var(--tomato-ink);
+  box-shadow: 0 10px 26px rgba(178, 63, 45, 0.22);
 }
 
 .krmk-btn--teal {
@@ -154,12 +154,12 @@
 .krmk-btn--ghost {
   background: var(--surface-white);
   color: var(--ink);
-  border: 2px solid var(--beech);
-  box-shadow: 0 4px 0 var(--beech);
+  border: 1px solid var(--ink-hairline);
+  box-shadow: none;
 }
 
 .krmk-btn--ghost:hover:not(:disabled) {
-  background: var(--beech);
+  background: var(--cream);
 }
 
 .krmk-tlink {
@@ -430,7 +430,8 @@
   grid-template-columns: minmax(0, 1.15fr) auto minmax(280px, 0.95fr);
   align-items: center;
   gap: clamp(18px, 2.6vw, 36px);
-  padding-block: 26px 22px;
+  padding-block: 28px 32px;
+  border-bottom: 1px solid var(--ink-hairline);
 }
 
 .krmk-hero__bar .krmk-lead {
@@ -447,12 +448,14 @@
 }
 
 .krmk-finder {
-  background: var(--beech);
-  border-radius: var(--radius-lg);
-  padding: 14px 18px;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--ink-hairline);
+  border-radius: 0;
+  padding: 4px 0 4px 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .krmk-finder__label {
@@ -469,10 +472,10 @@
 
 .krmk-finder__input {
   flex: 1;
-  min-width: 190px;
+  min-width: 170px;
   min-height: 42px;
   padding: 6px 14px;
-  border-radius: var(--radius-pill);
+  border-radius: 8px;
   border: 1.5px solid var(--ink-hairline);
   background: var(--surface-white);
   font-weight: 700;
@@ -1006,57 +1009,6 @@
 /* ==========================================================================
    14-Section KRAMIK Additions in Exact krmk Aesthetic
    ========================================================================== */
-
-/* Hero 4-feature strip */
-.krmk-hero-features {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  padding-bottom: 24px;
-}
-
-.krmk-feature-tile {
-  background: var(--beech);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.krmk-feature-tile__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--surface-white);
-  color: var(--blue);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.krmk-feature-tile b {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--ink);
-  line-height: 1.25;
-}
-
-.krmk-feature-tile small {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-@media (max-width: 980px) {
-  .krmk-hero-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .krmk-hero-features { grid-template-columns: 1fr; }
-}
 
 /* Dashboard Preview (Section 03 & Section 08) */
 .krmk-dash-frame {

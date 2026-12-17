@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
     Activity, ArrowRight, ArrowUpRight, BarChart3, CalendarDays, Check,
     ChevronDown, CircleDot, Compass, Eye, FileText, HeartHandshake,
-    Home, Layers3, Linkedin, Mail, Phone, PlayCircle, Users, UsersRound,
+    Home, Linkedin, Mail, Phone, PlayCircle, Users,
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 
@@ -365,7 +365,7 @@ export function LandingPage() {
                             </a>
                         </div>
 
-                        <form className="krmk-finder" onSubmit={handleFinderSubmit} style={{ background: 'var(--surface-white)', border: '1.5px solid var(--ink-hairline)', boxShadow: 'var(--shadow-card)' }}>
+                        <form className="krmk-finder" onSubmit={handleFinderSubmit}>
                             <label className="krmk-finder__label" htmlFor="hero-role-finder" style={{ color: 'var(--teal-ink)' }}>Who are you supporting today?</label>
                             <div className="krmk-finder__row">
                                 <select
@@ -391,24 +391,6 @@ export function LandingPage() {
                         </form>
                     </div>
 
-                    <div className="krmk-container krmk-hero-features">
-                        <div className="krmk-feature-tile">
-                            <span className="krmk-feature-tile__icon"><Layers3 size={18} /></span>
-                            <div><b>Individualized IEP Planning</b><small>Clear, measurable goals</small></div>
-                        </div>
-                        <div className="krmk-feature-tile">
-                            <span className="krmk-feature-tile__icon"><BarChart3 size={18} /></span>
-                            <div><b>Progress Tracking</b><small>Structured observations</small></div>
-                        </div>
-                        <div className="krmk-feature-tile">
-                            <span className="krmk-feature-tile__icon"><UsersRound size={18} /></span>
-                            <div><b>Family &amp; Allied Sync</b><small>Shared learner context</small></div>
-                        </div>
-                        <div className="krmk-feature-tile">
-                            <span className="krmk-feature-tile__icon"><HeartHandshake size={18} /></span>
-                            <div><b>Care Coordination</b><small>OT &amp; Speech aligned</small></div>
-                        </div>
-                    </div>
                 </section>
 
                 {/* SECTION 03 — PRODUCT DASHBOARD PREVIEW */}
