@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Heart, LineChart, Sparkles, Target, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Heart, LineChart, ClipboardList, Target, Trash2 } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 
 export function ChildGoalPage() {
@@ -44,7 +44,7 @@ export function ChildGoalPage() {
             <div className="learner-goal-list">
                 {child.goals.map((goal, index) => <article key={goal.id} className="learner-goal-row surface">
                     <div className="learner-goal-number">{String(index + 1).padStart(2, '0')}</div><div className="learner-goal-copy"><span>Learning goal</span><p>{goal.text}</p></div>
-                    <button className="action-primary" onClick={() => navigate(`/app/prepare/${child.id}?goalId=${goal.id}`)}><Sparkles size={15} /> Plan session <ArrowRight size={15} /></button>
+                    <button className="action-primary" onClick={() => navigate(`/app/prepare/${child.id}?goalId=${goal.id}`)}><ClipboardList size={15} /> Plan session <ArrowRight size={15} /></button>
                 </article>)}
             </div>
             <div className="learner-profile-links">

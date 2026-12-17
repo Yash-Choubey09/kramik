@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Activity, ArrowLeft, CheckCircle2, Clock3, Gauge, Lightbulb, LockKeyhole, Mic2, MousePointer2, Hand, Sparkles, Star } from 'lucide-react';
+import { Activity, ArrowLeft, CheckCircle2, Clock3, Gauge, Lightbulb, LockKeyhole, Mic2, MousePointer2, Hand, Save, Star } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
 import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
@@ -108,7 +108,7 @@ export function SessionStudioPage() {
                 <aside className="space-y-5">
                     <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-sm"><div className="flex items-center gap-2 text-[var(--color-primary)] mb-4"><Gauge size={17} /><span className="text-[10px] font-mono font-bold uppercase tracking-wider">Baseline guidance</span></div><h3 className="font-bold text-[var(--color-text)]">Least-to-most protocol</h3><p className="text-xs leading-relaxed text-[var(--color-text-muted)] mt-2">Offer an independent opportunity first. Increase support only when the learner needs it, then record the lowest prompt that enabled the response.</p><div className="mt-4 flex items-center gap-2 text-xs text-[var(--color-text-muted)]"><LockKeyhole size={14} className="text-[var(--color-success)]" /> Access is scoped to this learner</div></div>
                     <div className="bg-[var(--surface-soft)] border border-[var(--color-border)] rounded-2xl p-5"><div className="flex items-center gap-2 text-[var(--color-primary)] mb-3"><Clock3 size={17} /><span className="text-[10px] font-bold uppercase tracking-wider">Session target</span></div><p className="text-3xl font-bold text-[var(--color-primary)]">{trials.length}<span className="text-sm font-normal text-[var(--color-text-muted)]"> / 10 trials</span></p><p className="text-xs text-[var(--color-text-muted)] mt-2">Record enough responses to review this session alongside the learner’s other observations.</p></div>
-                    <button disabled={trials.length === 0 || saved} onClick={concludeSession} className="w-full rounded-xl bg-[var(--color-primary)] text-white py-3.5 text-sm font-bold shadow-sm hover:bg-[var(--color-primary-hover)] disabled:opacity-50 flex items-center justify-center gap-2">{saved ? <><CheckCircle2 size={17} /> Session saved</> : <><Sparkles size={17} /> Conclude & save session</>}</button>
+                    <button disabled={trials.length === 0 || saved} onClick={concludeSession} className="w-full rounded-xl bg-[var(--color-primary)] text-white py-3.5 text-sm font-bold shadow-sm hover:bg-[var(--color-primary-hover)] disabled:opacity-50 flex items-center justify-center gap-2">{saved ? <><CheckCircle2 size={17} /> Session saved</> : <><Save size={17} /> Conclude and save session</>}</button>
                 </aside>
             </div>
         </div>

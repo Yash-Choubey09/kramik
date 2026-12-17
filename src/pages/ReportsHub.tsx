@@ -13,7 +13,7 @@ export function ReportsHub() {
             <header className="page-heading">
                 <div>
                     <h1>Progress &amp; reports</h1>
-                    <p>Review live Quantum Engine telemetry, mastery readiness, and printable IEP reports for every learner.</p>
+                    <p>Review session progress, mastery readiness, and printable IEP reports for every learner.</p>
                 </div>
             </header>
 
@@ -21,7 +21,7 @@ export function ReportsHub() {
                 <div className="empty-state">
                     <UserCircle2 size={44} className="mx-auto mb-3 opacity-60" />
                     <h2>No learners enrolled yet</h2>
-                    <p>Add a learner profile in Learners to begin tracking progress and generating Quantum reports.</p>
+                    <p>Add a learner profile in Learners to begin tracking progress and generating reports.</p>
                     <button type="button" onClick={() => navigate('/app/students')} className="action-primary">
                         Go to Learners
                     </button>
@@ -82,7 +82,7 @@ export function ReportsHub() {
                                             className="action-primary"
                                             style={{ minHeight: '40px', padding: '8px 16px', fontSize: '0.84rem' }}
                                         >
-                                            <LineChart size={14} /> Quantum report <ArrowRight size={14} />
+                                            <LineChart size={14} /> View progress <ArrowRight size={14} />
                                         </button>
                                     </div>
                                 </motion.div>

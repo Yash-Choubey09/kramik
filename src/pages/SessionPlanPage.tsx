@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Printer, Sparkles, AlertCircle, CheckCircle2, Clock, Signal, Heart, Target, Brain, ListChecks } from 'lucide-react';
+import { ChevronLeft, Printer, ClipboardList, AlertCircle, CheckCircle2, Clock, Signal, Heart, Target, ListChecks } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useChildren } from '@/hooks/useChildren';
 import bubbleImg from '@/assets/session_visuals/bubble_pop_visual.svg';
@@ -98,7 +98,7 @@ export function SessionPlanPage() {
         const engineChildId = getEngineChildId(child.id);
         const engineGoalId = getEngineGoalId(child.id, goal.text);
         if (!engineChildId || !engineGoalId) {
-            setError('This student or goal is not mapped to the Quantum workspace.');
+            setError('This learner or goal could not be matched to the session workspace.');
             return;
         }
         try {
@@ -114,7 +114,7 @@ export function SessionPlanPage() {
             const updatedQuantum = result.quantumPostEvaluation as SessionPlanResponse['quantum'] | undefined;
             if (updatedQuantum && plan) setPlan({ ...plan, quantum: updatedQuantum });
         } catch (simulationError) {
-            setError(simulationError instanceof Error ? simulationError.message : 'Unable to run the Quantum session simulation.');
+            setError(simulationError instanceof Error ? simulationError.message : 'Unable to preview this session.');
         }
     };
 
@@ -143,7 +143,7 @@ export function SessionPlanPage() {
                     <ChevronLeft size={24} />
                 </button>
                 <span className="text-sm font-medium tracking-wide text-[var(--color-text-muted)] uppercase">
-                    Session Assistant
+                    Session Planning
                 </span>
             </div>
 
@@ -153,7 +153,7 @@ export function SessionPlanPage() {
                     {/* Phase 1: Configuration Form */}
                     {!hasStarted && (
                         <motion.div key="config" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-                            <h2 className="font-headline text-3xl mb-8">Let's refine today's session.</h2>
+                            <h2 className="font-headline text-3xl mb-8">Prepare today’s session.</h2>
 
                             <div className="space-y-6 mb-10">
                                 <div>
@@ -195,8 +195,8 @@ export function SessionPlanPage() {
                                 onClick={handleGenerate}
                                 className="action-primary session-generate-button"
                             >
-                                <Sparkles size={24} />
-                                Curate Lesson Plan
+                                <ClipboardList size={20} />
+                                Create session plan
                             </button>
                         </motion.div>
                     )}
@@ -205,10 +205,10 @@ export function SessionPlanPage() {
                     {loading && (
                         <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center justify-center pt-24 text-[var(--color-primary)]">
                             <motion.div animate={{ scale: [1, 1.1, 1], opacity: [0.6, 1, 0.6] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
-                                <Sparkles size={48} className="mb-6 opacity-80" strokeWidth={1.5} />
+                                <ClipboardList size={48} className="mb-6 opacity-80" strokeWidth={1.5} />
                             </motion.div>
-                            <h2 className="font-headline text-2xl text-[var(--color-text)] text-center mb-2">Architecting session...</h2>
-                            <p className="text-sm text-[var(--color-text-muted)]">Aligning constraints for {child.name}</p>
+                            <h2 className="font-headline text-2xl text-[var(--color-text)] text-center mb-2">Preparing session plan…</h2>
+                            <p className="text-sm text-[var(--color-text-muted)]">Matching the goal and activities for {child.name}</p>
                         </motion.div>
                     )}
 
@@ -228,7 +228,7 @@ export function SessionPlanPage() {
                                         <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.18em] font-bold text-[var(--color-primary)] mb-3">
                                             <span className="px-2.5 py-1 rounded-full bg-[var(--color-primary)]/10">{duration}</span>
                                             <span className="px-2.5 py-1 rounded-full bg-[var(--color-primary)]/10">{difficulty}</span>
-                                            <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700">Quantum adapted</span>
+                                            <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700">Goal-aligned</span>
                                 </div>
                                         <h1 className="font-headline text-4xl sm:text-5xl leading-tight mb-3">{child.name}'s session blueprint</h1>
                                         <p className="text-[var(--color-text-muted)] max-w-2xl">A calm, goal-focused plan for <strong className="text-[var(--color-text)]">{goal.text.toLowerCase()}</strong>. Follow the sequence, watch for the learner’s signal, and let the next prompt be earned—not assumed.</p>
@@ -244,11 +244,11 @@ export function SessionPlanPage() {
                                             </div>
                                         </div>
                                         <div className="rounded-3xl bg-[var(--color-primary)] text-white p-6 shadow-lg">
-                                            <div className="flex items-center gap-2 text-[var(--color-accent)] mb-4"><Brain size={18} /><span className="text-[10px] uppercase tracking-[0.18em] font-bold">Session guidance</span></div>
+                                            <div className="flex items-center gap-2 text-[var(--color-accent)] mb-4"><ClipboardList size={18} /><span className="text-[10px] uppercase tracking-[0.18em] font-bold">Session guidance</span></div>
                                             <h2 className="font-headline text-2xl mb-5">Why this plan fits {child.name}</h2>
                                             <div className="space-y-4 text-sm">
                                                 <p><span className="text-[var(--color-text-muted)] block text-xs uppercase">Recommended approach</span><strong>{plan.strategy}</strong></p>
-                                                <p><span className="text-[var(--color-text-muted)] block text-xs uppercase">Current trajectory</span><strong className="text-[var(--color-success)]">{plan.quantum.trajectory || 'Baseline pending'}</strong></p>
+                                                <p><span className="text-[var(--color-text-muted)] block text-xs uppercase">Progress trajectory</span><strong className="text-[var(--color-success)]">{plan.quantum.trajectory || 'Baseline pending'}</strong></p>
                                                 <p><span className="text-[var(--color-text-muted)] block text-xs uppercase">Best next signal</span><strong>Wait for an independent initiation before adding support.</strong></p>
                                             </div>
                                         </div>
@@ -267,7 +267,7 @@ export function SessionPlanPage() {
 
                             <div className="space-y-10">
                                 <section>
-                                    <h3 className="font-headline text-2xl font-semibold mb-6 flex items-center gap-3"><Sparkles size={20} className="text-[var(--color-accent)]" /> Your session sequence</h3>
+                                    <h3 className="font-headline text-2xl font-semibold mb-6 flex items-center gap-3"><ClipboardList size={20} className="text-[var(--color-accent)]" /> Session sequence</h3>
                                     <div className="space-y-6">
                                         {plan.activities.map((act, i) => (
                                             <div key={i} className="group pb-6 border-b border-[var(--color-border)] last:border-0 relative pl-12">
@@ -293,8 +293,8 @@ export function SessionPlanPage() {
                                     </ul>
                                 </section>
                                 <div className="mt-6 pt-6 border-t border-[var(--color-border)] grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
-                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Trajectory</p><p className="font-semibold">{plan.quantum.trajectory || 'Baseline pending'}</p></div>
-                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Quality</p><p className="font-semibold">{plan.quantum.sessionQualityScore ?? 0}/100</p></div>
+                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Progress trajectory</p><p className="font-semibold">{plan.quantum.trajectory || 'Baseline pending'}</p></div>
+                                    <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Session quality</p><p className="font-semibold">{plan.quantum.sessionQualityScore ?? 0}/100</p></div>
                                     <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Independence</p><p className="font-semibold">{plan.quantum.currentIndependenceRate ?? 0}%</p></div>
                                     <div><p className="text-[10px] uppercase text-[var(--color-text-muted)]">Strategy</p><p className="font-semibold text-xs">{plan.strategy}</p></div>
                                 </div>
@@ -316,7 +316,7 @@ export function SessionPlanPage() {
                             </div>}
                             <div className="flex items-center gap-3">
                             <button onClick={handleRunSimulation} className="px-4 h-14 shrink-0 rounded-2xl bg-[var(--color-primary)] text-white shadow hover:shadow-md transition-all border border-[var(--color-border)] text-xs font-bold">
-                                Run Quantum Trial
+                                Preview session
                             </button>
                             <button onClick={() => window.print()} className="w-14 h-14 shrink-0 flex items-center justify-center rounded-2xl bg-[var(--color-surface)] shadow hover:shadow-md transition-all border border-[var(--color-border)]">
                                 <Printer size={20} />

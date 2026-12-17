@@ -2,13 +2,12 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     ArrowRight, ArrowUpRight, Check, ChevronDown, Filter, Plus,
-    Search, Users, Target, Activity, Clock3, Sparkles, TrendingUp,
+    Search, Users, Target, Activity, Clock3, ClipboardList, TrendingUp,
 } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
 import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
 import { BrandMark } from '@/components/BrandMark';
-import { KramikQuantumNodeIcon } from '@/components/KramikGlyphs';
 
 type SortBy = 'alpha' | 'goals';
 
@@ -35,7 +34,7 @@ export function HomePage() {
     const recordedSessions = engine.storage.db.sessions.filter((session) => learnerIds.has(session.studentId));
     const totalGoals = children.reduce((total, child) => total + child.goals.length, 0);
 
-    // Real caseload-wide Quantum Engine aggregation (zero dummy metrics)
+    // Caseload-wide progress aggregation
     const caseloadStats = useMemo(() => {
         const evals = children
             .map((child) => {
@@ -83,17 +82,17 @@ export function HomePage() {
                         <div className="home-hero-brand" style={{ color: 'var(--ink)' }}>
                             <BrandMark />
                             <span style={{ fontWeight: 800, fontFamily: 'var(--font-display)' }}>KRAMIK</span>
-                            <span style={{ fontSize: '11px', fontWeight: 800, padding: '4px 12px', background: 'var(--sunflower)', borderRadius: '999px', color: 'var(--ink)', marginLeft: '6px' }}>Precision Intervention</span>
+                            <span style={{ fontSize: '11px', fontWeight: 800, padding: '4px 12px', background: 'var(--sunflower)', borderRadius: '999px', color: 'var(--ink)', marginLeft: '6px' }}>Intervention Workspace</span>
                         </div>
                         <h2 style={{ fontFamily: 'var(--font-display)', color: 'var(--ink)', fontSize: '30px', marginTop: '14px', lineHeight: 1.12, fontWeight: 800 }}>
-                            A brighter path from observation to action.
+                            From observation to a clear next step.
                         </h2>
                         <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: 1.6, margin: '12px 0 24px', maxWidth: '54ch', fontWeight: 600 }}>
-                            Keep learner context, practical session ideas, and meaningful progress in one lively, educator-led workspace.
+                            Keep learner context, session plans, and meaningful progress together in one educator-led workspace.
                         </p>
                         <div className="home-hero-actions" style={{ display: 'flex', gap: '12px' }}>
                             <button type="button" className="action-primary" onClick={() => navigate('/app/assistant')}>
-                                <Sparkles size={16} /> New Structured Session
+                                <ClipboardList size={16} /> Plan a session
                             </button>
                             <button type="button" className="action-secondary" onClick={() => setAdding(true)}>
                                 <Plus size={16} /> Add Learner
@@ -104,7 +103,7 @@ export function HomePage() {
                 <aside className="home-cycle-card" style={{ background: 'var(--surface-white)', borderRadius: '28px', padding: '24px' }}>
                     <div className="home-cycle-title">
                         <span style={{ background: 'var(--beech)', color: 'var(--blue)', borderRadius: '14px', padding: '8px', display: 'grid', placeItems: 'center' }}>
-                            <KramikQuantumNodeIcon size={20} />
+                            <Activity size={20} />
                         </span>
                         <div>
                             <h2 style={{ fontSize: '16px', fontWeight: 800, color: 'var(--ink)' }}>Intervention Cycle</h2>
@@ -140,9 +139,9 @@ export function HomePage() {
 
             <section className="metric-grid home-metrics" aria-label="Caseload summary">
                 <div className="metric-card"><div className="metric-label"><Users size={15} /> {rawRole === 'academic_coordinator' ? 'Coordinated learners' : 'Learners in your care'}</div><div className="metric-value">{children.length}</div><div className="metric-note">{rawRole === 'academic_coordinator' ? 'Cross-class caseload' : 'Current educator caseload'}</div></div>
-                <div className="metric-card"><div className="metric-label"><Activity size={15} /> Recorded sessions</div><div className="metric-value">{recordedSessions.length}</div><div className="metric-note">{caseloadStats.reviewFlags} Quantum review flag{caseloadStats.reviewFlags === 1 ? '' : 's'}</div></div>
+                <div className="metric-card"><div className="metric-label"><Activity size={15} /> Recorded sessions</div><div className="metric-value">{recordedSessions.length}</div><div className="metric-note">{caseloadStats.reviewFlags} progress {caseloadStats.reviewFlags === 1 ? 'review' : 'reviews'} flagged</div></div>
                 <div className="metric-card"><div className="metric-label"><Target size={15} /> Individualized goals</div><div className="metric-value">{totalGoals}</div><div className="metric-note">Mastery readiness: {caseloadStats.avgReadiness}%</div></div>
-                <div className="metric-card"><div className="metric-label"><TrendingUp size={15} /> Caseload independence</div><div className="metric-value">{caseloadStats.avgIndependence}%</div><div className="metric-note">{telemetry?.confidenceBand ? `Confidence: ${telemetry.confidenceBand}` : 'Live Quantum telemetry'}</div></div>
+                <div className="metric-card"><div className="metric-label"><TrendingUp size={15} /> Caseload independence</div><div className="metric-value">{caseloadStats.avgIndependence}%</div><div className="metric-note">{telemetry?.confidenceBand ? `${telemetry.confidenceBand} confidence` : 'Current progress average'}</div></div>
             </section>
 
             {activeChild && activeGoal ? (

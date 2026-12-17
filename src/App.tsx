@@ -41,12 +41,12 @@ function PageMeta() {
 
     useEffect(() => {
         const path = location.pathname;
-        const title = path === '/' ? 'KRAMIK — Adaptive Intervention Intelligence Platform'
+        const title = path === '/' ? 'KRAMIK — Individualized Learning Support'
             : path === '/login' ? 'Sign in — KRAMIK'
                 : path.startsWith('/overview/') ? 'Explore inclusive education — KRAMIK'
                     : path.startsWith('/app') ? 'Intervention workspace — KRAMIK'
                         : 'KRAMIK — Every learner deserves a thoughtful next step';
-        const description = path === '/' ? 'KRAMIK connects individualized education planning, structured interventions, learner observations and adaptive intelligence to support special educators and allied professionals.'
+        const description = path === '/' ? 'KRAMIK brings learner profiles, individualized goals, intervention planning, observations, and progress reports into one educator workspace.'
             : path === '/login' ? 'Sign in to the KRAMIK intervention workspace for educators, schools, and families.'
                 : path.startsWith('/app') ? 'Plan, deliver, and reflect on individualized learner support in the KRAMIK workspace.'
                     : 'Explore KRAMIK resources for inclusive education and individualized learner support.';

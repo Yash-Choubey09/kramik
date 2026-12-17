@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
     Activity, ArrowRight, ArrowUpRight, BarChart3, CalendarDays, Check,
     ChevronDown, CircleDot, Compass, Eye, FileText, HeartHandshake,
-    Home, Layers3, Linkedin, Mail, Phone, PlayCircle, Sparkles, Users, UsersRound,
+    Home, Layers3, Linkedin, Mail, Phone, PlayCircle, Users, UsersRound,
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 
@@ -54,23 +54,23 @@ const cycleSteps = [
 
 const faqs = [
     {
-        q: '01. How does KRAMIK integrate with standard IEP frameworks?',
+        q: 'How does KRAMIK support IEP planning?',
         a: 'KRAMIK organizes individualized developmental goals alongside structured intervention sessions and longitudinal learner observations. It helps educators translate broader objectives into manageable micro-steps and track progress over time.',
     },
     {
-        q: '02. Does KRAMIK replace the teacher or therapist’s professional judgment?',
-        a: 'No. KRAMIK is designed to support educators and allied professionals, not replace them. Its intelligence layer helps organize observations, identify potential patterns and suggest possible next steps for professional review. All intervention decisions remain with qualified professionals.',
+        q: 'Does KRAMIK replace professional judgment?',
+        a: 'No. KRAMIK is a planning and documentation workspace for educators and allied professionals. It organizes learner information and suggested activities for review; all intervention decisions remain with qualified professionals.',
     },
     {
-        q: '03. How do families and allied specialists (SLP, OT) collaborate?',
+        q: 'How do families and specialists collaborate?',
         a: 'KRAMIK aims to create a more connected intervention journey by allowing relevant learner context and progress information to be shared across educators, therapists and families through appropriate role-based access.',
     },
     {
-        q: '04. How is student data safeguarded and kept compliant?',
+        q: 'How is learner information protected?',
         a: 'KRAMIK is designed with learner privacy, controlled access and responsible data handling as important considerations. Security and regulatory compliance claims should only be published when the corresponding technical and legal requirements have been implemented and verified.',
     },
     {
-        q: '05. How can our school or institution onboard educators to KRAMIK?',
+        q: 'How can an institution adopt KRAMIK?',
         a: 'Institutions can explore KRAMIK’s educator and institutional workflows to understand how learner records, intervention planning and progress tracking can fit into their existing support processes.',
     },
 ];
@@ -270,7 +270,6 @@ export function LandingPage() {
                         <li><a href="#platform">Platform</a></li>
                         <li><a href="#specialists">Specialists &amp; Care</a></li>
                         <li><a href="#cycle">Intervention Cycle</a></li>
-                        <li><a href="#quantum-engine">Quantum Intelligence</a></li>
                     </ul>
                 </nav>
 
@@ -301,7 +300,6 @@ export function LandingPage() {
                         <li><a href="#platform" onClick={() => setMenuOpen(false)}>Platform</a></li>
                         <li><a href="#specialists" onClick={() => setMenuOpen(false)}>Specialists &amp; Care</a></li>
                         <li><a href="#cycle" onClick={() => setMenuOpen(false)}>Intervention Cycle</a></li>
-                        <li><a href="#quantum-engine" onClick={() => setMenuOpen(false)}>Quantum Intelligence</a></li>
                         <li>
                             <button type="button" onClick={() => { setMenuOpen(false); navigate('/login?role=teacher'); }}>
                                 Educator Portal →
@@ -309,7 +307,7 @@ export function LandingPage() {
                         </li>
                     </ul>
                     <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>
-                        KRAMIK — Adaptive Intervention Intelligence Platform
+                        KRAMIK — Individualized Learning Support
                     </div>
                 </div>
             )}
@@ -334,20 +332,20 @@ export function LandingPage() {
 
                         <div className="krmk-sunlabel" aria-hidden="true">
                             <span className="krmk-sunlabel__dot" />
-                            <span>Educator-Led Intelligence</span>
+                            <span>Educator-Led Support</span>
                         </div>
 
                         <div className="krmk-stagebox__content">
                             <div className="krmk-stagebox__top">
-                                <span className="krmk-eyebrow krmk-eyebrow--hero">CLINICAL-GRADE SPECIAL EDUCATION PLATFORM</span>
+                                <span className="krmk-eyebrow krmk-eyebrow--hero">SPECIAL EDUCATION WORKSPACE</span>
                                 <h1 className="krmk-h1 krmk-hero__title">
                                     Precision support<br />for <em>every</em><br />exceptional learner.
                                 </h1>
                             </div>
 
                             <div className="krmk-tags" aria-label="Highlights">
-                                <span className="krmk-tag krmk-tag--0">Adaptive IEP Planning</span>
-                                <span className="krmk-tag krmk-tag--1">Progress Telemetry</span>
+                                <span className="krmk-tag krmk-tag--0">Individualized IEP Planning</span>
+                                <span className="krmk-tag krmk-tag--1">Progress Tracking</span>
                                 <span className="krmk-tag krmk-tag--2">Care Coordination</span>
                             </div>
                         </div>
@@ -355,7 +353,7 @@ export function LandingPage() {
 
                     <div className="krmk-hero__bar krmk-container">
                         <p className="krmk-lead">
-                            KRAMIK unifies IEP milestones, sensory-attuned session workflows, and continuous behavioural telemetry into an evidence-informed intelligence system for special educators.
+                            KRAMIK brings IEP goals, session plans, daily observations, and progress reports into one organized workspace for educators and care teams.
                         </p>
 
                         <div className="krmk-hero__ctas">
@@ -396,11 +394,11 @@ export function LandingPage() {
                     <div className="krmk-container krmk-hero-features">
                         <div className="krmk-feature-tile">
                             <span className="krmk-feature-tile__icon"><Layers3 size={18} /></span>
-                            <div><b>Adaptive IEP Planning</b><small>Curated micro-steps</small></div>
+                            <div><b>Individualized IEP Planning</b><small>Clear, measurable goals</small></div>
                         </div>
                         <div className="krmk-feature-tile">
                             <span className="krmk-feature-tile__icon"><BarChart3 size={18} /></span>
-                            <div><b>Progress Telemetry</b><small>Structured observations</small></div>
+                            <div><b>Progress Tracking</b><small>Structured observations</small></div>
                         </div>
                         <div className="krmk-feature-tile">
                             <span className="krmk-feature-tile__icon"><UsersRound size={18} /></span>
@@ -511,10 +509,10 @@ export function LandingPage() {
                             </p>
                         </div>
                         <div className="krmk-serve-item">
-                            <Sparkles size={20} color="#3B5B92" />
+                            <Compass size={20} color="#3B5B92" />
                             <h3 className="krmk-h3" style={{ marginTop: 10 }}>Educators</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
-                                Smarter planning, structured interventions and meaningful progress tracking.
+                                Practical planning, structured interventions, and meaningful progress tracking.
                             </p>
                         </div>
                         <div className="krmk-serve-item">
@@ -741,47 +739,6 @@ export function LandingPage() {
                     </div>
                 </section>
 
-                {/* SECTION 09 — QUANTUM ENGINE */}
-                <section className="krmk-rain" id="quantum-engine" style={{ background: 'var(--cream)' }}>
-                    <div className="krmk-container krmk-rain__grid">
-                        <div className="krmk-rain__card" style={{ background: 'var(--beech)' }}>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                                <span className="krmk-eyebrow krmk-eyebrow--white">THE QUANTUM ENGINE</span>
-                                <span className="krmk-eyebrow">AN EDUCATOR-LED LOOP</span>
-                            </div>
-                            <h2 className="krmk-h2">Meet the <em>Quantum</em> Engine.</h2>
-                            <p className="krmk-lead">
-                                KRAMIK’s adaptive intelligence layer is designed to connect observations over time, notice patterns, and surface possible next steps for educators to consider.
-                            </p>
-                            <p style={{ fontWeight: 800, color: 'var(--ink)', margin: 0 }}>
-                                The educator stays in control. Insights inform professional judgment; they do not make decisions for a child.
-                            </p>
-                            <div className="krmk-rain__gauge">
-                                <span className="krmk-rain__gauge-tag">LEARNER CONTEXT</span>
-                                <span>→ PROFESSIONAL JUDGMENT</span>
-                            </div>
-                        </div>
-
-                        <div className="krmk-quantum-flow">
-                            <article className="krmk-quantum-node">
-                                <span className="krmk-prog__badge krmk-prog__badge--teal">01 / NOTICE</span>
-                                <h3 className="krmk-h3" style={{ marginTop: 10 }}>Observations</h3>
-                                <p className="krmk-prog__desc" style={{ marginTop: 6 }}>Responses and support used.</p>
-                            </article>
-                            <article className="krmk-quantum-node is-focus">
-                                <span className="krmk-prog__badge" style={{ background: 'var(--sunflower)', color: 'var(--ink)' }}>02 / CONNECT</span>
-                                <h3 className="krmk-h3" style={{ marginTop: 10, color: 'var(--cream)' }}>Patterns</h3>
-                                <p style={{ marginTop: 6, fontSize: '0.92rem', color: 'var(--cream-muted)', fontWeight: 600 }}>What may be changing.</p>
-                            </article>
-                            <article className="krmk-quantum-node">
-                                <span className="krmk-prog__badge krmk-prog__badge--tomato">03 / CONSIDER</span>
-                                <h3 className="krmk-h3" style={{ marginTop: 10 }}>Next Step</h3>
-                                <p className="krmk-prog__desc" style={{ marginTop: 6 }}>For educator review.</p>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-
                 {/* SECTION 10 — SPECIALISTS AND CARE */}
                 <section className="krmk-sec" id="specialists">
                     <div className="krmk-container">
@@ -957,7 +914,7 @@ export function LandingPage() {
                                 <span>KRAMIK<sup>®</sup></span>
                             </div>
                             <p style={{ color: 'var(--cream-muted)', fontSize: '0.92rem', marginTop: 12, fontWeight: 600 }}>
-                                Adaptive intervention intelligence for individualized special education. Every learner deserves a thoughtful next step.
+                                Individualized learning support for special educators, families, therapists, and schools.
                             </p>
                             <p style={{ color: 'var(--sunflower)', fontSize: '0.82rem', marginTop: 10, fontWeight: 700 }}>
                                 Aligned with UN SDG 4 (Quality Education) &amp; SSIT Global Standards.
@@ -979,7 +936,6 @@ export function LandingPage() {
                             <ul>
                                 <li><a href="#approach">Our Approach</a></li>
                                 <li><a href="#cycle">Intervention Cycle</a></li>
-                                <li><a href="#quantum-engine">Quantum Engine</a></li>
                                 <li><a href="#specialists">Impact &amp; Roles</a></li>
                             </ul>
                         </div>

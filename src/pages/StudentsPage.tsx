@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, X, Trash2, Pencil, Sparkles } from 'lucide-react';
+import { Plus, X, Trash2, Pencil, ClipboardList } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useChildren } from '@/hooks/useChildren';
@@ -164,7 +164,7 @@ export function StudentsPage() {
                                             className="prepare-goal-button"
                                             aria-label={`Prepare session for goal: ${goal.text}`}
                                         >
-                                            <Sparkles size={12} fill="currentColor" />
+                                            <ClipboardList size={12} />
                                             Prepare
                                         </button>
                                     </li>

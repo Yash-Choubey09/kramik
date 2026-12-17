@@ -117,7 +117,7 @@ export function TimelinePage() {
                                         </span>
                                         {index === 0 && <span className="text-[10px] bg-[var(--color-success)] text-white px-2 py-0.5 rounded-full font-bold">NEW</span>}
                                     </div>
-                                    <p className="text-sm text-[var(--color-text)]">{String(session.educatorObservation || 'Intervention session recorded in the Quantum workspace.')}</p>
+                                    <p className="text-sm text-[var(--color-text)]">{String(session.educatorObservation || 'Intervention session recorded.')}</p>
                                     <p className="text-[10px] text-[var(--color-text-muted)] mt-2 uppercase tracking-wider">{Array.isArray(session.outcomes) ? session.outcomes.length : 0} trials · {String(session.durationMinutes || 15)} min</p>
                                 </div>
                             </motion.div>

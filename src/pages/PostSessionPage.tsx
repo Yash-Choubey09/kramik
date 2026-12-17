@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, Check, Sparkles, Smile, TrendingUp, CircleDot, HandHeart } from 'lucide-react';
+import { ChevronLeft, Check, FileText, Smile, TrendingUp, CircleDot, HandHeart } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useLogs } from '@/hooks/useLogs';
 
@@ -108,7 +108,7 @@ export function PostSessionPage() {
                     />
                 </div>
 
-                {/* AI Parent Report Generator */}
+                {/* Family update draft */}
                 <AnimatePresence>
                     {note.length > 5 && !parentReport && (
                         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
@@ -116,14 +116,14 @@ export function PostSessionPage() {
                                 onClick={handleGenerateReport}
                                 className="w-full bg-[var(--color-primary)] bg-opacity-10 text-[var(--color-primary)] py-3 px-6 rounded-full font-medium text-sm flex items-center justify-center gap-2 hover:bg-opacity-20 transition-colors border border-[var(--color-primary)] border-opacity-20"
                             >
-                                <Sparkles size={16} /> Draft family update
+                                <FileText size={16} /> Draft family update
                             </button>
                         </motion.div>
                     )}
 
                     {parentReport && (
                         <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="parent-draft-panel">
-                            <Sparkles size={16} className="text-[var(--color-accent)] absolute top-4 right-4" />
+                            <FileText size={16} className="text-[var(--color-accent)] absolute top-4 right-4" />
                             <p className="text-xs uppercase tracking-wider font-semibold text-[var(--color-primary)] mb-2">Family update draft</p>
                             <p className="text-sm text-[var(--color-text)] leading-relaxed font-medium mb-3">"{parentReport}"</p>
                             <p className="text-xs text-[var(--color-primary)] font-semibold">Review and edit this draft before sharing it with a family.</p>

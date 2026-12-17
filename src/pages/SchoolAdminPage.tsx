@@ -73,7 +73,7 @@ export function SchoolAdminPage() {
                 <div className="metric-card">
                     <div className="metric-label"><TrendingUp size={15} /> Avg independence</div>
                     <div className="metric-value">{institutionStats.avgIndep}%</div>
-                    <div className="metric-note">Computed live via Quantum Engine</div>
+                    <div className="metric-note">Average across recorded sessions</div>
                 </div>
             </section>
 
