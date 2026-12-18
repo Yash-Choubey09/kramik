@@ -589,7 +589,7 @@ export function LandingPage() {
                             </div>
                         </div>
 
-                        <div className="krmk-approach-nodes">
+                        <div className="krmk-approach-nodes" aria-label="How learner context informs the next step">
                             <div className="krmk-approach-node">Learner Context</div>
                             <div className="krmk-approach-node">Goals</div>
                             <div className="krmk-approach-node">Sessions</div>
@@ -795,19 +795,19 @@ export function LandingPage() {
                             <span className="krmk-eyebrow krmk-eyebrow--white">RESOURCES</span>
                             <h2 className="krmk-h2" style={{ marginTop: 12 }}>Why <em>individualized</em> support matters.</h2>
                             <div className="krmk-team" style={{ marginTop: 20 }}>
-                                <a className="krmk-member" style={{ background: 'var(--surface-white)' }} href="/overview/why-special-ed">
+                                <a className="krmk-member" href="/overview/why-special-ed">
                                     <h3 className="krmk-member__name">Why Individualized Education Matters</h3>
                                     <span className="krmk-member__years">Read more →</span>
                                 </a>
-                                <a className="krmk-member" style={{ background: 'var(--surface-white)' }} href="/overview/nearby-ngos">
+                                <a className="krmk-member" href="/overview/nearby-ngos">
                                     <h3 className="krmk-member__name">Inclusive Education Resources</h3>
                                     <span className="krmk-member__years">Read more →</span>
                                 </a>
-                                <a className="krmk-member" style={{ background: 'var(--surface-white)' }} href="/overview/champion-schools">
+                                <a className="krmk-member" href="/overview/champion-schools">
                                     <h3 className="krmk-member__name">Evidence-Informed Intervention</h3>
                                     <span className="krmk-member__years">Read more →</span>
                                 </a>
-                                <a className="krmk-member" style={{ background: 'var(--surface-white)' }} href="/overview/careers-competitions">
+                                <a className="krmk-member" href="/overview/careers-competitions">
                                     <h3 className="krmk-member__name">Technology for Accessible Learning</h3>
                                     <span className="krmk-member__years">Read more →</span>
                                 </a>
@@ -826,36 +826,22 @@ export function LandingPage() {
                                 Everything you need to know about adopting KRAMIK in clinical, classroom, and home support routines.
                             </p>
 
-                            <div style={{ display: 'grid', gap: 10 }}>
+                            <div className="krmk-faq-list">
                                 {faqs.map((faq, idx) => {
                                     const isOpen = openFaq === idx;
                                     return (
-                                        <div key={faq.q} style={{ background: 'var(--surface-white)', border: '1.5px solid var(--ink-hairline)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+                                        <div className="krmk-faq-item" key={faq.q}>
                                             <button
                                                 type="button"
                                                 onClick={() => setOpenFaq(isOpen ? null : idx)}
                                                 aria-expanded={isOpen}
-                                                style={{
-                                                    width: '100%',
-                                                    display: 'flex',
-                                                    justifyContent: 'space-between',
-                                                    alignItems: 'center',
-                                                    gap: 12,
-                                                    padding: '15px 18px',
-                                                    background: 'transparent',
-                                                    border: 0,
-                                                    textAlign: 'left',
-                                                    fontWeight: 800,
-                                                    fontSize: '0.95rem',
-                                                    cursor: 'pointer',
-                                                    color: 'var(--ink)',
-                                                }}
+                                                className="krmk-faq-question"
                                             >
                                                 <span>{faq.q}</span>
                                                 <ChevronDown size={18} style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 180ms ease', flexShrink: 0 }} />
                                             </button>
                                             {isOpen && (
-                                                <div style={{ padding: '0 18px 16px', color: 'var(--muted)', fontSize: '0.92rem', fontWeight: 600 }}>
+                                                <div className="krmk-faq-answer">
                                                     {faq.a}
                                                 </div>
                                             )}

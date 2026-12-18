@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
     Activity, BookOpen, ClipboardList, LineChart, LogOut,
     Menu, Search, ShieldCheck, Users, X, CalendarDays, NotebookPen,
@@ -23,6 +23,9 @@ export function Layout() {
     const location = useLocation();
     const { logout, role, rawRole, currentSchool, currentTeacher, childId } = useAuth();
     const [mobileOpen, setMobileOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const mobilePanelRef = useRef<HTMLElement>(null);
 
     const links: WorkspaceLink[] = role === 'parent'
         ? [{ label: rawRole === 'therapist' ? 'Clinical timeline' : 'Learner timeline', path: childId ? `/app/timeline/${childId}` : '/app', icon: LineChart, exact: true }]
@@ -54,6 +57,44 @@ export function Layout() {
     };
 
     const closeMenu = () => setMobileOpen(false);
+
+    useEffect(() => {
+        if (!mobileOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                closeMenu();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+
+            const focusable = mobilePanelRef.current?.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            );
+            if (!focusable?.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', handleKeyDown);
+        closeButtonRef.current?.focus();
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener('keydown', handleKeyDown);
+            menuButtonRef.current?.focus();
+        };
+    }, [mobileOpen]);
 
     const userDisplayName = currentTeacher?.name
         || (rawRole === 'therapist' ? 'Allied Therapist' : role === 'parent' ? 'Family Member' : 'School Administrator');
@@ -138,11 +179,16 @@ export function Layout() {
                     onClick={closeMenu}
                 >
                     <aside
+                        ref={mobilePanelRef}
+                        id="workspace-mobile-navigation"
                         className="app-sidebar mobile-nav-panel"
+                        role="dialog"
+                        aria-modal="true"
                         aria-label="Mobile workspace navigation"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <button
+                            ref={closeButtonRef}
                             type="button"
                             className="mobile-nav-trigger ml-auto mb-2"
                             aria-label="Close navigation"
@@ -159,9 +205,12 @@ export function Layout() {
                 <header className="app-topbar">
                     <div className="app-topbar-actions">
                         <button
+                            ref={menuButtonRef}
                             type="button"
                             className="mobile-nav-trigger"
                             aria-label="Open navigation"
+                            aria-expanded={mobileOpen}
+                            aria-controls="workspace-mobile-navigation"
                             onClick={() => setMobileOpen(true)}
                         >
                             <Menu size={19} />

@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowRight, MapPin, HeartHandshake, Award, Trophy, ShieldCheck } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { ParticleBackground } from '@/components/ParticleBackground';
 
 const overviewConfig: Record<string, { title: string; subtitle: string; description: string; cards: { title: string; body: string; icon: React.ReactNode; }[]; buttonText: string; }> = {
     'nearby-ngos': {
@@ -114,8 +113,7 @@ export function OverviewPage() {
     }
 
     return (
-        <div className="relative z-0 min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)]">
-            <ParticleBackground fullPage={true} />
+        <div className="overview-page relative z-0 min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)]">
             <nav className="sticky top-0 z-50 bg-[var(--color-bg-base)] bg-opacity-95 backdrop-blur-md border-b border-[var(--color-border)]">
                 <div className="max-w-7xl mx-auto px-6 sm:px-12 py-4 flex items-center justify-between gap-4">
                     <button onClick={() => navigate('/')} className="text-[var(--color-primary)] font-semibold hover:underline">Back to home</button>

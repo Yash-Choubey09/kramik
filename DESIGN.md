@@ -109,15 +109,15 @@ components:
     padding: "0 15px"
     height: "40px"
   card:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "21px"
+    rounded: "0"
+    padding: "0"
   metric-card:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "10px"
-    padding: "16px 18px"
+    rounded: "0"
+    padding: "16px 0"
   input:
     backgroundColor: "{colors.blush-canvas}"
     textColor: "{colors.ink}"
@@ -139,7 +139,8 @@ The signature is the connected intervention journey: learner profile, goals, ses
 **Key Characteristics:**
 - Deep aubergine navigation against a soft blush canvas.
 - Bright violet action cues, with restrained mint and warm status accents.
-- Rounded, lightly bordered pastel surfaces with gentle shadows.
+- Open layouts use spacing, alignment, and hairline dividers for structure.
+- Contained surfaces are reserved for meaningful forms, choices, and focused data.
 - A labeled intervention cycle connects learner context to the next action.
 - The authenticated workspace keeps the educator’s real workflow and records central.
 
@@ -205,23 +206,23 @@ The light palette pairs plum structure with blush paper tones and violet actions
 
 ## Layout
 
-The authenticated desktop shell uses a fixed 244px navigation rail beside a fluid main column capped at 1500px. The top bar stays visible while the page scrolls; workspace content uses responsive side padding and a 34px top inset. The first view pairs the hero and cycle panel, then presents four compact metrics and the learner’s current intervention with next actions. Cards use a 13px grid gap; related workflow panels use 15px gaps.
+The authenticated desktop shell uses a fixed 244px navigation rail beside a fluid main column capped at 1500px. The top bar stays visible while the page scrolls; workspace content uses responsive side padding and a 34px top inset. The overview moves from a concise welcome and primary action to a connected intervention-stage row, divider-separated caseload measures, then the active learner and next actions. Route pages use open content groups and fine dividers; reserve contained surfaces for forms, choices, and focused data where the boundary clarifies a task.
 
 At 850px the rail narrows to 216px. At 680px, navigation becomes a slide-in panel, the top bar gains a menu control, page sections stack, and metric cards use a single column. Landing content collapses to a single column by 1050px. Preserve the compact navigation, learner context, readable labels, and reachable actions at narrow widths.
 
-The public landing uses its own width system: full-width editorial bands, content insets of `clamp(30px, 8.3vw, 132px)`, and asymmetric desktop grids. At 1040px the challenge, cycle, and workspace compositions compress; at 760px the menu and all major sections stack; at 480px the path diagram, sample workspace, and role area tighten for narrow phones. Keep the public page horizontally contained and keep the action before the illustration on phones.
+The public landing uses its own width system: full-width editorial bands, content insets of `clamp(30px, 8.3vw, 132px)`, and asymmetric desktop grids. Role, challenge, cycle, resource, and FAQ content uses open rows, dividers, and clear type hierarchy instead of repeated cards. At 1040px the challenge, cycle, and workspace compositions compress; at 760px the menu and all major sections stack; at 480px the path diagram, sample workspace, and role area tighten for narrow phones. Keep the public page horizontally contained and keep the action before the illustration on phones.
 
 **The Context-Then-Action Rule.** Keep learner identity, current goal, intervention stage, evidence, and next action close enough to read as one working unit.
 
 ## Elevation & Depth
 
-Depth is a gentle hybrid: thin blush borders and tonal surface changes establish most structure, with soft shadows lifting selected cards and floating content. Light mode uses a soft lift (0 10px 28px rgba(70, 43, 89, 0.08)) and a stronger float (0 20px 44px rgba(70, 43, 89, 0.14)). Dark mode deepens both shadows. Focus is a clearly visible violet-mixed outline with a 3px stroke and 3px offset. Controls transition over 150ms; honor reduced-motion preferences for animated progress.
+Spacing, alignment, and one-pixel dividers carry routine structure; avoid stacked borders and shadows on information groups. Reserve elevation for transient overlays and genuinely focused controls. Focus is a clearly visible violet-mixed outline with a 3px stroke and 3px offset. Controls transition over 150ms; honor reduced-motion preferences for animated progress.
 
 The public story relies on tonal fields, fine path geometry, paper layers, and restrained shadows for its preview scene. The preview window uses a 0 25px 54px aubergine shadow; the small connected-context note uses 0 12px 27px. Public actions and navigation transition over 150–180ms, and the surface honors reduced motion.
 
 ## Shapes
 
-The interface uses gently rounded rectangles: 8px controls, 10px compact metric tiles, 12px standard cards and panels, and 16px for larger inherited surfaces. Inputs and buttons use clear borders or fills, rather than ornamental outlines. Avatar marks and cycle nodes are circular; the cycle ring and pastel metric icon tiles add the dashboard’s softer, more playful geometry.
+The interface uses gently rounded controls and purposeful selection states, while routine information remains on open surfaces. Inputs and buttons use clear borders or fills, rather than ornamental outlines. Avatar marks and cycle nodes are circular; the connected cycle is a labeled path rather than a decorative ring or set of tiles.
 
 Landing elements use mostly square paper planes and 3px actions, with circular journey nodes and the learner-path center as the signature geometry. Preserve the asymmetric typography and avoid converting the narrative into a uniform card grid.
 
@@ -238,11 +239,10 @@ Landing elements use mostly square paper planes and 3px actions, with circular j
 - **State:** Always pair semantic color with an explicit status label.
 
 ### Cards / Containers
-- **Corner Style:** Standard paper cards use 12px; compact metric cards use 10px.
-- **Background:** Nearly white paper on blush canvas; soft blush or lavender tints separate grouped details.
-- **Shadow Strategy:** Thin blush borders define routine cards; subtle shadows add lift where the visual hierarchy calls for it.
-- **Border:** 1px blush divider on standard surfaces.
-- **Internal Padding:** 21px for standard cards and 16px 18px for compact metrics.
+- **Default:** Do not wrap routine copy or metrics in cards; use spacing and fine dividers.
+- **Contained surfaces:** Keep a boundary only when it clarifies an active form, selectable choice, focused data view, or media preview.
+- **Elevation:** No routine card shadows. Use depth only for overlays and controls that need separation.
+- **Padding:** Let open content align to the page grid; use compact padding only inside a purposeful container.
 
 ### Inputs / Fields
 - **Style:** Paper or canvas fill, 1px blush divider, 8px radius, and a minimum 40px control height.
@@ -258,7 +258,7 @@ Landing elements use mostly square paper planes and 3px actions, with circular j
 Seven labeled stages—Profile, Goal, Plan, Deliver, Observe, Review, Adapt—form a connected path. Completed and current markers use the primary plum; the current step also uses a stronger text weight. The dashboard hero repeats the journey in a circular diagram.
 
 ### Metric cards
-Compact paper tiles pair a small colored icon field and 11px label with a 26px tabular value and short explanatory note. Tint distinguishes metric categories without making the data harder to compare.
+Caseload measures sit in a shared row with fine separators, tabular values, and short labels. Avoid an individual tile or colored icon field for each measure.
 
 ### Public landing CTA
 - **Primary action:** Aubergine fill and light text, 3px corners, 48px minimum height, generous 18px horizontal padding. Secondary story links remain text-led with clear underlines on hover.
