@@ -63,7 +63,7 @@
 .krmk-h2 em,
 .krmk-h3 em {
   font-style: normal;
-  color: var(--tomato);
+  color: var(--sunflower-ink);
 }
 
 .krmk-lead {
@@ -138,11 +138,11 @@
 .krmk-btn--tomato {
   background: var(--tomato);
   color: var(--cream);
-  box-shadow: 0 8px 22px rgba(178, 63, 45, 0.16);
+  box-shadow: 0 8px 22px rgba(23, 70, 107, 0.16);
 }
 
 .krmk-btn--tomato:hover:not(:disabled) {
-  box-shadow: 0 10px 26px rgba(178, 63, 45, 0.22);
+  box-shadow: 0 10px 26px rgba(23, 70, 107, 0.22);
 }
 
 .krmk-btn--teal {
@@ -334,7 +334,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(251, 244, 230, 0.56) 0%, rgba(251, 244, 230, 0.14) 45%, rgba(42, 38, 34, 0.25) 100%);
+  background: linear-gradient(180deg, rgba(76, 157, 187, 0.34) 0%, rgba(76, 157, 187, 0.22) 42%, rgba(245, 239, 229, 0.06) 64%, rgba(21, 59, 94, 0.18) 100%);
 }
 
 .krmk-stagebox__content {

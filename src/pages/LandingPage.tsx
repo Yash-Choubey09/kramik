@@ -323,11 +323,11 @@ export function LandingPage() {
                         />
                         <div className="krmk-stagebox__scrim" aria-hidden="true" />
                         <svg className="krmk-orbit" data-orbit viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                            <ellipse cx="640" cy="310" rx="430" ry="145" transform="rotate(-10 640 310)" fill="none" stroke="#3B5B92" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="7 8" />
-                            <ellipse cx="640" cy="310" rx="290" ry="100" transform="rotate(-10 640 310)" fill="none" stroke="#2F6E67" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="5 7" />
-                            <circle cx="990" cy="220" r="12" fill="#E26D5A" data-planet="0" />
-                            <circle cx="330" cy="370" r="9" fill="#3B5B92" data-planet="1" />
-                            <circle cx="780" cy="400" r="8" fill="#5FA8A0" data-planet="2" />
+                            <ellipse cx="640" cy="310" rx="430" ry="145" transform="rotate(-10 640 310)" fill="none" stroke="var(--blue)" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="7 8" />
+                            <ellipse cx="640" cy="310" rx="290" ry="100" transform="rotate(-10 640 310)" fill="none" stroke="var(--teal-ink)" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="5 7" />
+                            <circle cx="990" cy="220" r="12" fill="var(--sunflower)" data-planet="0" />
+                            <circle cx="330" cy="370" r="9" fill="var(--blue)" data-planet="1" />
+                            <circle cx="780" cy="400" r="8" fill="var(--teal)" data-planet="2" />
                         </svg>
 
                         <div className="krmk-sunlabel" aria-hidden="true">
@@ -443,17 +443,17 @@ export function LandingPage() {
 
                                     <div className="krmk-dash-actions">
                                         <div className="krmk-dash-action">
-                                            <CalendarDays size={18} color="#3B5B92" />
+                                            <CalendarDays size={18} color="var(--blue)" />
                                             <strong style={{ display: 'block', marginTop: 8 }}>New Structured Session</strong>
                                             <small style={{ color: 'var(--muted)', fontWeight: 600 }}>Evidence-backed plan.</small>
                                         </div>
                                         <div className="krmk-dash-action">
-                                            <Check size={18} color="#B23F2D" />
+                                            <Check size={18} color="var(--teal-ink)" />
                                             <strong style={{ display: 'block', marginTop: 8 }}>Micro-Observation</strong>
                                             <small style={{ color: 'var(--muted)', fontWeight: 600 }}>Capture live milestones.</small>
                                         </div>
                                         <div className="krmk-dash-action">
-                                            <BarChart3 size={18} color="#2F6E67" />
+                                            <BarChart3 size={18} color="var(--tomato)" />
                                             <strong style={{ display: 'block', marginTop: 8 }}>Growth Analytics</strong>
                                             <small style={{ color: 'var(--muted)', fontWeight: 600 }}>Cross-session trends.</small>
                                         </div>
@@ -484,28 +484,28 @@ export function LandingPage() {
                 <section className="krmk-serve-strip" aria-label="Who KRAMIK serves">
                     <div className="krmk-container krmk-serve-grid">
                         <div className="krmk-serve-item">
-                            <Compass size={20} color="#B23F2D" />
+                            <Compass size={20} color="var(--tomato-ink)" />
                             <h3 className="krmk-h3" style={{ marginTop: 10 }}>Students</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Individualized support that respects every learner’s developmental journey.
                             </p>
                         </div>
                         <div className="krmk-serve-item">
-                            <Compass size={20} color="#3B5B92" />
+                            <Compass size={20} color="var(--blue)" />
                             <h3 className="krmk-h3" style={{ marginTop: 10 }}>Educators</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Practical planning, structured interventions, and meaningful progress tracking.
                             </p>
                         </div>
                         <div className="krmk-serve-item">
-                            <Eye size={20} color="#2F6E67" />
+                            <Eye size={20} color="var(--teal-ink)" />
                             <h3 className="krmk-h3" style={{ marginTop: 10 }}>Therapists</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Aligned, data-informed care across allied specialists.
                             </p>
                         </div>
                         <div className="krmk-serve-item">
-                            <HeartHandshake size={20} color="#B23F2D" />
+                            <HeartHandshake size={20} color="var(--tomato)" />
                             <h3 className="krmk-h3" style={{ marginTop: 10 }}>Families</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Stay involved, informed and connected with the learner’s progress.
