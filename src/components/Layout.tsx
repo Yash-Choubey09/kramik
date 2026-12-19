@@ -5,7 +5,7 @@ import {
     Menu, Search, ShieldCheck, Users, X, CalendarDays, NotebookPen,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { BrandMark } from './BrandMark';
+import { BrandLogo } from './BrandLogo';
 
 type WorkspaceLink = { label: string; path: string; icon: typeof Activity; exact?: boolean };
 
@@ -110,11 +110,10 @@ export function Layout() {
                 onClick={closeMenu}
                 aria-label="KRAMIK workspace home"
             >
-                <BrandMark />
-                <span>
-                    KRAMIK
+                <div className="app-brand-content">
+                    <BrandLogo className="brand-logo--on-dark" />
                     <small>{userRoleLabel}</small>
-                </span>
+                </div>
             </NavLink>
 
             <nav className="app-nav" aria-label="Workspace navigation">

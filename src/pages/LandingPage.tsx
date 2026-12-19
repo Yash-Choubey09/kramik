@@ -6,6 +6,7 @@ import {
     Home, Linkedin, Mail, Phone, PlayCircle, Users,
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
+import { BrandLogo } from '@/components/BrandLogo';
 
 const cycleSteps = [
     {
@@ -260,8 +261,7 @@ export function LandingPage() {
             {/* SECTION 01 — NAVIGATION */}
             <header className="krmk-nav">
                 <a className="krmk-nav__brand" href="#top" aria-label="KRAMIK home">
-                    <BrandMark />
-                    <span>KRAMIK<sup>®</sup></span>
+                    <BrandLogo />
                 </a>
 
                 <nav aria-label="Primary">
@@ -877,10 +877,7 @@ export function LandingPage() {
                 <div className="krmk-container">
                     <div className="krmk-footer-grid">
                         <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.2rem' }}>
-                                <BrandMark />
-                                <span>KRAMIK<sup>®</sup></span>
-                            </div>
+                            <BrandLogo className="brand-logo--footer brand-logo--on-dark" />
                             <p style={{ color: 'var(--cream-muted)', fontSize: '0.92rem', marginTop: 12, fontWeight: 600 }}>
                                 Individualized learning support for special educators, families, therapists, and schools.
                             </p>

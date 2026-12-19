@@ -8,6 +8,7 @@ import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
 import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
 import { BrandMark } from '@/components/BrandMark';
+import { BrandLogo } from '@/components/BrandLogo';
 
 type SortBy = 'alpha' | 'goals';
 
@@ -80,8 +81,7 @@ export function HomePage() {
                 <div className="home-hero-card" style={{ background: 'linear-gradient(135deg, var(--surface-white) 0%, var(--cream) 55%, var(--beech) 100%)', borderRadius: '28px', padding: '32px' }}>
                     <div className="home-hero-copy">
                         <div className="home-hero-brand" style={{ color: 'var(--ink)' }}>
-                            <BrandMark />
-                            <span style={{ fontWeight: 800, fontFamily: 'var(--font-display)' }}>KRAMIK</span>
+                            <BrandLogo className="brand-logo--adaptive" />
                             <span style={{ fontSize: '11px', fontWeight: 800, padding: '4px 12px', background: 'var(--sunflower)', borderRadius: '999px', color: 'var(--ink)', marginLeft: '6px' }}>Intervention Workspace</span>
                         </div>
                         <h2 style={{ fontFamily: 'var(--font-display)', color: 'var(--ink)', fontSize: '30px', marginTop: '14px', lineHeight: 1.12, fontWeight: 800 }}>

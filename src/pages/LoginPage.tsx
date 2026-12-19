@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { BrandMark } from '@/components/BrandMark';
+import { BrandLogo } from '@/components/BrandLogo';
 import {
     ArrowLeft, ArrowRight, BookOpen, Building2, Check, Heart,
     KeyRound, Mail, ShieldCheck, Users,
@@ -74,7 +74,7 @@ export function LoginPage() {
         <main className="login-page">
             <section className="login-context">
                 <button type="button" className="login-brand" onClick={() => navigate('/')} aria-label="Kramik home">
-                    <BrandMark /><span>KRAMIK</span>
+                    <BrandLogo className="brand-logo--on-dark" />
                 </button>
                 <div className="login-context-copy">
                     <h1>Keep every learner’s next step in view.</h1>
