@@ -1,6 +1,6 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 
 const Layout = lazy(() => import('@/components/Layout').then(module => ({ default: module.Layout })));
@@ -66,8 +66,9 @@ function PageMeta() {
 
 export default function App() {
     return (
-        <AuthProvider>
-            <BrowserRouter>
+        <MotionConfig reducedMotion="user">
+            <AuthProvider>
+                <BrowserRouter>
                 <PageMeta />
                 <Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Opening KRAMIK…</div>}>
                   <Routes>
@@ -102,5 +103,6 @@ export default function App() {
                 </Suspense>
             </BrowserRouter>
         </AuthProvider>
+        </MotionConfig>
     );
 }

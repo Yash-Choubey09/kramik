@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Activity, ArrowLeft, CheckCircle2, Clock3, Gauge, Lightbulb, LockKeyhole, Mic2, MousePointer2, Hand, Save, Star } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Activity, ArrowLeft, CheckCircle2, ClipboardList, Clock3, Gauge, Lightbulb, LockKeyhole, Mic2, MousePointer2, Hand, Save, Star } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
 import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
@@ -18,10 +18,15 @@ const promptOptions: Array<{ level: PromptLevel; label: string; detail: string; 
 
 export function SessionStudioPage() {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
     const { children } = useChildren();
     const { teacherId } = useAuth();
-    const [selectedChildId, setSelectedChildId] = useState(children[0]?.id || '');
-    const [selectedGoalId, setSelectedGoalId] = useState(children[0]?.goals[0]?.id || '');
+    const initialChildId = searchParams.get('childId');
+    const initialGoalId = searchParams.get('goalId');
+    const startingChild = (initialChildId && children.find((c) => c.id === initialChildId)) || children[0];
+    const startingGoal = (initialGoalId && startingChild?.goals.find((g) => g.id === initialGoalId)) || startingChild?.goals[0];
+    const [selectedChildId, setSelectedChildId] = useState(startingChild?.id || '');
+    const [selectedGoalId, setSelectedGoalId] = useState(startingGoal?.id || '');
     const [trials, setTrials] = useState<Trial[]>([]);
     const [latency, setLatency] = useState('3');
     const [saved, setSaved] = useState(false);
@@ -77,7 +82,7 @@ export function SessionStudioPage() {
                             <div className="w-11 h-11 rounded-full bg-[var(--blue)] text-[var(--cream)] flex items-center justify-center font-bold">{child.name.slice(0, 2).toUpperCase()}</div>
                             <div><div className="flex items-center gap-2"><h2 className="font-bold text-[var(--color-text)]">{child.name}</h2><span className="text-[10px] px-2 py-1 rounded bg-[var(--surface-tint)] text-[var(--color-primary)] font-mono">Learner record</span></div><p className="text-xs text-[var(--color-text-muted)] mt-1">Goal: {goal.text}</p></div>
                         </div>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             <select value={selectedChildId} onChange={(event) => { const next = children.find((c) => c.id === event.target.value); setSelectedChildId(event.target.value); setSelectedGoalId(next?.goals[0]?.id || ''); setTrials([]); setSaved(false); }} className="rounded-full border border-[var(--ink-hairline)] bg-[var(--cream)] px-3.5 py-2 text-xs font-bold text-[var(--ink)]">
                                 {children.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
                             </select>
@@ -86,6 +91,13 @@ export function SessionStudioPage() {
                                     {child.goals.map((g) => <option key={g.id} value={g.id}>{g.text}</option>)}
                                 </select>
                             )}
+                            <button
+                                type="button"
+                                onClick={() => navigate(`/app/prepare/${child.id}?goalId=${goal.id}`)}
+                                className="rounded-full border border-[var(--blue)]/30 bg-[var(--blue)]/10 px-3.5 py-2 text-xs font-bold text-[var(--blue)] hover:bg-[var(--blue)]/15 inline-flex items-center gap-1.5 cursor-pointer"
+                            >
+                                <ClipboardList size={14} /> Open blueprint
+                            </button>
                         </div>
                     </div>
 
@@ -97,10 +109,10 @@ export function SessionStudioPage() {
                         <div className="px-5 pb-5"><label className="flex items-center gap-2 text-xs font-semibold text-[var(--color-text-muted)]">Latency for next trial <input type="number" min="1" max="30" value={latency} onChange={(event) => setLatency(event.target.value)} className="w-20 rounded-lg border border-[var(--color-border)] px-2 py-1.5 text-[var(--color-text)]" /> seconds</label></div>
                     </div>
 
-                    <div className="bg-[var(--color-primary)] text-white rounded-2xl p-5 shadow-lg">
-                        <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2 text-[var(--color-accent)]"><Activity size={17} /><span className="text-[10px] font-bold tracking-[0.1em]">SESSION SIGNALS</span></div><span className="text-xs text-[var(--color-text-muted)]">Local analysis</span></div>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5"><div><p className="text-[10px] text-[var(--color-text-muted)] uppercase">Prompt fading</p><p className="font-semibold text-sm text-[var(--color-success)] mt-1">{live.intraSessionFading}</p></div><div><p className="text-[10px] text-[var(--color-text-muted)] uppercase">Mean latency</p><p className="font-semibold text-sm mt-1">{live.currentMeanLatency}s</p></div><div><p className="text-[10px] text-[var(--color-text-muted)] uppercase">Independent</p><p className="font-semibold text-sm text-[var(--color-success)] mt-1">{live.independentRate}%</p></div><div><p className="text-[10px] text-[var(--color-text-muted)] uppercase">Latest prompt</p><p className="font-semibold text-sm mt-1">{live.latestPromptLevel}</p></div></div>
-                        <div className="mt-5 pt-4 border-t border-[var(--color-border)] flex gap-2 text-xs text-[var(--color-text-muted)]"><Lightbulb size={15} className="text-[var(--color-accent)] shrink-0" /> {live.liveRecommendation}</div>
+                    <div className="bg-[var(--blue)] text-[var(--cream)] rounded-2xl p-5 shadow-lg">
+                        <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2 text-[var(--sunflower)]"><Activity size={17} /><span className="text-[10px] font-bold tracking-[0.1em]">SESSION SIGNALS</span></div><span className="text-xs text-[var(--cream-muted)]">Local analysis</span></div>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5"><div><p className="text-[10px] text-[var(--cream-muted)] uppercase">Prompt fading</p><p className="font-semibold text-sm text-[var(--sunflower)] mt-1">{live.intraSessionFading}</p></div><div><p className="text-[10px] text-[var(--cream-muted)] uppercase">Mean latency</p><p className="font-semibold text-sm text-[var(--cream)] mt-1">{live.currentMeanLatency}s</p></div><div><p className="text-[10px] text-[var(--cream-muted)] uppercase">Independent</p><p className="font-semibold text-sm text-[var(--sunflower)] mt-1">{live.independentRate}%</p></div><div><p className="text-[10px] text-[var(--cream-muted)] uppercase">Latest prompt</p><p className="font-semibold text-sm text-[var(--cream)] mt-1">{live.latestPromptLevel}</p></div></div>
+                        <div className="mt-5 pt-4 border-t border-white/15 flex gap-2 text-xs text-[var(--cream-muted)]"><Lightbulb size={15} className="text-[var(--sunflower)] shrink-0" /> {live.liveRecommendation}</div>
                     </div>
 
                     {trials.length > 0 && <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5"><div className="flex items-center justify-between mb-3"><h3 className="font-bold text-sm">Recorded trial stream</h3><button onClick={() => setTrials([])} className="text-xs text-[var(--color-danger)] hover:underline">Clear</button></div><div className="flex flex-wrap gap-2">{trials.map((trial) => <span key={trial.trialNum} className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text)]">#{trial.trialNum} {trial.promptLevel} · {trial.latencySeconds}s</span>)}</div></div>}

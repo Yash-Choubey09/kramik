@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
     Activity, ArrowRight, ArrowUpRight, BarChart3, CalendarDays, Check,
     ChevronDown, CircleDot, Compass, Eye, FileText, HeartHandshake,
@@ -94,6 +95,32 @@ export function LandingPage() {
     const [selectedRole, setSelectedRole] = useState('teacher');
     const [finderNote, setFinderNote] = useState('');
     const [openFaq, setOpenFaq] = useState<number | null>(0);
+    const heroRef = useRef<HTMLElement>(null);
+    const previewRef = useRef<HTMLElement>(null);
+
+    const { scrollYProgress } = useScroll();
+    const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
+
+    // Apple-style Hero scroll parallax
+    const { scrollYProgress: heroProgress } = useScroll({
+        target: heroRef,
+        offset: ['start start', 'end start'],
+    });
+    const heroImgScale = useTransform(heroProgress, [0, 1], [1, 1.1]);
+    const heroImgY = useTransform(heroProgress, [0, 1], ['0%', '8%']);
+    const heroTextY = useTransform(heroProgress, [0, 1], [0, -28]);
+    const heroTextOpacity = useTransform(heroProgress, [0, 0.72], [1, 0.2]);
+
+    // Apple-style 3D perspective reveal for Dashboard Preview
+    const { scrollYProgress: previewProgress } = useScroll({
+        target: previewRef,
+        offset: ['start end', 'center center'],
+    });
+    const previewRotateX = useTransform(previewProgress, [0, 1], [12, 0]);
+    const previewScale = useTransform(previewProgress, [0, 1], [0.93, 1]);
+    const previewOpacity = useTransform(previewProgress, [0, 0.65], [0.55, 1]);
+    const smoothRotateX = useSpring(previewRotateX, { stiffness: 180, damping: 28 });
+    const smoothScale = useSpring(previewScale, { stiffness: 180, damping: 28 });
 
     useEffect(() => {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -256,6 +283,7 @@ export function LandingPage() {
 
     return (
         <div className="krmk-page">
+            <motion.div className="kramik-scroll-rail" style={{ scaleX }} aria-hidden="true" />
             <a className="skip" href="#main">Skip to content</a>
 
             {/* SECTION 01 — NAVIGATION */}
@@ -275,10 +303,10 @@ export function LandingPage() {
 
                 <button
                     type="button"
-                    className="krmk-btn krmk-btn--tomato krmk-btn--sm krmk-nav__cta"
+                    className="krmk-btn krmk-btn--tomato krmk-btn--sm krmk-nav__cta kramik-sheen-btn"
                     onClick={() => navigate('/login?role=teacher')}
                 >
-                    Educator Portal <span className="arrow" aria-hidden="true">→</span>
+                    <span>Educator Portal</span> <span className="arrow" aria-hidden="true">→</span>
                 </button>
 
                 <button
@@ -314,12 +342,16 @@ export function LandingPage() {
 
             <main id="main">
                 {/* SECTION 02 — HERO */}
-                <section className="krmk-hero" id="top" aria-label="Introduction">
+                <section ref={heroRef} className="krmk-hero" id="top" aria-label="Introduction">
                     <div className="krmk-stagebox" data-stage-box>
-                        <img
+                        <motion.img
                             src="/krmk-media/hero-stage.jpg"
                             alt="Sunlit inclusive special education learning studio"
                             className="krmk-stagebox__bg"
+                            style={{ scale: heroImgScale, y: heroImgY }}
+                            initial={{ scale: 1.08, opacity: 0.7 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                         />
                         <div className="krmk-stagebox__scrim" aria-hidden="true" />
                         <svg className="krmk-orbit" data-orbit viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -330,35 +362,67 @@ export function LandingPage() {
                             <circle cx="780" cy="400" r="8" fill="var(--teal)" data-planet="2" />
                         </svg>
 
-                        <div className="krmk-sunlabel" aria-hidden="true">
+                        <motion.div
+                            className="krmk-sunlabel"
+                            aria-hidden="true"
+                            initial={{ opacity: 0, y: -10, scale: 0.94 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        >
                             <span className="krmk-sunlabel__dot" />
                             <span>Educator-Led Support</span>
-                        </div>
+                        </motion.div>
 
                         <div className="krmk-stagebox__content">
-                            <div className="krmk-stagebox__top">
-                                <span className="krmk-eyebrow krmk-eyebrow--hero">SPECIAL EDUCATION WORKSPACE</span>
-                                <h1 className="krmk-h1 krmk-hero__title">
+                            <motion.div
+                                className="krmk-stagebox__top"
+                                style={{ y: heroTextY, opacity: heroTextOpacity }}
+                            >
+                                <motion.span
+                                    className="krmk-eyebrow krmk-eyebrow--hero"
+                                    initial={{ opacity: 0, y: 12 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                                >
+                                    SPECIAL EDUCATION WORKSPACE
+                                </motion.span>
+                                <motion.h1
+                                    className="krmk-h1 krmk-hero__title"
+                                    initial={{ opacity: 0, y: 22 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                                >
                                     Precision support<br />for <em>every</em><br />exceptional learner.
-                                </h1>
-                            </div>
+                                </motion.h1>
+                            </motion.div>
 
-                            <div className="krmk-tags" aria-label="Highlights">
-                                <span className="krmk-tag krmk-tag--0">Individualized IEP Planning</span>
-                                <span className="krmk-tag krmk-tag--1">Progress Tracking</span>
-                                <span className="krmk-tag krmk-tag--2">Care Coordination</span>
-                            </div>
+                            <motion.div
+                                className="krmk-tags"
+                                aria-label="Highlights"
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                            >
+                                <span className="krmk-tag krmk-tag--0 kramik-float-0">Individualized IEP Planning</span>
+                                <span className="krmk-tag krmk-tag--1 kramik-float-1">Progress Tracking</span>
+                                <span className="krmk-tag krmk-tag--2 kramik-float-2">Care Coordination</span>
+                            </motion.div>
                         </div>
                     </div>
 
-                    <div className="krmk-hero__bar krmk-container">
+                    <motion.div
+                        className="krmk-hero__bar krmk-container"
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.65, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+                    >
                         <p className="krmk-lead">
                             KRAMIK brings IEP goals, session plans, daily observations, and progress reports into one organized workspace for educators and care teams.
                         </p>
 
                         <div className="krmk-hero__ctas">
-                            <button type="button" className="krmk-btn krmk-btn--tomato" onClick={() => navigate('/login?role=teacher')}>
-                                Launch Educator Suite <span className="arrow" aria-hidden="true">→</span>
+                            <button type="button" className="krmk-btn krmk-btn--tomato kramik-sheen-btn" onClick={() => navigate('/login?role=teacher')}>
+                                <span>Launch Educator Suite</span> <span className="arrow" aria-hidden="true">→</span>
                             </button>
                             <a className="krmk-btn krmk-btn--ghost" href="#dashboard-preview">
                                 <PlayCircle size={18} /> Interactive Preview
@@ -389,22 +453,36 @@ export function LandingPage() {
                                 </p>
                             )}
                         </form>
-                    </div>
+                    </motion.div>
 
                 </section>
 
                 {/* SECTION 03 — PRODUCT DASHBOARD PREVIEW */}
-                <section className="krmk-sec" id="dashboard-preview" aria-label="Product dashboard preview">
+                <section ref={previewRef} className="krmk-sec kramik-perspective-stage" id="dashboard-preview" aria-label="Product dashboard preview">
                     <div className="krmk-container">
-                        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, marginBottom: 24 }}>
+                        <motion.div
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.35 }}
+                            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                            style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, marginBottom: 24 }}
+                        >
                             <div>
                                 <span className="krmk-eyebrow">SPECIALIST SESSION HUB</span>
                                 <h2 className="krmk-h2" style={{ marginTop: 10 }}>Today’s interventions &amp; <em>developmental</em> trajectory.</h2>
                             </div>
                             <span className="krmk-eyebrow krmk-eyebrow--white">Illustrative sample workspace</span>
-                        </div>
+                        </motion.div>
 
-                        <div className="krmk-dash-frame">
+                        <motion.div
+                            className="krmk-dash-frame kramik-tilt-card"
+                            style={{
+                                rotateX: smoothRotateX,
+                                scale: smoothScale,
+                                opacity: previewOpacity,
+                                transformOrigin: '50% 80%',
+                            }}
+                        >
                             <div className="krmk-dash-bar">
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 800 }}>
                                     <BrandMark />
@@ -417,42 +495,60 @@ export function LandingPage() {
 
                             <div className="krmk-dash-grid">
                                 <aside className="krmk-dash-rail" aria-label="Dashboard preview navigation">
-                                    {dashTabs.map(({ id, icon: Icon }) => (
-                                        <button
-                                            key={id}
-                                            type="button"
-                                            className={activeDashTab === id ? 'is-active' : ''}
-                                            onClick={() => setActiveDashTab(id)}
-                                        >
-                                            <Icon size={15} />
-                                            <span>{id}</span>
-                                        </button>
-                                    ))}
+                                    {dashTabs.map(({ id, icon: Icon }) => {
+                                        const isActive = activeDashTab === id;
+                                        return (
+                                            <button
+                                                key={id}
+                                                type="button"
+                                                className={isActive ? 'is-active' : ''}
+                                                onClick={() => setActiveDashTab(id)}
+                                            >
+                                                {isActive && (
+                                                    <motion.span
+                                                        layoutId="kramik-dash-preview-tab"
+                                                        className="app-nav-pill"
+                                                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                                    />
+                                                )}
+                                                <Icon size={15} />
+                                                <span>{id}</span>
+                                            </button>
+                                        );
+                                    })}
                                 </aside>
 
                                 <div className="krmk-dash-main">
                                     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-                                        <div>
-                                            <h3 className="krmk-h3">Specialist Session Hub</h3>
-                                            <p className="krmk-lead" style={{ fontSize: '0.95rem' }}>Viewing: {activeDashTab} · Sample learner context</p>
-                                        </div>
-                                        <button type="button" className="krmk-btn krmk-btn--tomato krmk-btn--sm" onClick={() => navigate('/login?role=teacher')}>
-                                            Open live demo <ArrowRight size={15} />
+                                        <AnimatePresence mode="wait">
+                                            <motion.div
+                                                key={activeDashTab}
+                                                initial={{ opacity: 0, y: 6 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -4 }}
+                                                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                                            >
+                                                <h3 className="krmk-h3">Specialist Session Hub</h3>
+                                                <p className="krmk-lead" style={{ fontSize: '0.95rem' }}>Viewing: {activeDashTab} · Sample learner context</p>
+                                            </motion.div>
+                                        </AnimatePresence>
+                                        <button type="button" className="krmk-btn krmk-btn--tomato krmk-btn--sm kramik-sheen-btn" onClick={() => navigate('/login?role=teacher')}>
+                                            <span>Open live demo</span> <ArrowRight size={15} />
                                         </button>
                                     </div>
 
                                     <div className="krmk-dash-actions">
-                                        <div className="krmk-dash-action">
+                                        <div className="krmk-dash-action kramik-interactive-card">
                                             <CalendarDays size={18} color="var(--blue)" />
                                             <strong style={{ display: 'block', marginTop: 8 }}>New Structured Session</strong>
                                             <small style={{ color: 'var(--muted)', fontWeight: 600 }}>Evidence-backed plan.</small>
                                         </div>
-                                        <div className="krmk-dash-action">
+                                        <div className="krmk-dash-action kramik-interactive-card">
                                             <Check size={18} color="var(--teal-ink)" />
                                             <strong style={{ display: 'block', marginTop: 8 }}>Micro-Observation</strong>
                                             <small style={{ color: 'var(--muted)', fontWeight: 600 }}>Capture live milestones.</small>
                                         </div>
-                                        <div className="krmk-dash-action">
+                                        <div className="krmk-dash-action kramik-interactive-card">
                                             <BarChart3 size={18} color="var(--tomato)" />
                                             <strong style={{ display: 'block', marginTop: 8 }}>Growth Analytics</strong>
                                             <small style={{ color: 'var(--muted)', fontWeight: 600 }}>Cross-session trends.</small>
@@ -472,17 +568,26 @@ export function LandingPage() {
                                                 </small>
                                             </div>
                                         </div>
-                                        <span className="krmk-prog__badge krmk-prog__badge--teal">Ready to Begin</span>
+                                        <span className="krmk-prog__badge krmk-prog__badge--teal inline-flex items-center gap-1.5">
+                                            <span className="kramik-pulse-dot text-emerald-600" aria-hidden="true" />
+                                            Ready to Begin
+                                        </span>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
                 </section>
 
                 {/* SECTION 04 — WHO KRAMIK SERVES */}
                 <section className="krmk-serve-strip" aria-label="Who KRAMIK serves">
-                    <div className="krmk-container krmk-serve-grid">
+                    <motion.div
+                        className="krmk-container krmk-serve-grid"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    >
                         <div className="krmk-serve-item">
                             <Compass size={20} color="var(--tomato-ink)" />
                             <h3 className="krmk-h3" style={{ marginTop: 10 }}>Students</h3>
@@ -511,7 +616,7 @@ export function LandingPage() {
                                 Stay involved, informed and connected with the learner’s progress.
                             </p>
                         </div>
-                    </div>
+                    </motion.div>
                 </section>
 
                 {/* SECTION 05 — THE PROBLEM */}
@@ -840,11 +945,22 @@ export function LandingPage() {
                                                 <span>{faq.q}</span>
                                                 <ChevronDown size={18} style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 180ms ease', flexShrink: 0 }} />
                                             </button>
+                                            <AnimatePresence initial={false}>
                                             {isOpen && (
-                                                <div className="krmk-faq-answer">
-                                                    {faq.a}
-                                                </div>
+                                                <motion.div
+                                                    key="faq-answer"
+                                                    initial={{ opacity: 0, height: 0 }}
+                                                    animate={{ opacity: 1, height: 'auto' }}
+                                                    exit={{ opacity: 0, height: 0 }}
+                                                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                                                    className="overflow-hidden"
+                                                >
+                                                    <div className="krmk-faq-answer">
+                                                        {faq.a}
+                                                    </div>
+                                                </motion.div>
                                             )}
+                                            </AnimatePresence>
                                         </div>
                                     );
                                 })}
@@ -857,18 +973,25 @@ export function LandingPage() {
                 <section className="krmk-closing">
                     <div className="krmk-closing__orb krmk-closing__orb--sun" aria-hidden="true" />
                     <div className="krmk-closing__orb krmk-closing__orb--tom" aria-hidden="true" />
-                    <div className="krmk-container" style={{ position: 'relative', zIndex: 2 }}>
+                    <motion.div
+                        className="krmk-container"
+                        style={{ position: 'relative', zIndex: 2 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.35 }}
+                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    >
                         <span className="krmk-eyebrow krmk-eyebrow--white">A more connected way forward</span>
                         <h2 className="krmk-h2">Every learner has a <em>next step.</em></h2>
                         <p>Help every next step feel more intentional.</p>
                         <button
                             type="button"
-                            className="krmk-btn krmk-btn--tomato"
+                            className="krmk-btn krmk-btn--tomato kramik-sheen-btn"
                             onClick={() => navigate('/login?role=teacher')}
                         >
-                            Explore KRAMIK <span className="arrow" aria-hidden="true">→</span>
+                            <span>Explore KRAMIK</span> <span className="arrow" aria-hidden="true">→</span>
                         </button>
-                    </div>
+                    </motion.div>
                 </section>
             </main>
 

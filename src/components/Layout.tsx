@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
     Activity, BookOpen, ClipboardList, LineChart, LogOut,
     Menu, Search, ShieldCheck, Users, X, CalendarDays, NotebookPen,
@@ -32,20 +33,20 @@ export function Layout() {
         : role === 'school'
             ? [{ label: 'Institution overview', path: '/app', icon: ShieldCheck, exact: true }]
             : [
-                { label: 'Overview', path: '/app', icon: Activity, exact: true },
-                { label: 'Learners', path: '/app/students', icon: Users },
-                { label: 'Interventions', path: '/app/assistant', icon: ClipboardList },
-                { label: 'Sessions', path: '/app/studio', icon: CalendarDays },
-                { label: 'Observations', path: '/app/daily-log', icon: NotebookPen },
-                { label: 'Progress & reports', path: '/app/reports', icon: LineChart },
+                { label: 'Dashboard', path: '/app', icon: Activity, exact: true },
+                { label: 'Session Generator', path: '/app/assistant', icon: ClipboardList },
+                { label: 'Live Studio', path: '/app/studio', icon: CalendarDays },
+                { label: 'Learners & IEPs', path: '/app/students', icon: Users },
+                { label: 'Daily Observations', path: '/app/daily-log', icon: NotebookPen },
+                { label: 'Progress & Reports', path: '/app/reports', icon: LineChart },
                 { label: 'Resources', path: '/app/resources', icon: BookOpen },
             ];
 
-    const routeTitle = location.pathname.startsWith('/app/prepare/') ? 'Session planning'
-        : location.pathname.startsWith('/app/child/') ? 'Learners'
-            : location.pathname.startsWith('/app/log/') ? 'Observations'
+    const routeTitle = location.pathname.startsWith('/app/prepare/') ? 'Session Generator'
+        : location.pathname.startsWith('/app/child/') ? 'Learners & IEPs'
+            : location.pathname.startsWith('/app/log/') ? 'Daily Observations'
                 : location.pathname.startsWith('/app/timeline/') || location.pathname.startsWith('/app/progress/')
-                    ? (role === 'parent' ? (rawRole === 'therapist' ? 'Clinical timeline' : 'Learner timeline') : 'Progress & reports')
+                    ? (role === 'parent' ? (rawRole === 'therapist' ? 'Clinical timeline' : 'Learner timeline') : 'Progress & Reports')
                     : null;
     const activeTitle = routeTitle || links.find((link) => link.exact
         ? location.pathname === link.path || (link.path === '/app' && location.pathname.startsWith('/app/child/'))
@@ -126,19 +127,31 @@ export function Layout() {
                                 ? 'Coordinator Tools'
                                 : 'Educator Tools'}
                 </p>
-                {links.map(({ label, path, icon: Icon, exact }) => (
-                    <NavLink
-                        key={path}
-                        to={path}
-                        end={exact}
-                        onClick={closeMenu}
-                        className="app-nav-link"
-                        aria-label={label}
-                    >
-                        <Icon size={16} strokeWidth={2} aria-hidden="true" />
-                        <span>{label}</span>
-                    </NavLink>
-                ))}
+                {links.map(({ label, path, icon: Icon, exact }) => {
+                    const isActive = exact
+                        ? location.pathname === path || (path === '/app' && location.pathname.startsWith('/app/child/'))
+                        : location.pathname.startsWith(path);
+                    return (
+                        <NavLink
+                            key={path}
+                            to={path}
+                            end={exact}
+                            onClick={closeMenu}
+                            className="app-nav-link app-nav-link--animated"
+                            aria-label={label}
+                        >
+                            {isActive && (
+                                <motion.span
+                                    layoutId="kramik-sidebar-active-pill"
+                                    className="app-nav-pill"
+                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                />
+                            )}
+                            <Icon size={16} strokeWidth={2} aria-hidden="true" />
+                            <span>{label}</span>
+                        </NavLink>
+                    );
+                })}
             </nav>
 
             <div className="app-side-bottom">
@@ -226,25 +239,36 @@ export function Layout() {
                             {userRoleLabel}
                         </span>
                         {role === 'teacher' && (
-                            <button
-                                type="button"
-                                aria-label="Search learners"
-                                onClick={() => navigate('/app/students')}
-                                style={{
-                                    display: 'inline-flex',
-                                    width: '38px',
-                                    height: '38px',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    border: '1.5px solid var(--ink-hairline)',
-                                    borderRadius: '999px',
-                                    background: 'var(--surface-white)',
-                                    color: 'var(--ink)',
-                                    cursor: 'pointer',
-                                }}
-                            >
-                                <Search size={16} strokeWidth={2} />
-                            </button>
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate('/app/assistant')}
+                                    className="action-primary hidden md:inline-flex"
+                                    style={{ minHeight: '38px', padding: '6px 14px', fontSize: '0.84rem' }}
+                                >
+                                    <ClipboardList size={15} strokeWidth={2.2} />
+                                    <span>New session plan</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-label="Search learners"
+                                    onClick={() => navigate('/app/students')}
+                                    style={{
+                                        display: 'inline-flex',
+                                        width: '38px',
+                                        height: '38px',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        border: '1.5px solid var(--ink-hairline)',
+                                        borderRadius: '999px',
+                                        background: 'var(--surface-white)',
+                                        color: 'var(--ink)',
+                                        cursor: 'pointer',
+                                    }}
+                                >
+                                    <Search size={16} strokeWidth={2} />
+                                </button>
+                            </>
                         )}
                         <button
                             type="button"
@@ -259,8 +283,18 @@ export function Layout() {
                     </div>
                 </header>
 
-                <main className="app-main" key={location.pathname}>
-                    <Outlet />
+                <main className="app-main">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={location.pathname}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                            <Outlet />
+                        </motion.div>
+                    </AnimatePresence>
                 </main>
             </div>
         </div>
