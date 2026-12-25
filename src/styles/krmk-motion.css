@@ -137,8 +137,14 @@
   position: absolute;
   inset: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--tomato) 0%, #216C8C 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -10px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(145deg, rgba(66, 160, 196, 0.88) 0%, rgba(28, 102, 134, 0.92) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -3px 0 rgba(13, 41, 68, 0.36),
+    0 10px 22px -10px rgba(0, 0, 0, 0.55);
   z-index: 0;
 }
 
@@ -215,13 +221,393 @@
   z-index: 1;
 }
 
+/* ==========================================================================
+   Premium Animated Frosted Glass Frame (Global Viewport Bezel)
+   ========================================================================== */
+@property --kramik-rim-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.kramik-glass-frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  padding: clamp(6px, 0.7vw, 12px);
+}
+
+/* Soft crystal edge refraction halo around the perimeter */
+.kramik-glass-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: clamp(7px, 0.8vw, 13px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(120, 175, 193, 0.12) 72%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+/* Crisp inner glass bezel with clean optical highlight */
+.kramik-glass-frame__bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(14px, 1.5vw, 24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset -1px 0 0 rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+/* Rotating liquid-light specular rim around the thick glass edge */
+.kramik-glass-frame__rim {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--kramik-rim-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    rgba(221, 170, 94, 0.78) 42deg,
+    rgba(255, 255, 255, 0.92) 72deg,
+    rgba(47, 132, 167, 0.72) 118deg,
+    rgba(255, 255, 255, 0.08) 180deg,
+    rgba(120, 175, 193, 0.56) 248deg,
+    rgba(255, 255, 255, 0.76) 288deg,
+    rgba(221, 170, 94, 0.4) 326deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.78;
+  animation: kramik-rim-spin 11s linear infinite;
+}
+
+/* Subtle diagonal corner lens flares */
+.kramik-glass-frame__glint {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  filter: blur(28px);
+  opacity: 0.34;
+}
+
+.kramik-glass-frame__glint--tl {
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(221, 170, 94, 0.3) 48%, transparent 72%);
+}
+
+.kramik-glass-frame__glint--br {
+  bottom: -120px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(120, 175, 193, 0.85) 0%, rgba(47, 132, 167, 0.25) 50%, transparent 74%);
+}
+
+@keyframes kramik-rim-spin {
+  to {
+    --kramik-rim-angle: 360deg;
+  }
+}
+
+/* Cohesive frosted liquid-glass surfaces for navs & key showcase frames */
+.krmk-nav {
+  background: rgba(245, 239, 229, 0.74) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+  border: 1px solid rgba(255, 252, 246, 0.72) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 12px 32px -18px rgba(21, 59, 94, 0.28) !important;
+}
+
+.app-topbar {
+  background: rgba(255, 252, 246, 0.76) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  border-bottom: 1px solid rgba(21, 59, 94, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 24px -18px rgba(21, 59, 94, 0.18) !important;
+}
+
+.krmk-stagebox,
+.krmk-dash-frame {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 0 0 1px rgba(255, 252, 246, 0.6),
+    0 24px 60px -24px rgba(21, 59, 94, 0.24) !important;
+}
+
+/* ==========================================================================
+   Global Glass-Plated SaaS System — Ambient Refractive Backdrop + Frosted Plates
+   ========================================================================== */
+.kramik-glass-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.kramik-glass-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(95px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.kramik-glass-orb--1 {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(120, 175, 193, 0.52) 0%, rgba(47, 132, 167, 0.14) 55%, transparent 75%);
+  animation: kramik-orb-drift-a 24s ease-in-out infinite alternate;
+}
+
+.kramik-glass-orb--2 {
+  width: 620px;
+  height: 620px;
+  top: 28%;
+  right: -180px;
+  background: radial-gradient(circle, rgba(221, 170, 94, 0.46) 0%, rgba(231, 216, 190, 0.2) 55%, transparent 75%);
+  animation: kramik-orb-drift-b 28s ease-in-out infinite alternate;
+}
+
+.kramik-glass-orb--3 {
+  width: 520px;
+  height: 520px;
+  bottom: -180px;
+  left: 24%;
+  background: radial-gradient(circle, rgba(21, 59, 94, 0.22) 0%, rgba(120, 175, 193, 0.18) 52%, transparent 76%);
+  animation: kramik-orb-drift-a 32s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes kramik-orb-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(42px, 34px, 0) scale(1.06); }
+}
+
+@keyframes kramik-orb-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-46px, -28px, 0) scale(1.08); }
+}
+
+/* Keep app shell & landing page stacked cleanly above ambient aura */
+.krmk-page,
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Clear crystal liquid-glass boxes & animated pills across Landing Page */
+.krmk-finder,
+.krmk-dash-main,
+.krmk-dash-action,
+.krmk-dash-learner,
+.krmk-serve-item,
+.krmk-faq-item,
+.krmk-eyebrow--white,
+.krmk-sunlabel,
+.krmk-tag,
+.krmk-btn--ghost {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.24) 55%,
+    rgba(255, 255, 255, 0.34) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(180%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.04) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.24),
+    0 14px 34px -20px rgba(21, 59, 94, 0.16) !important;
+}
+
+.krmk-dash-bar {
+  background: rgba(255, 255, 255, 0.32) !important;
+  backdrop-filter: blur(20px) saturate(170%) brightness(1.03) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) brightness(1.03) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.krmk-dash-action:hover,
+.krmk-serve-item:hover,
+.krmk-faq-item:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.36) 60%,
+    rgba(255, 255, 255, 0.46) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 24px rgba(255, 255, 255, 0.32),
+    0 20px 40px -22px rgba(21, 59, 94, 0.2) !important;
+}
+
+/* Clear crystal pills over hero photography */
+.krmk-eyebrow--hero {
+  background: rgba(255, 255, 255, 0.42) !important;
+  backdrop-filter: blur(18px) saturate(180%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.06) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 10px 24px -14px rgba(21, 59, 94, 0.2) !important;
+}
+
+/* Crystal glass frame for Hero stage & Dashboard showcase */
+.krmk-stagebox,
+.krmk-dash-frame {
+  border: 1.5px solid rgba(255, 255, 255, 0.74) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+    0 24px 56px -26px rgba(21, 59, 94, 0.22) !important;
+}
+
+/* Smoked ocean-glass sidebar for authenticated portal */
+.app-sidebar {
+  background:
+    linear-gradient(
+      175deg,
+      rgba(21, 59, 94, 0.88) 0%,
+      rgba(13, 41, 68, 0.92) 100%
+    ) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1), 8px 0 32px -24px rgba(13, 41, 68, 0.38) !important;
+}
+
+/* Clear crystal boxes & controls inside the authenticated workspace */
+.app-main .surface,
+.app-main .metric-card,
+.app-main .rounded-2xl.bg-\[var\(--surface-white\)\],
+.app-main .rounded-2xl.bg-\[var\(--color-surface\)\],
+.action-secondary,
+.login-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.28) 58%,
+    rgba(255, 255, 255, 0.38) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(175%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) brightness(1.04) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.74) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 0 18px rgba(255, 255, 255, 0.22),
+    0 14px 34px -22px rgba(21, 59, 94, 0.16) !important;
+}
+
+.action-secondary:hover {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* Sleek SaaS glass icon badge */
+.kramik-saas-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 14px -8px rgba(21, 59, 94, 0.22);
+  flex-shrink: 0;
+}
+
+.kramik-saas-icon--blue {
+  color: var(--blue);
+  background: linear-gradient(145deg, rgba(21, 59, 94, 0.1) 0%, rgba(255, 255, 255, 0.58) 100%);
+}
+
+.kramik-saas-icon--teal {
+  color: var(--teal-ink);
+  background: linear-gradient(145deg, rgba(47, 132, 167, 0.12) 0%, rgba(255, 255, 255, 0.58) 100%);
+}
+
+.kramik-saas-icon--amber {
+  color: var(--sunflower-ink);
+  background: linear-gradient(145deg, rgba(221, 170, 94, 0.18) 0%, rgba(255, 255, 255, 0.58) 100%);
+}
+
+.kramik-saas-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Deep ocean smoked-glass command panels — luminous & clean */
+.kramik-command-surface {
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 24px rgba(255, 255, 255, 0.08),
+    0 22px 48px -22px rgba(13, 41, 68, 0.42) !important;
+}
+
+/* Hide decorative chrome when printing worksheets or session blueprints */
+@media print {
+  .kramik-glass-frame,
+  .kramik-glass-backdrop,
+  .kramik-scroll-rail {
+    display: none !important;
+  }
+}
+
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   .kramik-command-surface,
   .kramik-pulse-dot::before,
   .kramik-float-0,
   .kramik-float-1,
-  .kramik-float-2 {
+  .kramik-float-2,
+  .kramik-glass-frame__rim,
+  .kramik-glass-orb {
     animation: none !important;
   }
   .kramik-sheen-btn::after,

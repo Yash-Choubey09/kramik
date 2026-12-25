@@ -167,6 +167,27 @@ export function SessionPlanPage() {
     const [error, setError] = useState<string | null>(null);
     const [simulation, setSimulation] = useState<{ trialsCount: number; independentRate: number; avgLatency: number } | null>(null);
 
+    // Sync state cleanly whenever navigating to a different learner or preset query
+    useEffect(() => {
+        const nextGoalId = (initialGoalId && child?.goals.some((g) => g.id === initialGoalId)
+            ? initialGoalId
+            : child?.goals[0]?.id) || '';
+        setSelectedGoalId(nextGoalId);
+        setMethodology(validMethodology);
+        setTargetTrials(validTrials);
+        setBlueprint(null);
+        setSimulation(null);
+        setError(null);
+        setCheckedSteps({});
+    }, [childId, initialGoalId, validMethodology, validTrials, child]);
+
+    // Update expectant pause default when switching goals
+    useEffect(() => {
+        if (!baselineTelemetry) return;
+        const mean = baselineTelemetry.latencyMetrics?.mean ?? 3;
+        setWaitTimeSeconds(Math.max(2, Math.min(8, Math.round(mean + 1))));
+    }, [selectedGoalId, baselineTelemetry]);
+
     useEffect(() => {
         setCheckedHabits((prev) => {
             const validPrev = prev.filter((item) => habitChoices.includes(item));

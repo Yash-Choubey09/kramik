@@ -70,6 +70,18 @@ export default function App() {
             <AuthProvider>
                 <BrowserRouter>
                 <PageMeta />
+                <div className="kramik-glass-backdrop" aria-hidden="true">
+                    <span className="kramik-glass-orb kramik-glass-orb--1" />
+                    <span className="kramik-glass-orb kramik-glass-orb--2" />
+                    <span className="kramik-glass-orb kramik-glass-orb--3" />
+                </div>
+                <div className="kramik-glass-frame" aria-hidden="true">
+                    <div className="kramik-glass-frame__bezel">
+                        <span className="kramik-glass-frame__rim" />
+                        <span className="kramik-glass-frame__glint kramik-glass-frame__glint--tl" />
+                        <span className="kramik-glass-frame__glint kramik-glass-frame__glint--br" />
+                    </div>
+                </div>
                 <Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Opening KRAMIK…</div>}>
                   <Routes>
                     {/* Public */}

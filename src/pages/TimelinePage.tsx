@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ChevronLeft, CalendarClock, Trophy, Activity, Gauge, Clock3 } from 'lucide-react';
+import { ChevronLeft, CalendarClock, Trophy, Activity, Gauge, Clock3, CheckCircle2, CircleDot } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
 import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
-import { KramikMilestoneIcon } from '@/components/KramikGlyphs';
 
 export function TimelinePage() {
     const { childId } = useParams();
@@ -106,7 +105,9 @@ export function TimelinePage() {
                             >
                                 {/* Icon */}
                                 <div className="flex items-center justify-center w-10 h-10 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                                    <KramikMilestoneIcon completed={Array.isArray(session.outcomes) && session.outcomes.length > 0} size={20} />
+                                    {Array.isArray(session.outcomes) && session.outcomes.length > 0
+                                        ? <CheckCircle2 size={18} strokeWidth={2.2} className="text-[var(--teal-ink)]" aria-hidden="true" />
+                                        : <CircleDot size={18} strokeWidth={2.2} className="text-[var(--blue)]" aria-hidden="true" />}
                                 </div>
 
                                 {/* Card */}

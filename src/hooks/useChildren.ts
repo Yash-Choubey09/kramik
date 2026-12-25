@@ -24,9 +24,14 @@ export function useChildren() {
 
     const children = storedChildren.filter((child) => {
         if (!role || !schoolId) return true;
-        const engineStudent = engine.storage.db.students.find((student) =>
-            student.id === child.id || student.fullName.toLowerCase().startsWith(child.name.toLowerCase())
-        );
+        const normalizedName = child.name.trim().toLowerCase();
+        const engineStudent = engine.storage.db.students.find((student) => student.id === child.id)
+            || (normalizedName
+                ? engine.storage.db.students.find((student) => {
+                    const engName = student.fullName.trim().toLowerCase();
+                    return engName === normalizedName || engName.split(/\s+/)[0] === normalizedName;
+                })
+                : undefined);
         return Boolean(engineStudent && accessibleIds.includes(engineStudent.id));
     });
 

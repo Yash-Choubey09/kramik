@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, Check, FileText, Smile, TrendingUp, CircleDot, HandHeart } from 'lucide-react';
@@ -14,12 +14,29 @@ export function PostSessionPage() {
 
     const [note, setNote] = useState('');
     const [rating, setRating] = useState<'joyful' | 'growth' | 'neutral' | 'struggle' | null>(null);
-
     const [parentReport, setParentReport] = useState('');
-
     const [isSaved, setIsSaved] = useState(false);
+    const redirectTimerRef = useRef<number | null>(null);
 
-    if (!child) return null;
+    useEffect(() => () => {
+        if (redirectTimerRef.current !== null) {
+            window.clearTimeout(redirectTimerRef.current);
+        }
+    }, []);
+
+    if (!child) {
+        return (
+            <div className="py-16 text-center space-y-3">
+                <h1 className="font-headline text-2xl font-bold text-[var(--ink)]">Learner not found</h1>
+                <p className="text-sm text-[var(--muted)]">Select a learner from your caseload to log an observation.</p>
+                <button type="button" onClick={() => navigate('/app')} className="action-primary">
+                    Back to Dashboard
+                </button>
+            </div>
+        );
+    }
+
+    const canSave = Boolean(rating || note.trim());
 
     const handleGenerateReport = () => {
         if (!note.trim()) return;
@@ -28,34 +45,35 @@ export function PostSessionPage() {
     };
 
     const handleSave = () => {
-        saveNote(child.id, `${rating ? `[${rating}] ` : ''}${note}`);
+        if (!canSave) return;
+        saveNote(child.id, `${rating ? `[${rating}] ` : ''}${note.trim()}`);
         setIsSaved(true);
 
-        // Play dopamine exit transition
-        setTimeout(() => {
+        redirectTimerRef.current = window.setTimeout(() => {
             navigate(`/app/timeline/${child.id}`);
-        }, 2500);
+        }, 1600);
     };
 
     if (isSaved) {
         return (
             <motion.div
-                initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-                className="min-h-screen flex flex-col items-center justify-center bg-[var(--color-bg-base)] text-[var(--color-success)]"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="py-24 flex flex-col items-center justify-center text-[var(--color-success)]"
             >
-                <div className="w-16 h-16 rounded-full bg-[var(--color-success)] bg-opacity-20 flex items-center justify-center mb-6">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-6">
                     <Check size={32} strokeWidth={3} />
                 </div>
                 <h1 className="font-headline text-2xl font-semibold mb-2 text-[var(--color-text)]">
-                    Today's observation is saved
+                    Today’s observation is saved
                 </h1>
-                <p className="text-[var(--color-text-muted)] text-sm">Amazing work today.</p>
+                <p className="text-[var(--color-text-muted)] text-sm">Opening {child.name}’s timeline…</p>
             </motion.div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text)] flex flex-col font-sans px-6 pb-24">
+        <div className="pb-28 px-2 sm:px-6">
             {/* ── Top Bar ── */}
             <div className="flex items-center gap-3 py-6">
                 <button
@@ -113,8 +131,9 @@ export function PostSessionPage() {
                     {note.length > 5 && !parentReport && (
                         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                             <button
+                                type="button"
                                 onClick={handleGenerateReport}
-                                className="w-full bg-[var(--color-primary)] bg-opacity-10 text-[var(--color-primary)] py-3 px-6 rounded-full font-medium text-sm flex items-center justify-center gap-2 hover:bg-opacity-20 transition-colors border border-[var(--color-primary)] border-opacity-20"
+                                className="w-full bg-[var(--blue)]/10 text-[var(--blue)] py-3 px-6 rounded-full font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[var(--blue)]/15 transition-colors border border-[var(--blue)]/25 cursor-pointer"
                             >
                                 <FileText size={16} /> Draft family update
                             </button>
@@ -134,13 +153,14 @@ export function PostSessionPage() {
 
             {/* Floating Action */}
             <AnimatePresence>
-                {rating && (
-                <motion.div initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} className="session-save-bar">
+                {canSave && (
+                <motion.div initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} className="session-save-bar">
                         <button
+                            type="button"
                             onClick={handleSave}
-                            className="w-full max-w-md pointer-events-auto bg-[var(--color-text)] text-white py-4 px-6 rounded-full shadow-[var(--shadow-md)] font-semibold text-base flex items-center justify-center gap-2"
+                            className="w-full max-w-md pointer-events-auto bg-[var(--blue)] text-[var(--cream)] py-4 px-6 rounded-full shadow-lg font-bold text-base flex items-center justify-center gap-2 cursor-pointer"
                         >
-                            Save Progress
+                            Save Observation
                         </button>
                     </motion.div>
                 )}

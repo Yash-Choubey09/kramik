@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
     Activity, ArrowRight, ArrowUpRight, BarChart3, CalendarDays, Check,
-    ChevronDown, CircleDot, Compass, Eye, FileText, HeartHandshake,
-    Home, Linkedin, Mail, Phone, PlayCircle, Users,
+    ChevronDown, CircleDot, Compass, FileText, GraduationCap, HeartHandshake,
+    Home, Layers, Linkedin, Mail, NotebookPen, Phone, PlayCircle, ShieldCheck,
+    Stethoscope, Target, TrendingUp, UserCheck, Users,
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -403,9 +404,18 @@ export function LandingPage() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
                             >
-                                <span className="krmk-tag krmk-tag--0 kramik-float-0">Individualized IEP Planning</span>
-                                <span className="krmk-tag krmk-tag--1 kramik-float-1">Progress Tracking</span>
-                                <span className="krmk-tag krmk-tag--2 kramik-float-2">Care Coordination</span>
+                                <span className="krmk-tag krmk-tag--0 kramik-float-0 inline-flex items-center gap-2">
+                                    <Target size={14} strokeWidth={2.2} aria-hidden="true" />
+                                    Individualized IEP Planning
+                                </span>
+                                <span className="krmk-tag krmk-tag--1 kramik-float-1 inline-flex items-center gap-2">
+                                    <TrendingUp size={14} strokeWidth={2.2} aria-hidden="true" />
+                                    Progress Tracking
+                                </span>
+                                <span className="krmk-tag krmk-tag--2 kramik-float-2 inline-flex items-center gap-2">
+                                    <Users size={14} strokeWidth={2.2} aria-hidden="true" />
+                                    Care Coordination
+                                </span>
                             </motion.div>
                         </div>
                     </div>
@@ -589,29 +599,37 @@ export function LandingPage() {
                         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                     >
                         <div className="krmk-serve-item">
-                            <Compass size={20} color="var(--tomato-ink)" />
-                            <h3 className="krmk-h3" style={{ marginTop: 10 }}>Students</h3>
+                            <span className="kramik-saas-icon kramik-saas-icon--amber" aria-hidden="true">
+                                <GraduationCap size={18} strokeWidth={2.1} />
+                            </span>
+                            <h3 className="krmk-h3" style={{ marginTop: 12 }}>Students</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Individualized support that respects every learner’s developmental journey.
                             </p>
                         </div>
                         <div className="krmk-serve-item">
-                            <Compass size={20} color="var(--blue)" />
-                            <h3 className="krmk-h3" style={{ marginTop: 10 }}>Educators</h3>
+                            <span className="kramik-saas-icon kramik-saas-icon--blue" aria-hidden="true">
+                                <Compass size={18} strokeWidth={2.1} />
+                            </span>
+                            <h3 className="krmk-h3" style={{ marginTop: 12 }}>Educators</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Practical planning, structured interventions, and meaningful progress tracking.
                             </p>
                         </div>
                         <div className="krmk-serve-item">
-                            <Eye size={20} color="var(--teal-ink)" />
-                            <h3 className="krmk-h3" style={{ marginTop: 10 }}>Therapists</h3>
+                            <span className="kramik-saas-icon kramik-saas-icon--teal" aria-hidden="true">
+                                <Stethoscope size={18} strokeWidth={2.1} />
+                            </span>
+                            <h3 className="krmk-h3" style={{ marginTop: 12 }}>Therapists</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Aligned, data-informed care across allied specialists.
                             </p>
                         </div>
                         <div className="krmk-serve-item">
-                            <HeartHandshake size={20} color="var(--tomato)" />
-                            <h3 className="krmk-h3" style={{ marginTop: 10 }}>Families</h3>
+                            <span className="kramik-saas-icon kramik-saas-icon--teal" aria-hidden="true">
+                                <HeartHandshake size={18} strokeWidth={2.1} />
+                            </span>
+                            <h3 className="krmk-h3" style={{ marginTop: 12 }}>Families</h3>
                             <p className="krmk-prog__desc" style={{ marginTop: 6 }}>
                                 Stay involved, informed and connected with the learner’s progress.
                             </p>
@@ -638,19 +656,27 @@ export function LandingPage() {
 
                         <div className="krmk-fragment-grid" aria-label="Disconnected records lead to lost context">
                             <div className="krmk-fragment-card">
-                                <span className="krmk-prog__badge krmk-prog__badge--blue">Learner profiles</span>
+                                <span className="krmk-prog__badge krmk-prog__badge--blue inline-flex items-center gap-1.5">
+                                    <UserCheck size={13} strokeWidth={2.2} aria-hidden="true" /> Learner profiles
+                                </span>
                                 <p className="krmk-prog__desc" style={{ marginTop: 10 }}>Needs, strengths, and sensory context kept apart.</p>
                             </div>
                             <div className="krmk-fragment-card">
-                                <span className="krmk-prog__badge krmk-prog__badge--tomato">Session notes</span>
+                                <span className="krmk-prog__badge krmk-prog__badge--tomato inline-flex items-center gap-1.5">
+                                    <NotebookPen size={13} strokeWidth={2.2} aria-hidden="true" /> Session notes
+                                </span>
                                 <p className="krmk-prog__desc" style={{ marginTop: 10 }}>What happened today stays in isolated notebooks.</p>
                             </div>
                             <div className="krmk-fragment-card">
-                                <span className="krmk-prog__badge krmk-prog__badge--teal">Developmental goals</span>
+                                <span className="krmk-prog__badge krmk-prog__badge--teal inline-flex items-center gap-1.5">
+                                    <Target size={13} strokeWidth={2.2} aria-hidden="true" /> Developmental goals
+                                </span>
                                 <p className="krmk-prog__desc" style={{ marginTop: 10 }}>IEP targets separated from daily room practice.</p>
                             </div>
                             <div className="krmk-fragment-card">
-                                <span className="krmk-prog__badge krmk-prog__badge--blue">Progress records</span>
+                                <span className="krmk-prog__badge krmk-prog__badge--blue inline-flex items-center gap-1.5">
+                                    <BarChart3 size={13} strokeWidth={2.2} aria-hidden="true" /> Progress records
+                                </span>
                                 <p className="krmk-prog__desc" style={{ marginTop: 10 }}>Context gets lost between sessions and specialists.</p>
                             </div>
                         </div>
@@ -703,9 +729,15 @@ export function LandingPage() {
                         </div>
 
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22 }}>
-                            <span className="krmk-eyebrow">ONE LEARNER RECORD</span>
-                            <span className="krmk-eyebrow">CONTEXT THAT CARRIES FORWARD</span>
-                            <span className="krmk-eyebrow">EDUCATOR-LED DECISIONS</span>
+                            <span className="krmk-eyebrow inline-flex items-center gap-1.5">
+                                <Layers size={13} strokeWidth={2.2} aria-hidden="true" /> ONE LEARNER RECORD
+                            </span>
+                            <span className="krmk-eyebrow inline-flex items-center gap-1.5">
+                                <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" /> CONTEXT THAT CARRIES FORWARD
+                            </span>
+                            <span className="krmk-eyebrow inline-flex items-center gap-1.5">
+                                <ShieldCheck size={13} strokeWidth={2.2} aria-hidden="true" /> EDUCATOR-LED DECISIONS
+                            </span>
                         </div>
                     </div>
                 </section>

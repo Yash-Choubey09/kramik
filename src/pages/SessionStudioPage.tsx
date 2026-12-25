@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Activity, ArrowLeft, CheckCircle2, ClipboardList, Clock3, Gauge, Lightbulb, LockKeyhole, Mic2, MousePointer2, Hand, Save, Star } from 'lucide-react';
+import { Activity, ArrowLeft, CheckCircle2, ClipboardList, Clock3, Gauge, Lightbulb, LockKeyhole, Mic2, MousePointer2, Hand, Save, Star, Undo2 } from 'lucide-react';
 import { useChildren } from '@/hooks/useChildren';
 import { useAuth } from '@/context/AuthContext';
 import { getEngineChildId, getEngineGoalId, getKramikEngine } from '@/lib/kramikEngine';
@@ -30,6 +30,19 @@ export function SessionStudioPage() {
     const [trials, setTrials] = useState<Trial[]>([]);
     const [latency, setLatency] = useState('3');
     const [saved, setSaved] = useState(false);
+
+    // Sync selection whenever URL query params change
+    useEffect(() => {
+        if (!initialChildId) return;
+        const targetChild = children.find((c) => c.id === initialChildId);
+        if (!targetChild) return;
+        const targetGoal = (initialGoalId && targetChild.goals.find((g) => g.id === initialGoalId)) || targetChild.goals[0];
+        setSelectedChildId(targetChild.id);
+        setSelectedGoalId(targetGoal?.id || '');
+        setTrials([]);
+        setSaved(false);
+    }, [initialChildId, initialGoalId, children]);
+
     const child = children.find((item) => item.id === selectedChildId) || children[0];
     const goal = child?.goals.find((g) => g.id === selectedGoalId) || child?.goals[0];
     const engineChildId = child ? getEngineChildId(child.id) : null;
@@ -115,7 +128,7 @@ export function SessionStudioPage() {
                         <div className="mt-5 pt-4 border-t border-white/15 flex gap-2 text-xs text-[var(--cream-muted)]"><Lightbulb size={15} className="text-[var(--sunflower)] shrink-0" /> {live.liveRecommendation}</div>
                     </div>
 
-                    {trials.length > 0 && <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5"><div className="flex items-center justify-between mb-3"><h3 className="font-bold text-sm">Recorded trial stream</h3><button onClick={() => setTrials([])} className="text-xs text-[var(--color-danger)] hover:underline">Clear</button></div><div className="flex flex-wrap gap-2">{trials.map((trial) => <span key={trial.trialNum} className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text)]">#{trial.trialNum} {trial.promptLevel} · {trial.latencySeconds}s</span>)}</div></div>}
+                    {trials.length > 0 && <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5"><div className="flex items-center justify-between gap-3 mb-3"><h3 className="font-bold text-sm">Recorded trial stream</h3><div className="flex items-center gap-3"><button type="button" onClick={() => { setTrials((curr) => curr.slice(0, -1)); setSaved(false); }} className="text-xs font-semibold text-[var(--color-primary)] hover:underline inline-flex items-center gap-1 cursor-pointer"><Undo2 size={13} /> Undo last</button><button type="button" onClick={() => { setTrials([]); setSaved(false); }} className="text-xs text-[var(--color-danger)] hover:underline cursor-pointer">Clear</button></div></div><div className="flex flex-wrap gap-2">{trials.map((trial) => <span key={trial.trialNum} className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text)]">#{trial.trialNum} {trial.promptLevel} · {trial.latencySeconds}s</span>)}</div></div>}
                 </div>
                 <aside className="space-y-5">
                     <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-sm"><div className="flex items-center gap-2 text-[var(--color-primary)] mb-4"><Gauge size={17} /><span className="text-[10px] font-mono font-bold uppercase tracking-wider">Baseline guidance</span></div><h3 className="font-bold text-[var(--color-text)]">Least-to-most protocol</h3><p className="text-xs leading-relaxed text-[var(--color-text-muted)] mt-2">Offer an independent opportunity first. Increase support only when the learner needs it, then record the lowest prompt that enabled the response.</p><div className="mt-4 flex items-center gap-2 text-xs text-[var(--color-text-muted)]"><LockKeyhole size={14} className="text-[var(--color-success)]" /> Access is scoped to this learner</div></div>

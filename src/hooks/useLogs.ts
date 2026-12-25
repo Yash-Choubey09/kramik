@@ -34,7 +34,7 @@ export function useLogs() {
             const sessionId = `obs_${engStudentId}_${engGoalId}_${todayStr}`;
             const existing = engine.storage.db.sessions.find((s) => s.id === sessionId);
             const outcome = {
-                trialNumber: existing?.outcomes ? existing.outcomes.length + 1 : 1,
+                trialNum: existing?.outcomes ? existing.outcomes.length + 1 : 1,
                 promptLevel: ratingToPromptLevel(rating),
                 response: rating === 'not_yet' ? 'Needs Support' : 'Success',
                 latencySeconds: rating === 'achieved' ? 2.1 : rating === 'emerging' ? 3.8 : 5.4,
@@ -97,6 +97,23 @@ export function useLogs() {
     }, [setLogs, syncObservationToEngine]);
 
     const saveNote = useCallback((childId: string, note: string) => {
+        try {
+            const engine = getKramikEngine();
+            const engStudentId = getEngineChildId(childId);
+            if (engStudentId && note.trim()) {
+                const todayStr = new Date().toISOString().slice(0, 10);
+                const latestSession = [...engine.storage.db.sessions]
+                    .reverse()
+                    .find((s) => s.studentId === engStudentId && String(s.date || '').slice(0, 10) === todayStr);
+                if (latestSession) {
+                    latestSession.educatorObservation = note.trim();
+                    engine.storage.save();
+                }
+            }
+        } catch {
+            // Engine unavailable; localStorage still persists
+        }
+
         setLogs((prev) => {
             const todayStr = new Date().toISOString().slice(0, 10);
             const existingIndex = prev.findIndex(

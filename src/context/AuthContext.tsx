@@ -112,8 +112,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const email = `admin.${Date.now()}@kramik.local`;
         const result = registerInstitution(name, email, adminPassword);
         if (!result.success) throw new Error(result.error || 'Unable to register school.');
-        return { schoolId: schoolId || '', name, adminPassword };
-    }, [registerInstitution, schoolId]);
+        const newSession = getKramikEngine().Auth.getSession();
+        return { schoolId: newSession?.institutionId || '', name, adminPassword };
+    }, [registerInstitution]);
 
     const registerTeacher = useCallback((institutionId: string, name: string, password: string, educatorRole = 'class_teacher'): Teacher => {
         const email = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@${institutionId}.kramik.local`;

@@ -273,8 +273,8 @@ export function ResourceStudioPage() {
                                 </div>
                             </div>
 
-                            <div className="border-l border-[var(--color-border)] pl-6 flex items-center justify-end">
-                                <button onClick={() => window.print()} className="action-primary">
+                            <div className="md:border-l md:border-[var(--color-border)] md:pl-6 flex items-center justify-end w-full md:w-auto">
+                                <button type="button" onClick={() => window.print()} className="action-primary">
                                     <Printer size={17} /> Print template
                                 </button>
                             </div>
