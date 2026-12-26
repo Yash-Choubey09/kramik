@@ -1,9 +1,83 @@
 /* ==========================================================================
-   KRAMIK Motion & Visual Polish Layer
-   GPU-friendly transform/opacity/background choreography with reduced-motion safety.
+   KRAMIK Advanced CSS Polish & Motion System
+   Preserves the Ocean Blue × Sand editorial world & Bricolage/Nunito voice.
+   Adds optical glass layering, concentric depth, typographic refinement,
+   tactile paper grain, contrast-safe hero chrome, and silky GPU motion.
    ========================================================================== */
 
-/* Top viewport scroll progress indicator */
+/* --------------------------------------------------------------------------
+   01. Optical Typography, Numerals & Browser Surface Craft
+   -------------------------------------------------------------------------- */
+h1, h2, h3,
+.krmk-h1,
+.krmk-h2,
+.krmk-h3 {
+  text-wrap: balance;
+}
+
+.krmk-lead,
+.krmk-prog__desc,
+.krmk-faq-answer,
+.page-heading p {
+  text-wrap: pretty;
+}
+
+.krmk-stat__num,
+.metric-value,
+.krmk-day__clock,
+.home-evidence-rate strong,
+td,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.krmk-page,
+.app-shell {
+  position: relative;
+  z-index: 1;
+  caret-color: var(--tomato);
+}
+
+/* Subtle warm editorial paper grain across the sand canvas */
+.krmk-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Refined selection & scrollbar */
+::selection {
+  background: rgba(221, 170, 94, 0.42);
+  color: var(--blue-ink);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 59, 94, 0.22);
+  border-radius: 999px;
+  border: 2px solid var(--cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 132, 167, 0.48);
+}
+
+/* --------------------------------------------------------------------------
+   02. Top Scroll Progress Rail
+   -------------------------------------------------------------------------- */
 .kramik-scroll-rail {
   position: fixed;
   top: 0;
@@ -12,29 +86,397 @@
   height: 3px;
   transform-origin: 0% 50%;
   background: linear-gradient(90deg, var(--blue) 0%, var(--tomato) 52%, var(--sunflower) 100%);
+  box-shadow: 0 1px 8px rgba(47, 132, 167, 0.28);
   z-index: 150;
   pointer-events: none;
 }
 
-/* Deep Ocean Blue command card with subtle drifting luminance */
-.kramik-command-surface {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(620px 260px at 88% -10%, rgba(221, 170, 94, 0.24), transparent 62%),
-    radial-gradient(520px 280px at 10% 110%, rgba(47, 132, 167, 0.34), transparent 60%),
-    var(--blue);
-  background-size: 120% 120%;
-  animation: kramik-ambient-drift 16s ease-in-out infinite alternate;
+/* --------------------------------------------------------------------------
+   03. Global Viewport Frosted Glass Bezel (Refined & Concentric)
+   -------------------------------------------------------------------------- */
+@property --kramik-rim-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
-@keyframes kramik-ambient-drift {
-  0% {
-    background-position: 0% 0%;
+.kramik-glass-frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  padding: clamp(5px, 0.6vw, 10px);
+}
+
+.kramik-glass-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: clamp(6px, 0.7vw, 11px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(120, 175, 193, 0.14) 72%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  backdrop-filter: blur(10px) saturate(145%);
+  -webkit-backdrop-filter: blur(10px) saturate(145%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.22);
+}
+
+.kramik-glass-frame__bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(14px, 1.4vw, 22px);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.34),
+    inset 1px 0 0 rgba(255, 255, 255, 0.52),
+    inset -1px 0 0 rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+
+.kramik-glass-frame__rim {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--kramik-rim-angle),
+    rgba(255, 255, 255, 0.05) 0deg,
+    rgba(221, 170, 94, 0.72) 42deg,
+    rgba(255, 255, 255, 0.92) 72deg,
+    rgba(47, 132, 167, 0.68) 122deg,
+    rgba(255, 255, 255, 0.06) 184deg,
+    rgba(120, 175, 193, 0.52) 252deg,
+    rgba(255, 255, 255, 0.72) 292deg,
+    rgba(221, 170, 94, 0.36) 330deg,
+    rgba(255, 255, 255, 0.05) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  animation: kramik-rim-spin 12s linear infinite;
+}
+
+.kramik-glass-frame__glint {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  filter: blur(30px);
+  opacity: 0.28;
+}
+
+.kramik-glass-frame__glint--tl {
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(221, 170, 94, 0.28) 48%, transparent 72%);
+}
+
+.kramik-glass-frame__glint--br {
+  bottom: -120px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(120, 175, 193, 0.85) 0%, rgba(47, 132, 167, 0.22) 50%, transparent 74%);
+}
+
+@keyframes kramik-rim-spin {
+  to {
+    --kramik-rim-angle: 360deg;
   }
-  100% {
-    background-position: 100% 100%;
-  }
+}
+
+/* --------------------------------------------------------------------------
+   04. Ambient Refractive Aura Backdrop
+   -------------------------------------------------------------------------- */
+.kramik-glass-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.kramik-glass-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(105px);
+  opacity: 0.36;
+  will-change: transform;
+}
+
+.kramik-glass-orb--1 {
+  width: 580px;
+  height: 580px;
+  top: -180px;
+  left: -130px;
+  background: radial-gradient(circle, rgba(120, 175, 193, 0.5) 0%, rgba(47, 132, 167, 0.14) 55%, transparent 75%);
+  animation: kramik-orb-drift-a 26s ease-in-out infinite alternate;
+}
+
+.kramik-glass-orb--2 {
+  width: 640px;
+  height: 640px;
+  top: 26%;
+  right: -190px;
+  background: radial-gradient(circle, rgba(221, 170, 94, 0.44) 0%, rgba(231, 216, 190, 0.2) 55%, transparent 75%);
+  animation: kramik-orb-drift-b 30s ease-in-out infinite alternate;
+}
+
+.kramik-glass-orb--3 {
+  width: 540px;
+  height: 540px;
+  bottom: -190px;
+  left: 22%;
+  background: radial-gradient(circle, rgba(21, 59, 94, 0.2) 0%, rgba(120, 175, 193, 0.16) 52%, transparent 76%);
+  animation: kramik-orb-drift-a 34s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes kramik-orb-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(42px, 34px, 0) scale(1.06); }
+}
+
+@keyframes kramik-orb-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-46px, -28px, 0) scale(1.08); }
+}
+
+/* --------------------------------------------------------------------------
+   05. Sticky Floating Pill Nav & Mobile Burger
+   -------------------------------------------------------------------------- */
+.krmk-nav {
+  background: rgba(255, 252, 246, 0.78);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 6px rgba(21, 59, 94, 0.04),
+    0 14px 36px -18px rgba(21, 59, 94, 0.24);
+  transition: box-shadow 260ms var(--ease-out), background-color 260ms ease;
+}
+
+.krmk-nav__links a {
+  position: relative;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.krmk-nav__links a:hover {
+  background: rgba(231, 216, 190, 0.56);
+  color: var(--blue-ink);
+}
+
+.krmk-burger {
+  background: rgba(231, 216, 190, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 16px -10px rgba(21, 59, 94, 0.28);
+  transition: transform 180ms var(--ease-bounce), background-color 180ms ease;
+}
+
+.krmk-burger:hover {
+  background: var(--beech);
+  transform: scale(1.05);
+}
+
+.krmk-burger:active {
+  transform: scale(0.96);
+}
+
+/* --------------------------------------------------------------------------
+   06. Hero Stagebox — Optical Contrast, Layered Scrim & Sharp Pills
+   -------------------------------------------------------------------------- */
+.krmk-stagebox {
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(21, 59, 94, 0.08),
+    0 6px 16px -8px rgba(21, 59, 94, 0.08),
+    0 28px 64px -26px rgba(21, 59, 94, 0.28);
+}
+
+/* Multi-layered editorial vignette so the display headline sings */
+.krmk-stagebox__scrim {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(255, 252, 246, 0.56) 0%, rgba(245, 239, 229, 0.22) 52%, transparent 82%),
+    linear-gradient(
+      180deg,
+      rgba(21, 59, 94, 0.14) 0%,
+      rgba(245, 239, 229, 0.08) 38%,
+      rgba(245, 239, 229, 0.06) 66%,
+      rgba(13, 41, 68, 0.34) 100%
+    );
+}
+
+.krmk-stagebox__content {
+  padding: clamp(22px, 3.4vw, 44px) clamp(20px, 4vw, 56px);
+}
+
+.krmk-hero__title {
+  font-size: clamp(2.55rem, 1.35rem + 4.8vw, 5.45rem);
+  line-height: 0.94;
+  letter-spacing: -0.042em;
+  color: var(--blue-ink);
+  text-shadow:
+    0 1px 0 rgba(255, 252, 246, 0.72),
+    0 12px 32px rgba(255, 252, 246, 0.5);
+  max-width: 14ch;
+}
+
+.krmk-hero__title em {
+  color: var(--sunflower-ink);
+  text-shadow: 0 1px 0 rgba(255, 252, 246, 0.7);
+}
+
+/* Crisp frosted pearl pills for eyebrow & educator badge */
+.krmk-eyebrow--hero,
+.krmk-sunlabel {
+  background: rgba(255, 252, 246, 0.86);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 8px 22px -12px rgba(13, 41, 68, 0.28);
+  color: var(--blue-ink);
+  letter-spacing: 0.085em;
+}
+
+.krmk-sunlabel__dot {
+  box-shadow: 0 0 0 3px rgba(221, 170, 94, 0.28);
+}
+
+/* High-contrast smoked glass highlight pills over warm wooden shelves */
+.krmk-tags {
+  gap: 12px;
+  justify-content: center;
+  align-self: center;
+}
+
+.krmk-tag {
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #fffcf6;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 26px -14px rgba(13, 41, 68, 0.45);
+  transition: transform 240ms var(--ease-bounce), box-shadow 240ms var(--ease-out);
+}
+
+.krmk-tag--0 {
+  background: rgba(21, 59, 94, 0.86);
+}
+
+.krmk-tag--1 {
+  background: rgba(40, 103, 131, 0.88);
+}
+
+.krmk-tag--2 {
+  background: rgba(169, 104, 44, 0.88);
+}
+
+.krmk-tag:hover {
+  transform: translateY(-3px) rotate(0deg) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 18px 34px -16px rgba(13, 41, 68, 0.55);
+}
+
+/* Gentle organic float for hero pills */
+.krmk-float-0 {
+  animation: kramik-bob 5.4s ease-in-out infinite;
+}
+
+.krmk-float-1 {
+  animation: kramik-bob 6.2s ease-in-out 0.6s infinite;
+}
+
+.krmk-float-2 {
+  animation: kramik-bob 5.8s ease-in-out 1.2s infinite;
+}
+
+@keyframes kramik-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+/* Hero action bar & role finder — clean open editorial alignment */
+.krmk-hero__bar {
+  border-bottom: 1px solid var(--ink-hairline);
+}
+
+.krmk-finder__input {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.krmk-finder__input:hover {
+  border-color: rgba(21, 59, 94, 0.34);
+}
+
+.krmk-finder__input:focus-visible {
+  outline: none;
+  border-color: var(--tomato);
+  box-shadow: 0 0 0 3px rgba(47, 132, 167, 0.18) !important;
+}
+
+/* --------------------------------------------------------------------------
+   07. Tactile Buttons, Animated Links & Sheen Micro-interaction
+   -------------------------------------------------------------------------- */
+.krmk-btn--tomato {
+  background: linear-gradient(180deg, #3693b8 0%, var(--tomato) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -10px rgba(23, 70, 107, 0.42);
+}
+
+.krmk-btn--tomato:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3fa0c7 0%, #277392 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 28px -12px rgba(23, 70, 107, 0.52);
+}
+
+.krmk-btn--sunflower {
+  background: linear-gradient(180deg, #e5b76e 0%, var(--sunflower) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 8px 20px -10px rgba(169, 104, 44, 0.42);
+}
+
+.krmk-btn--ghost {
+  background: rgba(255, 252, 246, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(21, 59, 94, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px -12px rgba(21, 59, 94, 0.18);
+}
+
+.krmk-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 252, 246, 0.98);
+  border-color: rgba(21, 59, 94, 0.28);
 }
 
 /* Crisp sheen sweep for primary CTAs */
@@ -52,7 +494,7 @@
   background: linear-gradient(
     110deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.28) 50%,
     transparent 100%
   );
   transform: translateX(-160%) skewX(-18deg);
@@ -70,7 +512,279 @@
   z-index: 1;
 }
 
-/* Live pulse dot for active status / review priority */
+/* Sliding editorial underline link */
+.krmk-tlink {
+  border-bottom: 0;
+  padding-bottom: 4px;
+  background-image:
+    linear-gradient(var(--tomato), var(--tomato)),
+    linear-gradient(var(--sunflower), var(--sunflower));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 2.5px, 100% 2.5px;
+  transition: background-size 320ms var(--ease-out), transform 220ms var(--ease-out), color 220ms ease;
+}
+
+.krmk-tlink:hover {
+  color: var(--tomato-ink);
+  background-size: 100% 2.5px, 100% 2.5px;
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   08. Flagship Dashboard Preview Window (3D Perspective Showcase)
+   -------------------------------------------------------------------------- */
+.kramik-perspective-stage {
+  perspective: 1500px;
+  perspective-origin: 50% 38%;
+}
+
+.kramik-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.krmk-dash-frame {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  background: var(--surface-white);
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 2px 6px rgba(21, 59, 94, 0.04),
+    0 28px 68px -28px rgba(13, 41, 68, 0.3) !important;
+}
+
+.krmk-dash-bar {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.96) 0%, rgba(245, 239, 229, 0.88) 100%);
+  border-bottom: 1px solid rgba(21, 59, 94, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.krmk-dash-rail {
+  background:
+    radial-gradient(240px 200px at 10% 0%, rgba(47, 132, 167, 0.32), transparent 70%),
+    linear-gradient(180deg, #174066 0%, var(--blue-ink) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.krmk-dash-rail button {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.krmk-dash-rail button > svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .krmk-serve-item,
+  .krmk-serve-item:first-child {
+    grid-template-columns: 40px minmax(0, 1fr) !important;
+    column-gap: 14px !important;
+    align-items: start;
+  }
+
+  .krmk-serve-item > .kramik-saas-icon {
+    grid-row: 1 / span 2;
+    margin-top: 2px;
+  }
+}
+
+.krmk-dash-rail button:hover:not(.is-active) {
+  background: rgba(255, 252, 246, 0.1);
+  color: #fffcf6;
+  transform: translateX(2px);
+}
+
+.krmk-dash-rail button.is-active {
+  background: transparent;
+  color: var(--cream);
+}
+
+.krmk-dash-rail button > svg,
+.krmk-dash-rail button > span {
+  position: relative;
+  z-index: 1;
+}
+
+.krmk-dash-main {
+  background:
+    radial-gradient(480px 260px at 100% 0%, rgba(221, 170, 94, 0.08), transparent 65%),
+    var(--surface-white);
+}
+
+.krmk-dash-action {
+  transition: background-color 220ms ease, transform 220ms var(--ease-out);
+}
+
+.krmk-dash-action:hover {
+  background: rgba(245, 239, 229, 0.55);
+  transform: translateY(-2px);
+}
+
+.krmk-dash-learner {
+  transition: background-color 220ms ease;
+}
+
+.krmk-dash-learner:hover {
+  background: rgba(245, 239, 229, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   09. Open Editorial Sections (Hairlines + Subtle Hover Washes, Zero Clutter)
+   -------------------------------------------------------------------------- */
+.krmk-serve-strip {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.55) 0%, var(--cream) 100%);
+  border-block: 1px solid var(--ink-hairline);
+}
+
+.krmk-serve-item {
+  transition: background-color 240ms ease, transform 240ms var(--ease-out);
+}
+
+.krmk-serve-item:hover {
+  background: rgba(255, 252, 246, 0.65);
+}
+
+.krmk-fragment-card {
+  transition: border-color 220ms ease, transform 220ms var(--ease-out);
+}
+
+.krmk-fragment-card:hover {
+  border-bottom-color: var(--tomato);
+  transform: translateX(3px);
+}
+
+.krmk-stat {
+  background: linear-gradient(155deg, rgba(255, 252, 246, 0.92) 0%, rgba(231, 216, 190, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 12px 28px -20px rgba(21, 59, 94, 0.25);
+  transition: transform 240ms var(--ease-bounce), box-shadow 240ms var(--ease-out);
+}
+
+.krmk-stat:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 18px 34px -20px rgba(21, 59, 94, 0.3);
+}
+
+.krmk-prog {
+  transition: background-color 240ms ease;
+}
+
+.krmk-prog__img {
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 18px 38px -24px rgba(13, 41, 68, 0.36);
+}
+
+.krmk-prog:hover .krmk-prog__img img {
+  transform: scale(1.045);
+}
+
+.krmk-eyebrow--white {
+  background: rgba(255, 252, 246, 0.9);
+  border: 1px solid rgba(21, 59, 94, 0.1);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 6px 16px -12px rgba(21, 59, 94, 0.22);
+}
+
+.krmk-faq-question {
+  transition: color 180ms ease;
+}
+
+.krmk-faq-question:hover {
+  color: var(--teal-ink);
+}
+
+/* --------------------------------------------------------------------------
+   10. Closing Ocean Blue Band — Atmospheric Mesh & Editorial Wordmark
+   -------------------------------------------------------------------------- */
+.krmk-closing {
+  background:
+    radial-gradient(640px 380px at 14% 12%, rgba(221, 170, 94, 0.24), transparent 64%),
+    radial-gradient(580px 380px at 88% 85%, rgba(47, 132, 167, 0.42), transparent 62%),
+    linear-gradient(160deg, #174166 0%, var(--blue) 52%, var(--blue-ink) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.krmk-closing__orb--sun {
+  filter: blur(2px);
+  opacity: 0.92;
+  box-shadow: 0 24px 64px rgba(221, 170, 94, 0.32);
+}
+
+.krmk-closing__orb--tom {
+  opacity: 0.85;
+  box-shadow: 0 24px 64px rgba(47, 132, 167, 0.36);
+}
+
+.krmk-wordmark {
+  color: rgba(255, 252, 246, 0.1);
+  -webkit-text-stroke: 1.5px rgba(221, 170, 94, 0.32);
+  letter-spacing: -0.055em;
+}
+
+.krmk-footer {
+  background: #10202e;
+  border-top: 1px solid rgba(255, 252, 246, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   11. Sleek SaaS Icon Badges & Live Pulse Indicator
+   -------------------------------------------------------------------------- */
+.kramik-saas-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 8px 18px -10px rgba(21, 59, 94, 0.24);
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease-bounce);
+}
+
+.krmk-serve-item:hover .kramik-saas-icon {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.kramik-saas-icon--blue {
+  color: var(--blue);
+  background: linear-gradient(145deg, rgba(21, 59, 94, 0.12) 0%, rgba(255, 252, 246, 0.9) 100%);
+}
+
+.kramik-saas-icon--teal {
+  color: var(--teal-ink);
+  background: linear-gradient(145deg, rgba(47, 132, 167, 0.14) 0%, rgba(255, 252, 246, 0.9) 100%);
+}
+
+.kramik-saas-icon--amber {
+  color: var(--sunflower-ink);
+  background: linear-gradient(145deg, rgba(221, 170, 94, 0.24) 0%, rgba(255, 252, 246, 0.92) 100%);
+}
+
+.kramik-saas-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
 .kramik-pulse-dot {
   position: relative;
   display: inline-flex;
@@ -85,7 +799,7 @@
   inset: -3px;
   border-radius: 999px;
   background: currentColor;
-  opacity: 0.32;
+  opacity: 0.34;
   animation: kramik-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -98,17 +812,33 @@
 }
 
 @keyframes kramik-ping {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.45;
-  }
-  75%, 100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
+  0% { transform: scale(0.8); opacity: 0.45; }
+  75%, 100% { transform: scale(2.1); opacity: 0; }
 }
 
-/* Subtle interactive elevation on rows & cards */
+/* --------------------------------------------------------------------------
+   12. Authenticated Workspace Polish & Command Surfaces
+   -------------------------------------------------------------------------- */
+.kramik-command-surface {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(620px 260px at 88% -10%, rgba(221, 170, 94, 0.24), transparent 62%),
+    radial-gradient(520px 280px at 10% 110%, rgba(47, 132, 167, 0.34), transparent 60%),
+    var(--blue);
+  background-size: 120% 120%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.3),
+    0 24px 52px -24px rgba(13, 41, 68, 0.42);
+  animation: kramik-ambient-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes kramik-ambient-drift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
 .kramik-interactive-card {
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -118,10 +848,21 @@
 
 .kramik-interactive-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -18px var(--ink-shadow);
+  box-shadow: 0 16px 32px -20px var(--ink-shadow);
 }
 
-/* Nav active pill inside dark sidebar */
+.app-sidebar {
+  background:
+    radial-gradient(320px 260px at 0% 0%, rgba(47, 132, 167, 0.3), transparent 72%),
+    linear-gradient(178deg, rgba(21, 59, 94, 0.94) 0%, rgba(13, 41, 68, 0.96) 100%) !important;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.08),
+    10px 0 36px -26px rgba(13, 41, 68, 0.42);
+}
+
 .app-nav-link--animated {
   position: relative;
   overflow: hidden;
@@ -137,14 +878,14 @@
   position: absolute;
   inset: 0;
   border-radius: 12px;
-  background: linear-gradient(145deg, rgba(66, 160, 196, 0.88) 0%, rgba(28, 102, 134, 0.92) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: linear-gradient(145deg, rgba(66, 160, 196, 0.9) 0%, rgba(28, 102, 134, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.44),
-    inset 0 -3px 0 rgba(13, 41, 68, 0.36),
-    0 10px 22px -10px rgba(0, 0, 0, 0.55);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -2px 0 rgba(13, 41, 68, 0.3),
+    0 10px 22px -10px rgba(0, 0, 0, 0.45);
   z-index: 0;
 }
 
@@ -152,6 +893,38 @@
 .app-nav-link--animated > span {
   position: relative;
   z-index: 1;
+}
+
+.app-topbar {
+  background: rgba(255, 252, 246, 0.8) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(21, 59, 94, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px -20px rgba(21, 59, 94, 0.22);
+}
+
+.app-main .surface,
+.app-main .metric-card,
+.login-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 252, 246, 0.92) 0%,
+    rgba(255, 252, 246, 0.78) 100%
+  );
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(21, 59, 94, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 14px 34px -24px rgba(21, 59, 94, 0.18);
+}
+
+.app-main tr {
+  transition: background-color 160ms ease;
+}
+
+.app-main tbody tr:hover td {
+  background: rgba(245, 239, 229, 0.5);
 }
 
 /* Phase proportion bar inside generated blueprints */
@@ -170,436 +943,42 @@
   background-size: 20px 20px;
 }
 
-/* Apple-style 3D perspective stage for scroll-scrubbed showcases */
-.kramik-perspective-stage {
-  perspective: 1400px;
-  perspective-origin: 50% 40%;
+/* --------------------------------------------------------------------------
+   13. Dark Mode Optical Harmony
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .krmk-page::before {
+  opacity: 0.04;
+  mix-blend-mode: soft-light;
 }
 
-.kramik-tilt-card {
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
+[data-theme="dark"] .app-topbar {
+  background: rgba(26, 44, 60, 0.82) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Gentle organic float for hero pills */
-.kramik-float-0 {
-  animation: kramik-bob 5.4s ease-in-out infinite;
-}
-
-.kramik-float-1 {
-  animation: kramik-bob 6.2s ease-in-out 0.6s infinite;
-}
-
-.kramik-float-2 {
-  animation: kramik-bob 5.8s ease-in-out 1.2s infinite;
-}
-
-@keyframes kramik-bob {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-/* Smooth glass-morphism pill enhancement for dashboard preview rail */
-.krmk-dash-rail button {
-  position: relative;
-  overflow: hidden;
-  transition: color 180ms ease, background 180ms ease;
-}
-
-.kramik-dash-rail button.is-active {
-  background: transparent !important;
-  color: var(--cream) !important;
-}
-
-.kramik-dash-rail button > svg,
-.kramik-dash-rail button > span {
-  position: relative;
-  z-index: 1;
-}
-
-/* ==========================================================================
-   Premium Animated Frosted Glass Frame (Global Viewport Bezel)
-   ========================================================================== */
-@property --kramik-rim-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.kramik-glass-frame {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 95;
-  padding: clamp(6px, 0.7vw, 12px);
-}
-
-/* Soft crystal edge refraction halo around the perimeter */
-.kramik-glass-frame::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: clamp(7px, 0.8vw, 13px);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.08) 45%,
-    rgba(120, 175, 193, 0.12) 72%,
-    rgba(255, 255, 255, 0.28) 100%
-  );
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.25);
-}
-
-/* Crisp inner glass bezel with clean optical highlight */
-.kramik-glass-frame__bezel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: clamp(14px, 1.5vw, 24px);
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
+[data-theme="dark"] .app-main .surface,
+[data-theme="dark"] .app-main .metric-card,
+[data-theme="dark"] .login-panel {
+  background: linear-gradient(155deg, rgba(26, 44, 60, 0.94) 0%, rgba(17, 29, 41, 0.88) 100%);
+  border-color: rgba(131, 190, 213, 0.18);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.38),
-    inset 1px 0 0 rgba(255, 255, 255, 0.55),
-    inset -1px 0 0 rgba(255, 255, 255, 0.3);
-  overflow: hidden;
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 36px -22px rgba(0, 0, 0, 0.5);
 }
 
-/* Rotating liquid-light specular rim around the thick glass edge */
-.kramik-glass-frame__rim {
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  padding: 2.5px;
-  background: conic-gradient(
-    from var(--kramik-rim-angle),
-    rgba(255, 255, 255, 0.06) 0deg,
-    rgba(221, 170, 94, 0.78) 42deg,
-    rgba(255, 255, 255, 0.92) 72deg,
-    rgba(47, 132, 167, 0.72) 118deg,
-    rgba(255, 255, 255, 0.08) 180deg,
-    rgba(120, 175, 193, 0.56) 248deg,
-    rgba(255, 255, 255, 0.76) 288deg,
-    rgba(221, 170, 94, 0.4) 326deg,
-    rgba(255, 255, 255, 0.06) 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0.78;
-  animation: kramik-rim-spin 11s linear infinite;
-}
-
-/* Subtle diagonal corner lens flares */
-.kramik-glass-frame__glint {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 999px;
-  filter: blur(28px);
-  opacity: 0.34;
-}
-
-.kramik-glass-frame__glint--tl {
-  top: -120px;
-  left: -100px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(221, 170, 94, 0.3) 48%, transparent 72%);
-}
-
-.kramik-glass-frame__glint--br {
-  bottom: -120px;
-  right: -100px;
-  background: radial-gradient(circle, rgba(120, 175, 193, 0.85) 0%, rgba(47, 132, 167, 0.25) 50%, transparent 74%);
-}
-
-@keyframes kramik-rim-spin {
-  to {
-    --kramik-rim-angle: 360deg;
-  }
-}
-
-/* Cohesive frosted liquid-glass surfaces for navs & key showcase frames */
-.krmk-nav {
-  background: rgba(245, 239, 229, 0.74) !important;
-  backdrop-filter: blur(20px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
-  border: 1px solid rgba(255, 252, 246, 0.72) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 12px 32px -18px rgba(21, 59, 94, 0.28) !important;
-}
-
-.app-topbar {
-  background: rgba(255, 252, 246, 0.76) !important;
-  backdrop-filter: blur(18px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
-  border-bottom: 1px solid rgba(21, 59, 94, 0.1) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 24px -18px rgba(21, 59, 94, 0.18) !important;
-}
-
-.krmk-stagebox,
-.krmk-dash-frame {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 0 0 1px rgba(255, 252, 246, 0.6),
-    0 24px 60px -24px rgba(21, 59, 94, 0.24) !important;
-}
-
-/* ==========================================================================
-   Global Glass-Plated SaaS System — Ambient Refractive Backdrop + Frosted Plates
-   ========================================================================== */
-.kramik-glass-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.kramik-glass-orb {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(95px);
-  opacity: 0.42;
-  will-change: transform;
-}
-
-.kramik-glass-orb--1 {
-  width: 560px;
-  height: 560px;
-  top: -160px;
-  left: -120px;
-  background: radial-gradient(circle, rgba(120, 175, 193, 0.52) 0%, rgba(47, 132, 167, 0.14) 55%, transparent 75%);
-  animation: kramik-orb-drift-a 24s ease-in-out infinite alternate;
-}
-
-.kramik-glass-orb--2 {
-  width: 620px;
-  height: 620px;
-  top: 28%;
-  right: -180px;
-  background: radial-gradient(circle, rgba(221, 170, 94, 0.46) 0%, rgba(231, 216, 190, 0.2) 55%, transparent 75%);
-  animation: kramik-orb-drift-b 28s ease-in-out infinite alternate;
-}
-
-.kramik-glass-orb--3 {
-  width: 520px;
-  height: 520px;
-  bottom: -180px;
-  left: 24%;
-  background: radial-gradient(circle, rgba(21, 59, 94, 0.22) 0%, rgba(120, 175, 193, 0.18) 52%, transparent 76%);
-  animation: kramik-orb-drift-a 32s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes kramik-orb-drift-a {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(42px, 34px, 0) scale(1.06); }
-}
-
-@keyframes kramik-orb-drift-b {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-46px, -28px, 0) scale(1.08); }
-}
-
-/* Keep app shell & landing page stacked cleanly above ambient aura */
-.krmk-page,
-.app-shell {
-  position: relative;
-  z-index: 1;
-}
-
-/* Clear crystal liquid-glass boxes & animated pills across Landing Page */
-.krmk-finder,
-.krmk-dash-main,
-.krmk-dash-action,
-.krmk-dash-learner,
-.krmk-serve-item,
-.krmk-faq-item,
-.krmk-eyebrow--white,
-.krmk-sunlabel,
-.krmk-tag,
-.krmk-btn--ghost {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(255, 255, 255, 0.24) 55%,
-    rgba(255, 255, 255, 0.34) 100%
-  ) !important;
-  backdrop-filter: blur(22px) saturate(180%) brightness(1.04) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.04) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 0 20px rgba(255, 255, 255, 0.24),
-    0 14px 34px -20px rgba(21, 59, 94, 0.16) !important;
-}
-
-.krmk-dash-bar {
-  background: rgba(255, 255, 255, 0.32) !important;
-  backdrop-filter: blur(20px) saturate(170%) brightness(1.03) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(170%) brightness(1.03) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-}
-
-.krmk-dash-action:hover,
-.krmk-serve-item:hover,
-.krmk-faq-item:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.36) 60%,
-    rgba(255, 255, 255, 0.46) 100%
-  ) !important;
-  border-color: rgba(255, 255, 255, 0.92) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 0 24px rgba(255, 255, 255, 0.32),
-    0 20px 40px -22px rgba(21, 59, 94, 0.2) !important;
-}
-
-/* Clear crystal pills over hero photography */
-.krmk-eyebrow--hero {
-  background: rgba(255, 255, 255, 0.42) !important;
-  backdrop-filter: blur(18px) saturate(180%) brightness(1.06) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.06) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    0 10px 24px -14px rgba(21, 59, 94, 0.2) !important;
-}
-
-/* Crystal glass frame for Hero stage & Dashboard showcase */
-.krmk-stagebox,
-.krmk-dash-frame {
-  border: 1.5px solid rgba(255, 255, 255, 0.74) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.3),
-    0 24px 56px -26px rgba(21, 59, 94, 0.22) !important;
-}
-
-/* Smoked ocean-glass sidebar for authenticated portal */
-.app-sidebar {
-  background:
-    linear-gradient(
-      175deg,
-      rgba(21, 59, 94, 0.88) 0%,
-      rgba(13, 41, 68, 0.92) 100%
-    ) !important;
-  backdrop-filter: blur(22px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1), 8px 0 32px -24px rgba(13, 41, 68, 0.38) !important;
-}
-
-/* Clear crystal boxes & controls inside the authenticated workspace */
-.app-main .surface,
-.app-main .metric-card,
-.app-main .rounded-2xl.bg-\[var\(--surface-white\)\],
-.app-main .rounded-2xl.bg-\[var\(--color-surface\)\],
-.action-secondary,
-.login-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(255, 255, 255, 0.28) 58%,
-    rgba(255, 255, 255, 0.38) 100%
-  ) !important;
-  backdrop-filter: blur(22px) saturate(175%) brightness(1.04) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(175%) brightness(1.04) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.74) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
-    inset 0 0 18px rgba(255, 255, 255, 0.22),
-    0 14px 34px -22px rgba(21, 59, 94, 0.16) !important;
-}
-
-.action-secondary:hover {
-  background: rgba(255, 255, 255, 0.62) !important;
-  border-color: rgba(255, 255, 255, 0.94) !important;
-}
-
-/* Sleek SaaS glass icon badge */
-.kramik-saas-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 6px 14px -8px rgba(21, 59, 94, 0.22);
-  flex-shrink: 0;
-}
-
-.kramik-saas-icon--blue {
-  color: var(--blue);
-  background: linear-gradient(145deg, rgba(21, 59, 94, 0.1) 0%, rgba(255, 255, 255, 0.58) 100%);
-}
-
-.kramik-saas-icon--teal {
-  color: var(--teal-ink);
-  background: linear-gradient(145deg, rgba(47, 132, 167, 0.12) 0%, rgba(255, 255, 255, 0.58) 100%);
-}
-
-.kramik-saas-icon--amber {
-  color: var(--sunflower-ink);
-  background: linear-gradient(145deg, rgba(221, 170, 94, 0.18) 0%, rgba(255, 255, 255, 0.58) 100%);
-}
-
-.kramik-saas-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: currentColor;
-  flex-shrink: 0;
-}
-
-/* Deep ocean smoked-glass command panels — luminous & clean */
-.kramik-command-surface {
-  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
-    inset 0 0 24px rgba(255, 255, 255, 0.08),
-    0 22px 48px -22px rgba(13, 41, 68, 0.42) !important;
-}
-
-/* Hide decorative chrome when printing worksheets or session blueprints */
+/* --------------------------------------------------------------------------
+   14. Print & Reduced Motion Safety
+   -------------------------------------------------------------------------- */
 @media print {
   .kramik-glass-frame,
   .kramik-glass-backdrop,
-  .kramik-scroll-rail {
+  .kramik-scroll-rail,
+  .krmk-page::before {
     display: none !important;
   }
 }
 
-/* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   .kramik-command-surface,
   .kramik-pulse-dot::before,
@@ -611,10 +990,17 @@
     animation: none !important;
   }
   .kramik-sheen-btn::after,
-  .kramik-interactive-card {
+  .kramik-interactive-card,
+  .krmk-tag,
+  .krmk-stat,
+  .krmk-tlink,
+  .krmk-burger {
     transition: none !important;
   }
-  .kramik-interactive-card:hover {
+  .kramik-interactive-card:hover,
+  .krmk-tag:hover,
+  .krmk-stat:hover,
+  .krmk-tlink:hover {
     transform: none !important;
   }
 }
