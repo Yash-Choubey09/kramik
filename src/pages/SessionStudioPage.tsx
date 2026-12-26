@@ -23,16 +23,20 @@ export function SessionStudioPage() {
     const { teacherId } = useAuth();
     const initialChildId = searchParams.get('childId');
     const initialGoalId = searchParams.get('goalId');
+    const paramTrials = Number(searchParams.get('trials'));
+    const paramWait = Number(searchParams.get('wait'));
+    const targetTrials = paramTrials >= 1 && paramTrials <= 50 ? paramTrials : 10;
     const startingChild = (initialChildId && children.find((c) => c.id === initialChildId)) || children[0];
     const startingGoal = (initialGoalId && startingChild?.goals.find((g) => g.id === initialGoalId)) || startingChild?.goals[0];
     const [selectedChildId, setSelectedChildId] = useState(startingChild?.id || '');
     const [selectedGoalId, setSelectedGoalId] = useState(startingGoal?.id || '');
     const [trials, setTrials] = useState<Trial[]>([]);
-    const [latency, setLatency] = useState('3');
+    const [latency, setLatency] = useState(paramWait >= 1 && paramWait <= 30 ? String(paramWait) : '3');
     const [saved, setSaved] = useState(false);
 
     // Sync selection whenever URL query params change
     useEffect(() => {
+        if (paramWait >= 1 && paramWait <= 30) setLatency(String(paramWait));
         if (!initialChildId) return;
         const targetChild = children.find((c) => c.id === initialChildId);
         if (!targetChild) return;
@@ -41,7 +45,7 @@ export function SessionStudioPage() {
         setSelectedGoalId(targetGoal?.id || '');
         setTrials([]);
         setSaved(false);
-    }, [initialChildId, initialGoalId, children]);
+    }, [initialChildId, initialGoalId, paramWait, children]);
 
     const child = children.find((item) => item.id === selectedChildId) || children[0];
     const goal = child?.goals.find((g) => g.id === selectedGoalId) || child?.goals[0];
@@ -132,7 +136,7 @@ export function SessionStudioPage() {
                 </div>
                 <aside className="space-y-5">
                     <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-sm"><div className="flex items-center gap-2 text-[var(--color-primary)] mb-4"><Gauge size={17} /><span className="text-[10px] font-mono font-bold uppercase tracking-wider">Baseline guidance</span></div><h3 className="font-bold text-[var(--color-text)]">Least-to-most protocol</h3><p className="text-xs leading-relaxed text-[var(--color-text-muted)] mt-2">Offer an independent opportunity first. Increase support only when the learner needs it, then record the lowest prompt that enabled the response.</p><div className="mt-4 flex items-center gap-2 text-xs text-[var(--color-text-muted)]"><LockKeyhole size={14} className="text-[var(--color-success)]" /> Access is scoped to this learner</div></div>
-                    <div className="bg-[var(--surface-soft)] border border-[var(--color-border)] rounded-2xl p-5"><div className="flex items-center gap-2 text-[var(--color-primary)] mb-3"><Clock3 size={17} /><span className="text-[10px] font-bold uppercase tracking-wider">Session target</span></div><p className="text-3xl font-bold text-[var(--color-primary)]">{trials.length}<span className="text-sm font-normal text-[var(--color-text-muted)]"> / 10 trials</span></p><p className="text-xs text-[var(--color-text-muted)] mt-2">Record enough responses to review this session alongside the learner’s other observations.</p></div>
+                    <div className="bg-[var(--surface-soft)] border border-[var(--color-border)] rounded-2xl p-5"><div className="flex items-center gap-2 text-[var(--color-primary)] mb-3"><Clock3 size={17} /><span className="text-[10px] font-bold uppercase tracking-wider">Session target</span></div><p className="text-3xl font-bold text-[var(--color-primary)]">{trials.length}<span className="text-sm font-normal text-[var(--color-text-muted)]"> / {targetTrials} trials</span></p><div className="w-full h-2 rounded-full bg-white/70 overflow-hidden mt-2.5"><div className="h-full bg-[var(--blue)] transition-all duration-300" style={{ width: `${Math.min(100, (trials.length / targetTrials) * 100)}%` }} /></div><p className="text-xs text-[var(--color-text-muted)] mt-2">Record enough responses to review this session alongside the learner’s other observations.</p></div>
                     <button disabled={trials.length === 0 || saved} onClick={concludeSession} className="w-full rounded-xl bg-[var(--color-primary)] text-white py-3.5 text-sm font-bold shadow-sm hover:bg-[var(--color-primary-hover)] disabled:opacity-50 flex items-center justify-center gap-2">{saved ? <><CheckCircle2 size={17} /> Session saved</> : <><Save size={17} /> Conclude and save session</>}</button>
                 </aside>
             </div>
